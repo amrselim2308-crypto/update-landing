@@ -1,0 +1,2190 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتبة مِحور المعرفية | روائع الفكر والمناهج الهندسية التخصصية والاستدامة</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    /* Mihwar Modal Visibility Guarantees */
+    #readerModal {
+      display: none;
+    }
+    #readerModal.active,
+    #readerModal.flex,
+    #readerModal:not(.hidden) {
+      display: flex !important;
+    }
+
+    #paymentGatewayModal {
+      display: none;
+    }
+    #paymentGatewayModal.active,
+    #paymentGatewayModal.flex,
+    #paymentGatewayModal:not(.hidden) {
+      display: flex !important;
+    }
+
+    /* Print styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mihwar_design_system.css">
+</head>
+<body class="mihwar-dark-theme mihwar-mesh-bg text-slate-100">
+
+  <!-- Header -->
+  <header class="sky-header sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+      <a href="mihwar_command_hub.html" class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-[rgba(10,48,69,0.5)] text-white/20 backdrop-blur-md flex items-center justify-center p-2 border border-white/30 shadow-inner">
+          <img src="/mihwar-icon.svg" alt="مِحور" class="w-8 h-8" onerror="this.src='/images/mihwar-logo-new.svg'" />
+        </div>
+        <div>
+          <span class="text-2xl font-black tracking-wide block leading-none text-white">مِـحـوَر</span>
+          <span class="text-xs font-bold text-sky-100 tracking-wider">مكتبة العلوم التطبيقية والتراث الإنساني والاستدامة</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-bold text-slate-200">
+        <a href="mihwar_command_hub.html" class="hover:text-cyan-300 transition-colors">لوحة القيادة</a>
+        <a href="curricula_guide_preview.html" class="hover:text-cyan-300 transition-colors">دليل المناهج</a>
+        <a href="breakthroughs_and_courses.html" class="hover:text-cyan-300 transition-colors">الكورسات والانفرادات</a>
+        <a href="summaries_catalog_preview.html" class="hover:text-cyan-300 transition-colors">بنك الملخصات</a>
+        <a href="competitions_arena.html" class="hover:text-cyan-300 transition-colors">ساحات التحدي والجوائز</a>
+        <a href="teachers_directory_preview.html" class="hover:text-cyan-300 transition-colors">دليل المعلمين</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="mihwar_command_hub.html" class="bg-white/20 hover:bg-white/30 text-white border border-white/40 text-xs font-bold px-4 py-2 rounded-full transition">
+          🎛️ مركز القيادة المعرفي
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="py-12 px-6 bg-gradient-to-b from-[rgba(10,48,69,0.7)] to-[rgba(7,26,45,0.9)] border-b border-[rgba(57,216,240,0.18)]">
+    <div class="max-w-5xl mx-auto text-center space-y-4">
+      <div class="inline-flex items-center gap-2 bg-gradient-to-r from-[#0A3045] to-[#075B68] border border-cyan-400/30 text-cyan-200 text-xs font-extrabold px-4 py-1.5 rounded-full shadow-sm">
+        <span>📚 منظومة المعرفة المتكاملة: من الفهم إلى الإدراك والوعي</span>
+      </div>
+      
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-white leading-tight">
+        المكتبة العلمية المتخصصة وموسوعة التراث والفكر
+      </h1>
+      
+      <p class="text-sm sm:text-base text-slate-300 max-w-3xl mx-auto leading-relaxed">
+        منصة مِحور تجمع بين رصانة العلوم الهندسية والتطبيقية، ونظم الاستدامة الكبرى، وبين عمق التراث الإنساني والفلسفي، لتبني عقلاً قادراً على الفهم، والتحليل، وربط القوانين بتحديات الواقع الميداني.
+      </p>
+
+      <!-- الأجنحة الكبرى للمكتبة (Main Library Wings) -->
+      <div class="pt-6">
+        <span class="text-xs font-black text-cyan-300 font-bold uppercase tracking-widest block mb-2.5">اختر جناح المكتبة:</span>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+          <button onclick="setWing('all')" id="wing-all" data-wing="all" class="wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-gradient-to-r from-[#12BFC1] to-[#075B68] text-white border-cyan-400 shadow-[0_0_20px_rgba(18,191,193,0.35)] scale-105">
+            <span>🏛️ كل الأجنحة</span>
+            <span id="badge-all" class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-mono">30</span>
+          </button>
+          
+          <button onclick="setWing('engineering')" id="wing-engineering" data-wing="engineering" class="wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-[rgba(10,48,69,0.6)] text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white scale-100">
+            <span>⚙️ العلوم الهندسية والتطبيقية</span>
+            <span class="text-[10px] bg-sky-950 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-full font-mono font-bold">5</span>
+          </button>
+
+          <button onclick="setWing('nexus')" id="wing-nexus" data-wing="nexus" class="wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-[rgba(10,48,69,0.6)] text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white scale-100">
+            <span>🌐 الاستدامة وترابط WEF</span>
+            <span class="text-[10px] bg-emerald-950 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono font-bold">2</span>
+          </button>
+
+          <button onclick="setWing('heritage')" id="wing-heritage" data-wing="heritage" class="wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-[rgba(10,48,69,0.6)] text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white scale-100">
+            <span>📜 الفكر والتراث الإنساني</span>
+            <span class="text-[10px] bg-amber-950 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono font-bold">20</span>
+          </button>
+
+          <button onclick="setWing('foundational')" id="wing-foundational" data-wing="foundational" class="wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-[rgba(10,48,69,0.6)] text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white scale-100">
+            <span>📐 المناهج التأسيسية (STEM)</span>
+            <span class="text-[10px] bg-cyan-950 text-cyan-200 border border-cyan-400/30 px-2 py-0.5 rounded-full font-mono font-bold">3</span>
+          </button></div>
+      </div>
+
+      <!-- Quick Sub-filters / Author Pills -->
+      <div id="subFiltersContainer" class="flex flex-wrap items-center justify-center gap-2 pt-3">
+        <!-- Rendered via JS depending on active wing -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Search Bar -->
+  <main class="max-w-7xl mx-auto px-6 py-8">
+    <div class="bg-[rgba(10,48,69,0.55)] border border-cyan-400/25 rounded-2xl p-4 shadow-lg mb-8 backdrop-blur-md">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <!-- Search Input -->
+        <div class="md:col-span-6 relative">
+          <input type="text" id="libSearchInput" placeholder="ابحث باسم المنهج، الموضوع، الكود، المؤلف، أو فكرة الأثر..." 
+                 class="w-full bg-[#020B16] text-white placeholder-slate-400 border border-cyan-400/30 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-medium focus:outline-none focus:border-cyan-400" />
+        </div>
+
+        <!-- Level / Category Filter -->
+        <div class="md:col-span-3">
+          <select id="libLevelSelect" class="w-full bg-[#020B16] border border-cyan-400/30 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-200 focus:outline-none focus:border-cyan-400">
+            <option value="all">جميع المستويات والتخصصات</option>
+            <option value="تأسيسي">مستوى تأسيسي (Foundational)</option>
+            <option value="متوسط">مستوى متوسط (Intermediate)</option>
+            <option value="متقدم">مستوى متقدم (Advanced)</option>
+            <option value="تكاملي">مناهج تكاملية ونظمية (Integrated)</option>
+            <option value="تراث وفكر">تراث وفكر إنساني</option>
+          </select>
+        </div>
+
+        <!-- Reset Button -->
+        <div class="md:col-span-3 flex gap-2">
+          <button onclick="resetFilters()" class="w-full bg-gradient-to-r from-cyan-950 to-[#0A3045] hover:from-cyan-900 hover:to-cyan-950 text-cyan-200 border border-cyan-400/30 font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+            🔄 إعادة ضبط الفلاتر
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Count Header -->
+    <div class="flex items-center justify-between mb-6 px-1 flex-wrap gap-2">
+      <div>
+        <h2 id="wingHeaderTitle" class="text-xl font-black text-white">كل المناهج والمؤلفات المعتمدة</h2>
+        <p id="wingHeaderDesc" class="text-xs text-slate-300 mt-0.5">تصفح وقراءة فورية مع استعراض فكرة الأثر وجوهر الفهم</p>
+      </div>
+      <span id="booksCountBadge" class="text-xs font-mono font-bold bg-[#020B16] text-cyan-300 px-4 py-1.5 rounded-full border border-cyan-400/30 shadow-sm">
+        عرض 30 مرجعاً ومنهجاً
+      </span>
+    </div>
+
+    <div id="booksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Generated via JS -->
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- MODAL: THE INTERACTIVE DIGITAL CURRICULUM & BOOK READER        -->
+  <!-- ============================================================== -->
+  
+  <!-- ============================================================== -->
+  <!-- MIHWAR UNIFIED INTERACTIVE READER MODAL                        -->
+  <!-- ============================================================== -->
+  <div id="readerModal" class="fixed inset-0 z-50 bg-[#020B16]/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5" onclick="handleBackdropClick(event)">
+    <div class="bg-[#071A2D] border-2 border-cyan-400/40 rounded-3xl w-full max-w-4xl max-h-[92vh] overflow-hidden flex flex-col shadow-[0_0_50px_rgba(18,191,193,0.25)]" onclick="event.stopPropagation()">
+      
+      <!-- Modal Header -->
+      <div class="p-4 sm:p-5 border-b border-cyan-400/20 bg-gradient-to-r from-[#020B16] via-[#0A3045] to-[#075B68] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modalBookIcon" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#12BFC1] to-[#075B68] text-white flex items-center justify-center text-2xl font-bold shadow-lg border border-cyan-300/30 flex-none">
+            📖
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="modalBookCode" class="text-[11px] font-mono font-bold text-cyan-300 bg-cyan-950/80 px-2.5 py-0.5 rounded-full border border-cyan-400/30">LIT-05</span>
+              <span id="modalBookStatusBadge" class="text-[11px] font-bold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-400/30">وقف معرفي حر</span>
+            </div>
+            <h2 id="modalBookTitle" class="text-base sm:text-xl font-black text-white mt-1 leading-snug">إحياء علوم الدين</h2>
+            <span id="modalBookAuthor" class="text-xs text-cyan-200/90 font-medium block">الإمام أبو حامد الغزالي</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- Font size controls -->
+          <div class="flex items-center bg-[#020B16]/70 rounded-xl p-1 border border-cyan-400/25 text-[11px] font-bold text-cyan-200">
+            <button onclick="changeFontSize(-1)" class="px-2 py-0.5 rounded-lg hover:bg-cyan-900/60 transition cursor-pointer" title="تصغير الخط">A-</button>
+            <span class="w-[1px] h-3 bg-cyan-400/20 mx-0.5"></span>
+            <button onclick="changeFontSize(1)" class="px-2 py-0.5 rounded-lg hover:bg-cyan-900/60 transition cursor-pointer" title="تكبير الخط">A+</button>
+          </div>
+
+          <!-- Copy Quote button -->
+          <button onclick="copyCurrentBookQuote()" class="flex items-center gap-1 bg-[#020B16]/70 hover:bg-cyan-900/60 text-cyan-200 px-2.5 py-1.5 rounded-xl border border-cyan-400/25 text-[11px] font-bold transition cursor-pointer" title="نسخ حكمة المرجع">
+            <span>📋</span>
+            <span id="copyQuoteLabel">اقتباس</span>
+          </button>
+
+          <!-- Close Modal -->
+          <button onclick="closeReaderModal()" class="w-9 h-9 rounded-full bg-[#020B16]/80 text-slate-300 hover:text-white hover:bg-cyan-900/60 transition flex items-center justify-center border border-cyan-400/30 text-lg cursor-pointer" title="إغلاق النافذة">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-4 sm:p-6 space-y-5 overflow-y-auto max-h-[calc(92vh-160px)] text-slate-200 custom-scrollbar text-xs sm:text-sm">
+        
+        <!-- Classical Quote -->
+        <div class="bg-[rgba(10,48,69,0.55)] p-4 rounded-2xl border-r-4 border-amber-400 border-t border-b border-l border-cyan-400/20 shadow-inner">
+          <span class="text-[11px] font-bold text-amber-300 block mb-1">💡 فكرة الأثر وجوهر الفهم:</span>
+          <p id="modalBookQuote" class="text-xs sm:text-sm font-semibold text-slate-100 italic leading-relaxed">
+            "العلم بلا عمل جنون، والعمل بغير علم لا يكون."
+          </p>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between pb-1 border-b border-cyan-400/20">
+            <h3 id="modalExcerptLabel" class="text-xs sm:text-sm font-black text-cyan-300 flex items-center gap-2">
+              <span>📑</span> استعراض المخطوطة وفصول المرجع كاملاً:
+            </h3>
+            <span class="text-[10px] text-slate-400 font-mono">منصة مِحـوَر الأكاديمية</span>
+          </div>
+
+          <div id="modalBookExcerpt" class="leading-relaxed text-slate-200">
+            <!-- Populated dynamically by openReaderModal -->
+          </div>
+        </div>
+
+        <!-- Mihwar Value & Practical Application Box -->
+        <div class="bg-gradient-to-r from-[rgba(2,11,22,0.85)] to-[rgba(10,48,69,0.7)] p-4 rounded-2xl border border-cyan-400/25 text-xs text-slate-200 space-y-1.5 shadow-sm">
+          <strong class="block font-black text-cyan-300 flex items-center gap-1.5">
+            <span>✨</span> الأثر المعرفي والمهني في مِحور (من الفهم إلى الإدراك):
+          </strong>
+          <p id="modalMihwarValue" class="leading-relaxed text-slate-300 text-xs">
+            دراسة هذا الأثر تحرر عقل المتعلم من الحفظ الصوري وتمنحه القدرة على ربط القوانين النظرية بالسلوك الإنساني والقرارات الواقعية.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="bg-[#020B16] border-t border-cyan-400/20 px-5 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <span id="modalBookPages" class="text-xs font-mono font-bold text-cyan-400">1920 صفحة</span>
+          <span class="text-slate-600 hidden sm:inline">|</span>
+          <span id="modalPricingNote" class="text-[11px] text-emerald-400 font-semibold">متاح للتحميل والطباعة مجاناً</span>
+        </div>
+        
+        <div id="modalActionButtons" class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <!-- Filled dynamically: either free download or buy button -->
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================== -->
+  <!-- MIHWAR SECURE CHECKOUT & PAYMENT GATEWAY MODAL                 -->
+  <!-- ============================================================== -->
+  <div id="paymentGatewayModal" class="fixed inset-0 z-[100000] bg-[#020B16]/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5" onclick="closePaymentModal()">
+    <div class="bg-[#071A2D] border-2 border-cyan-400/40 rounded-3xl w-full max-w-xl shadow-[0_0_50px_rgba(57,216,240,0.25)] overflow-hidden flex flex-col" onclick="event.stopPropagation()">
+      
+      <!-- Modal Header -->
+      <div class="p-5 border-b border-cyan-400/25 bg-gradient-to-r from-[#020B16] via-[#0A3045] to-[#075B68] flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#12BFC1] to-[#075B68] text-white flex items-center justify-center text-lg font-bold shadow-md">
+            🔒
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-white">بوابة الدفع والتسجيل المعتمد</h3>
+            <span class="text-[11px] text-cyan-300 block font-medium">منصة مِحـوَر التعليمية المعتمدة · MIHWAR Secure Pay</span>
+          </div>
+        </div>
+        <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-[#020B16]/80 text-slate-300 hover:text-white flex items-center justify-center border border-cyan-400/30 text-sm cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-4 text-xs text-slate-200 max-h-[75vh] overflow-y-auto">
+        
+        <!-- Summary Box -->
+        <div class="p-4 rounded-2xl bg-[#020B16]/80 border border-cyan-400/30 flex items-center justify-between">
+          <div>
+            <span class="text-[10px] text-cyan-300 font-mono block">المنهج المطلوب:</span>
+            <strong id="payItemTitle" class="text-sm text-white font-black block mt-0.5">الحسابات الهيدروليكية لشبكات الري</strong>
+            <span id="payItemCode" class="text-[10px] text-slate-400 font-mono">كود: APP-201 · معتمد للعام 2026</span>
+          </div>
+          <div class="text-left">
+            <span class="text-[10px] text-slate-400 block">السعر المعتمد:</span>
+            <div id="payItemPrice" class="text-xl sm:text-2xl font-black text-amber-300 font-mono">75 AED</div>
+            <!-- Currency Switcher -->
+            <div class="flex items-center gap-1 mt-1 justify-end">
+              <button onclick="switchCurrency('AED')" class="px-1.5 py-0.5 rounded text-[9px] bg-cyan-900/60 hover:bg-cyan-700 text-cyan-200 border border-cyan-400/30">AED</button>
+              <button onclick="switchCurrency('SAR')" class="px-1.5 py-0.5 rounded text-[9px] bg-cyan-900/60 hover:bg-cyan-700 text-cyan-200 border border-cyan-400/30">SAR</button>
+              <button onclick="switchCurrency('EGP')" class="px-1.5 py-0.5 rounded text-[9px] bg-cyan-900/60 hover:bg-cyan-700 text-cyan-200 border border-cyan-400/30">EGP</button>
+              <button onclick="switchCurrency('USD')" class="px-1.5 py-0.5 rounded text-[9px] bg-cyan-900/60 hover:bg-cyan-700 text-cyan-200 border border-cyan-400/30">USD</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment Channels Selection -->
+        <div class="space-y-2.5">
+          <label class="block text-xs font-bold text-white">اختر وسيلة الدفع المفضلة لديك:</label>
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Channel 1: Cards / Apple Pay -->
+            <label class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.6)] border border-cyan-400/30 flex items-center gap-3 cursor-pointer hover:border-cyan-400 transition">
+              <input type="radio" name="payChannel" value="card" checked class="accent-cyan-400">
+              <div>
+                <strong class="text-white block text-xs">بطاقة بنكية / Apple Pay</strong>
+                <span class="text-[10px] text-slate-400">Visa · Mastercard · Mada</span>
+              </div>
+            </label>
+
+            <!-- Channel 2: Local Instant Transfer -->
+            <label class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.6)] border border-cyan-400/30 flex items-center gap-3 cursor-pointer hover:border-cyan-400 transition">
+              <input type="radio" name="payChannel" value="instant" class="accent-cyan-400">
+              <div>
+                <strong class="text-white block text-xs">تحويل فوري / محفظة</strong>
+                <span class="text-[10px] text-slate-400">InstaPay / فودافون كاش / STC</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Student Data Inputs -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-slate-300 font-bold mb-1">الاسم الكامل للطالب أو المهندس:</label>
+            <input type="text" id="payStudentName" placeholder="الاسم ثلاثي كما يظهر في الشهادة..." class="w-full bg-[#020B16] border border-cyan-400/30 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400 placeholder:text-slate-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-300 font-bold mb-1">البريد الإلكتروني (لاستلام ملفات المرجع وشيتات الإكسيل):</label>
+            <input type="email" id="payStudentEmail" placeholder="name@example.com" class="w-full bg-[#020B16] border border-cyan-400/30 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-cyan-400 placeholder:text-slate-500" />
+          </div>
+        </div>
+
+        <!-- Gateway Recommendation Notice -->
+        <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.5)] border border-cyan-400/25 text-[11px] text-cyan-200 space-y-1">
+          <div class="flex items-center gap-1.5 font-bold text-cyan-300">
+            <span>🛡️</span> بوابات الدفع الإلكتروني المعتمدة:
+          </div>
+          <p class="text-slate-300 leading-relaxed text-[11px]">
+            الدفع الإلكتروني مشفّر بنسبة 100% عبر بوابات <strong>MyFatoorah / PayTabs / Stripe</strong> بالعملة المحلية مع إصدار فاتورة ضريبية فورية.
+          </p>
+        </div>
+
+        <!-- Guarantee Note -->
+        <div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-[11px] text-emerald-200 flex items-center gap-2">
+          <span>✓</span>
+          <span>ضمان مِحور الأكاديمي: استلام فوري لروابط التحميل المباشرة وشيتات الحسابات الهندسية.</span>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-4 bg-[#020B16] border-t border-cyan-400/20 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <a id="paySubmitWhatsAppBtn" href="javascript:void(0)" onclick="submitOrderViaWhatsApp()" class="w-full sm:w-auto flex-1 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-black text-xs py-3 px-6 rounded-full transition shadow-lg flex items-center justify-center gap-2 cursor-pointer text-center">
+          <span>💬 تأكيد الطلب وتفعيل النسخة المعتمدة فـوراً عبر واتساب</span>
+        </a>
+        <button onclick="closePaymentModal()" class="w-full sm:w-auto bg-[rgba(10,48,69,0.8)] hover:bg-cyan-950 text-slate-300 hover:text-white px-5 py-2.5 rounded-full text-xs font-bold transition border border-cyan-400/30 cursor-pointer">
+          إلغاء
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- WhatsApp Support Widget -->
+  <a href="https://wa.me/201035075006?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%90%D8%AD%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%A7%D9%87%D8%AC%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AF%D8%A7%D9%85%D8%A9%20%D9%88%D8%A7%D9%84%D9%87%D9%86%D8%AF%D8%B3%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D9%83%D8%AA%D8%A8%D8%A9"
+     target="_blank"
+     rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white px-5 py-3 rounded-full shadow-[0_8px_30px_rgba(16,185,129,0.4)] border-2 border-emerald-300/40 font-black text-xs transition-all hover:scale-105 group"
+     title="تواصل معنا مباشرة عبر واتساب">
+    <svg class="w-6 h-6 flex-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.004.57 2.019.882 3.197.882 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.765-5.769-5.765zm3.435 8.196c-.144.404-.83.774-1.173.824-.343.05-.785.076-2.285-.544-1.879-.776-3.085-2.698-3.178-2.823-.093-.125-.765-1.017-.765-1.939 0-.922.483-1.376.655-1.563.172-.187.376-.234.502-.234.126 0 .252.001.362.006.115.006.269-.044.421.322.157.376.533 1.303.579 1.397.046.094.077.204.015.33-.063.125-.094.204-.188.314-.094.11-.198.245-.282.33-.094.094-.192.196-.083.384.11.188.488.805 1.047 1.302.721.642 1.328.841 1.516.935.188.094.298.078.408-.047.11-.125.469-.548.594-.736.125-.188.25-.157.422-.094.172.063 1.096.517 1.284.611.188.094.313.141.36.219.047.078.047.453-.097.857zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.178L2 22l4.981-1.307A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    <span>تواصل عبر واتساب</span>
+  </a>
+
+  <script>
+    // -------------------------------------------------------------
+    // 1. DATA DEFINITIONS
+    // -------------------------------------------------------------
+    const resources = [
+      // ==============================================================
+      // 1. جناح العلوم الهندسية والتطبيقية (ENGINEERING WING)
+      // ==============================================================
+      {
+        id: 101,
+        price: { AE: 75, SA: 80, EG: 590 },
+        code: "APP-201",
+        wing: "engineering",
+        level: "متوسط",
+        title: "الحسابات الهيدروليكية المتقدمة لشبكات الري بالتنقيط والرش",
+        author: "م. عمرو سليم (Eng. Amr Selim) بالاشتراك مع قسم الهندسة",
+        subject: "هندسة الري والشبكات المضغوطة",
+        curriculum: "تطبيقي مهني",
+        category: "علوم هندسية وتطبيقية",
+        pages: 114,
+        downloads: 16420,
+        quote: "شبكة الري ليست مجرد مواسير مدفونة تضخ الماء، بل هي ميزان هيدروليكي دقيق؛ يتساوى فيه عطش النبات الأول مع النبات الأخير في الحقل حين يتساوى فرق الضغط بينهما بالمعادلة، لا بالتخمين.",
+        excerpt: "منهج تطبيقي متقدم يشرح بالتفصيل: معادلات السريان المضغوط (Hazen-Williams & Darcy-Weisbach)، هيدروليكا الخطوط متعددة المخارج (معامل كريستيانسن F)، توازن محابس المحطات المجمعة (Submain Manifolds)، حسابات معامل الانتظام الإروائي (Emission Uniformity EU)، وتطبيق حي لمشروع لاندسكيب بمشروع سكني بدبي ومزرعة 50 فدان بمصر."
+      },
+      {
+        id: 102,
+        price: { AE: 85, SA: 90, EG: 650 },
+        code: "SPC-301",
+        wing: "engineering",
+        level: "متوسط",
+        title: "ممارسات المكتب الفني، حصر الكميات، وإعداد جداول الـ BOQ",
+        author: "قسم إدارة المشروعات والمكتب الفني",
+        subject: "المكتب الفني وإدارة المشاريع",
+        curriculum: "تطبيقي مهني",
+        category: "علوم هندسية وتطبيقية",
+        pages: 132,
+        downloads: 19800,
+        quote: "المكتب الفني هو غرفة العمليات الحقيقية للمشروع؛ فيه تتحول التصاميم النظرية إلى واقع قابل للبناء والتمويل، ومن لا يتقن قراءة ما وراء خطوط المخطط سيتحمل تكلفة أخطائه أمتاراً خرسانية وأنابيب مهدورة في الموقع.",
+        excerpt: "دليل عملي للمهندس المحترف يغطي: أصول قراءة ومطابقة المخططات التنفيذية (Shop Drawings)، تفكيك مواصفات الـ CSI MasterFormat، الطرق المعيارية لحصر الأعمال الترابية وشبكات الري والبنية التحتية واللاندسكيب (POMI / NRM2)، وإعداد جداول الكميات والتسعير، مع دورة اعتمادات المواد (Material Submittals) ونماذج المستخلصات الشهرية (IPC)."
+      },
+      {
+        id: 103,
+        price: { AE: 90, SA: 95, EG: 690 },
+        code: "SPC-302",
+        wing: "engineering",
+        level: "متقدم",
+        title: "هندسة اللاندسكيب وحساب المقننات المائية في البيئات الجافة",
+        author: "م. عمرو سليم (Eng. Amr Selim)",
+        subject: "تنسيق المواقع والمقننات المائية",
+        curriculum: "تطبيقي مهني",
+        category: "علوم هندسية وتطبيقية",
+        pages: 128,
+        downloads: 14100,
+        quote: "إن تصميم اللاندسكيب في الصحراء ليس معركة لفرض غابات استوائية على بيئة قاحلة، بل هو فن التناغم الذكي؛ أن تبني واحة خضراء مبهجة بأقل قطرة ماء ممكنة، عبر فهم فسيولوجيا النبات وخصائص المناخ.",
+        excerpt: "مرجع شامل يجمع بين الفن المعماري والأساس البيولوجي والهيدروليكي: حساب البخر-نتح المرجعي (ETo) وفق معادلة FAO-56، تطبيق معاملات الأنواع (KL) لحساب الميزانية المائية المعتمدة (Estidama / Al Sa'fat)، تقسيم النطاقات الإروائية (Hydrozoning)، وموسوعة فنية للأشجار والنخيل والمغطيات والنجيل المناسب لمناخ الإمارات ومصر."
+      },
+      {
+        id: 104,
+        price: { AE: 75, SA: 80, EG: 590 },
+        code: "APP-202",
+        wing: "engineering",
+        level: "متقدم",
+        title: "هندسة محطات الضخ واختيار المضخات الهيدروليكية",
+        author: "قسم الهندسة الميكانيكية والهيدروليكية",
+        subject: "محطات الضخ والميكانيكا المائية",
+        curriculum: "تطبيقي مهني",
+        category: "علوم هندسية وتطبيقية",
+        pages: 96,
+        downloads: 11850,
+        quote: "المضخة هي قلب الشبكة النابض؛ إذا اختيرت أكبر من اللازم أهدرت الطاقة وتلفت الصمامات، وإذا اختيرت أصغر من اللازم خنقت التدفق وجف المحصول، ونقطة الكفاءة القصوى (BEP) هي الموضع الوحيد الذي يلتقي فيه استقرار التشغيل مع الاقتصاد.",
+        excerpt: "شرح معمق لحسابات الضاغط الديناميكي الكلي (TDH)، قراءة منحنيات أداء المضخات الطاردة المركزية، حسابات ظاهرة التكهف ومنعها (NPSHa vs NPSHr)، التوصيل على التوالي والتوازي، الحماية من المطرقة المائية، وأنظمة مغيرات التردد الذكية (VFD) للتحكم الدقيق بالضغط وتوفير الطاقة."
+      },
+      {
+        id: 105,
+        price: { AE: 65, SA: 70, EG: 490 },
+        code: "FND-102",
+        wing: "engineering",
+        level: "متوسط",
+        title: "كيمياء التربة ومحاليل المياه وإدارة الملوحة في الأراضي المستصلحة",
+        author: "قسم العلوم الزراعية والأراضي",
+        subject: "كيمياء الأراضي واستصلاح الملوحة",
+        curriculum: "علوم زراعية تطبيقية",
+        category: "علوم هندسية وتطبيقية",
+        pages: 108,
+        downloads: 13200,
+        quote: "إن النبات لا يرى التربة ككتلة من الرمال أو الطين، بل يراها كوسط كيميائي ومحلول مغذٍ مشحون بالأيونات؛ وحين ترتفع الملوحة، يموت النبات عطشاً والماء يحيط بجذوره بسبب انقلاب الضغط الأسموزي.",
+        excerpt: "قراءة وتحليل تقارير التربة والمياه المختبرية، التمييز بين الأراضي الملحية والصودية، حسابات متطلبات الغسيل (Leaching Requirement LR)، معادلات إضافة الجبس الزراعي لخفض الصوديوم المتبادل (ESP)، والتعامل الآمن مع مياه الصرف المعالجة (TSE) والآبار الجوفية في المشاريع الصحراوية."
+      },
+
+      // ==============================================================
+      // 2. جناح الاستدامة والنظم المتكاملة (WEF NEXUS & CIRCULARITY)
+      // ==============================================================
+      {
+        id: 201,
+        price: { AE: 120, SA: 125, EG: 950 },
+        code: "SYS-401",
+        wing: "nexus",
+        level: "تكاملي",
+        title: "ترابط المياه والطاقة والغذاء (WEF Nexus): الحسابات والنظم والسياسات",
+        author: "فريق أبحاث الاستدامة وهندسة النظم",
+        subject: "النظم التكاملية والاستدامة الكبرى",
+        curriculum: "ماستركلاس دولي",
+        category: "استدامة ونظم متكاملة",
+        pages: 146,
+        downloads: 21500,
+        quote: "إن الماء والكهرباء ورغيف الخبز ليست سلعاً منفصلة تُدار في وزارات متباعدة، بل هي أوجه ثلاثة لعملة فيزيائية واحدة؛ كل لتر ماء يُضخ في الصحراء يحمل بداخله واطاً كهربائياً محترقاً، وكل سعرة حرارية نأكلها هي نتاج مكعبات مائية وكيلوواطات مستهلكة، ومن يحاول حل أزمة أحدهم بمعزل عن الآخرين يعجّل بانهيار المنظومة كلها.",
+        excerpt: "المنهج التكاملي العالمي الأبرز الذي يربط: استهلاك الطاقة في تحلية ونقل المياه، استهلاك المياه في تبريد محطات الطاقة، واستهلاك الغذاء لكليهما. يتضمن حسابات البصمة المائية للطاقة، والبصمة الطاقية للمياه، محاكاة مشاريع زراعية تعتمد على الطاقة الشمسية والآبار، ونمذجة تدفقات الموارد الحيوية لاتخاذ قرارات تنموية متزنة."
+      },
+      {
+        id: 202,
+        price: { AE: 95, SA: 100, EG: 750 },
+        code: "MGT-501",
+        wing: "nexus",
+        level: "تكاملي",
+        title: "تقييم دورة الحياة (LCA) والمحاسبة الكربونية والاقتصاد الدائري",
+        author: "قسم الاقتصاد البيئي وحوكمة الموارد",
+        subject: "المحاسبة البيئية وإدارة الأثر",
+        curriculum: "ماستركلاس دولي",
+        category: "استدامة ونظم متكاملة",
+        pages: 120,
+        downloads: 15300,
+        quote: "إن الحكم على خضرة المشروع أو استدامته لا يُقاس بيوم افتتاحه، بل برحلته الكاملة من المهد إلى اللحد (From Cradle to Grave)؛ فما فائدة زراعة شجرة إذا كانت الطاقة المستهلكة في نقلها وتسميدها وضخ مياهها تطلق من الكربون أضعاف ما تمتصه أوراقها؟",
+        excerpt: "تطبيق معايير الأيزو الدولية (ISO 14040/44) في قياس الأثر البيولوجي والكربوني الحقيقي للمشاريع الإنشائية والزراعية، حساب الانبعاثات بنطاقاتها الثلاثة (Scopes 1, 2, 3)، واستراتيجيات الاقتصاد الدائري في إعادة استغلال المخلفات العضوية والصناعية ومياه الصرف."
+      },
+
+      // ==============================================================
+      // 3. جناح الفكر والتراث الإنساني (HERITAGE WING - 20 عملاً)
+      // ==============================================================
+      // د. مصطفى محمود
+      {
+        id: 1,
+        code: "LIT-01",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "حوار مع صديقي الملحد",
+        author: "د. مصطفى محمود",
+        subject: "فكر وفلسفة وإيمان",
+        curriculum: "ثقافي وعام",
+        category: "أدب وفكر",
+        pages: 148,
+        downloads: 14820,
+        quote: "إنما العلم وسيلة لمعرفة الصانع.. والإيمان عقلٌ فطن لا خمول فيه.",
+        excerpt: "يناقش الكتاب بأسلوب علمي ومنطقي أعمق المسائل الوجودية: نشأة الكون، حرية الإرادة الإنسانية، والتوازن الدقيق لقوانين الفيزياء كبرهان على الحكمة المطلقة."
+      },
+      {
+        id: 2,
+        code: "LIT-02",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "رحلتي من الشك إلى الإيمان",
+        author: "د. مصطفى محمود",
+        subject: "فلسفة الوجود والروح",
+        curriculum: "ثقافي وعام",
+        category: "أدب وفكر",
+        pages: 124,
+        downloads: 19400,
+        quote: "استغرقت الرحلة ثلاثين سنة، قرأت خلالها الأديان ومذاهب الفلسفة.. حتى استقر قلبي على النور.",
+        excerpt: "سيرة فكرية صادقة ترصد التحول المعرفي للإنسان الباحث عن الحقيقة المجردة، مبرهناً أن الشك المنهجي هو أول درجات اليقين إذا قاده العقل المنصف."
+      },
+      {
+        id: 3,
+        code: "LIT-03",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "القرآن: محاولة لفهم عصري",
+        author: "د. مصطفى محمود",
+        subject: "إعجاز علمي وتأمل",
+        curriculum: "ثقافي وعام",
+        category: "أدب وفكر",
+        pages: 180,
+        downloads: 11250,
+        quote: "القرآن نزل لكل زمان ومكان، وكلما تقدم العلم كشف عن وجه جديد من إعجازه.",
+        excerpt: "قراءة معاصرة في آيات الخلق وتكوين الأجنة والنظام الكوني، وربط الاكتشافات الفلكية والبيولوجية بالآيات الكريمة."
+      },
+      {
+        id: 4,
+        code: "LIT-04",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "أينشتاين والنسبية",
+        author: "د. مصطفى محمود",
+        subject: "فيزياء وفلسفة العلم",
+        curriculum: "ثقافي وعام",
+        category: "أدب وفكر",
+        pages: 116,
+        downloads: 8760,
+        quote: "الزمان ليس نهراً ينساب رتيباً، بل هو بعدٌ يمتد وينكمش مع سرعة المادة وجاذبيتها.",
+        excerpt: "شرح أدبي تطبيقي عبقري للنظرية النسبية الخاصة والعامة، يفكك مفاهيم الزمان والمكان وسرعة الضوء وانحناء الفضاء لغير المتخصصين بأبسط أسلوب علمي."
+      },
+
+      // الإمام أبو حامد الغزالي
+      {
+        id: 5,
+        code: "LIT-05",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "إحياء علوم الدين",
+        author: "الإمام أبو حامد الغزالي",
+        subject: "تزكية وفقه وأخلاق",
+        curriculum: "تراث إسلامي",
+        category: "فقه وأصول",
+        pages: 1920,
+        downloads: 28400,
+        quote: "العلم بلا عمل جنون، والعمل بغير علم لا يكون.",
+        excerpt: "موسوعة الأخلاق والتربية الإسلامية العظمى. يعالج أمراض القلوب، ويفصّل مراتب العبادات من الظاهر إلى الباطن، ويضع ميثاقاً صارماً لأخلاق المعلم والمتعلم."
+      },
+      {
+        id: 6,
+        code: "LIT-06",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "المنقذ من الضلال والمفصح بالأحوال",
+        author: "الإمام أبو حامد الغزالي",
+        subject: "منهجية البحث والعقل",
+        curriculum: "تراث إسلامي",
+        category: "أدب وفكر",
+        pages: 132,
+        downloads: 13650,
+        quote: "من لم يشك لم ينظر، ومن لم ينظر لم يبصر، ومن لم يبصر بقي في العمى والضلال.",
+        excerpt: "البيان التأسيسي للمنهج النقدي في التراث العربي والإسلامي. يسرد فيه الغزالي رحلته بين مذاهب المتكلمين والفلاسفة حتى وصل إلى برد اليقين."
+      },
+      {
+        id: 7,
+        code: "LIT-07",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "تهافت الفلاسفة",
+        author: "الإمام أبو حامد الغزالي",
+        subject: "نقد المنطق والفلسفة",
+        curriculum: "تراث إسلامي",
+        category: "أدب وفكر",
+        pages: 260,
+        downloads: 9800,
+        quote: "لا بد من محاججة الخصم بأدواته المنطقية ذاتها لبيان عواره واضطراب حججه.",
+        excerpt: "كتاب المحاججة الفلسفية الأكبر؛ ناقش فيه الغزالي فلاسفة المشائية في 20 مسألة كبرى حول أزلية العالم ونظام السببية ومعرفة الكليات."
+      },
+      {
+        id: 8,
+        code: "LIT-08",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "أيها الولد (رسالة المتعلم)",
+        author: "الإمام أبو حامد الغزالي",
+        subject: "تربية وسلوك الطالب",
+        curriculum: "تراث إسلامي",
+        category: "فقه وأصول",
+        pages: 84,
+        downloads: 16200,
+        quote: "لو قرأت العلم مائة سنة وجمعت ألف كتاب، لم تكن مستعداً لرحمة الله إلا بالعمل.",
+        excerpt: "وصية تربوية جامعة توضح كيف يستثمر الطالب وقته، وكيف ينقي نيته في طلب المعرفة ويحول العلوم النظرية إلى سلوك حي ينفع الناس."
+      },
+
+      // الإمام الشافعي
+      {
+        id: 9,
+        code: "LIT-09",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "الرسالة في أصول الفقه",
+        author: "الإمام محمد بن إدريس الشافعي",
+        subject: "أصول الاستدلال والتشريع",
+        curriculum: "تراث إسلامي",
+        category: "فقه وأصول",
+        pages: 620,
+        downloads: 14300,
+        quote: "ما جادلت أحداً إلا تمنيت أن يظهر الله الحق على لسانه دوني.",
+        excerpt: "أول كتاب كُتب في تاريخ الإسلام لتقعيد علم أصول الفقه، وضبط قواعد القياس والناسخ والمنسوخ والاستنباط التشريعي الصارم."
+      },
+      {
+        id: 10,
+        code: "LIT-10",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "ديوان الإمام الشافعي",
+        author: "الإمام محمد بن إدريس الشافعي",
+        subject: "حكمة وشعر وأخلاق طالب العلم",
+        curriculum: "تراث إسلامي",
+        category: "أدب وفكر",
+        pages: 140,
+        downloads: 22100,
+        quote: "أخي لن تنال العلم إلا بستةٍ.. سأنبيك عن تفصيلها ببيان: ذكاءٌ وحرصٌ واجتهادٌ وبُلغةٌ.. وصحبةُ أستاذٍ وطولُ زمانِ.",
+        excerpt: "أعذب ما قيل في أدب النفس، وآداب التعلم، والتحفيز على السفر وطلب المعرفة، والصبر على المعلم، والتواضع عند بلوغ المراتب العليا."
+      },
+      {
+        id: 11,
+        code: "LIT-11",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "الأم في الفقه المقارن",
+        author: "الإمام محمد بن إدريس الشافعي",
+        subject: "الفقه المقارن والمذهب الجديد",
+        curriculum: "تراث إسلامي",
+        category: "فقه وأصول",
+        pages: 2800,
+        downloads: 8900,
+        quote: "رأيي صواب يحتمل الخطأ، ورأي غيري خطأ يحتمل الصواب.",
+        excerpt: "الموسوعة الفقهية الكبرى التي تمثل المذهب الجديد للإمام الشافعي بمصر، تتجلى فيها عبقرية المقارنة والترجيح بين الأدلة النقلية والعقلية بأعلى درجات الإنصاف."
+      },
+
+      // د. طه حسين
+      {
+        id: 12,
+        code: "LIT-12",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "الأيام (السيرة الذاتية الكاملة)",
+        author: "د. طه حسين",
+        subject: "أدب وسيرة كفاح وإرادة",
+        curriculum: "أدب عربي معاصر",
+        category: "سير وتراجم",
+        pages: 360,
+        downloads: 31200,
+        quote: "إن حب الاستطلاع يولد مع الإنسان، ولكنه يضعف كلما تقدم في السن إلا عند العظماء.",
+        excerpt: "أيقونة الأدب العربي الحديث؛ قصة صبي فقد بصره في قرية ريفية فقيرة، لكن بصيرته وعزيمته قادته إلى مشيخة الأزهر وجامعة السوربون حتى أصبح عميد الأدب العربي."
+      },
+      {
+        id: 13,
+        code: "LIT-13",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "في الشعر الجاهلي",
+        author: "د. طه حسين",
+        subject: "نقد أدبي ومنهج ديكارتي",
+        curriculum: "أدب عربي معاصر",
+        category: "أدب وفكر",
+        pages: 210,
+        downloads: 12400,
+        quote: "الشك أساس اليقين، والبحث التاريخي يتطلب تجرد العالم من كل عاطفة مسبقة.",
+        excerpt: "الكتاب الذي أحدث ثورة كبرى في الدراسات الأدبية والنقدية العربية؛ طبق فيه المنهج الديكارتي الشكي في فحص الروايات الشفوية والنصوص التاريخية."
+      },
+      {
+        id: 14,
+        code: "LIT-14",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "حديث الأربعاء (الأجزاء الثلاثة)",
+        author: "د. طه حسين",
+        subject: "تاريخ ونقد الشعر العربي",
+        curriculum: "أدب عربي معاصر",
+        category: "أدب وفكر",
+        pages: 720,
+        downloads: 9400,
+        quote: "الشعر مرآة الوجدان القومي، ولن تفهم تاريخ أمة إلا إذا فهمت شعراءها.",
+        excerpt: "دراسة نقدية أدبية باذخة لتاريخ الشعر العربي عبر العصور: الأموي والعباسي والأندلسي، تقدم قراءة تحليلية لنوابغ الشعراء كبشار والمتنبي وأبي تمام."
+      },
+      {
+        id: 15,
+        code: "LIT-15",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "مستقبل الثقافة في مصر",
+        author: "د. طه حسين",
+        subject: "فلسفة التعليم والنهضة",
+        curriculum: "أدب عربي معاصر",
+        category: "أدب وفكر",
+        pages: 310,
+        downloads: 10800,
+        quote: "التعليم كالماء والهواء، حق طبيعي لكل مواطن لا يجوز حجبُه ولا المساومة عليه.",
+        excerpt: "المانيفستو الاستراتيجي لبناء التعليم الحديث والمجاني؛ يطرح رؤية شاملة لتطوير المدارس والجامعات وإعداد المعلمين والربط بين الأصالة والمعاصرة."
+      },
+
+      // عباس محمود العقاد
+      {
+        id: 16,
+        code: "LIT-16",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "عبقرية محمد ﷺ",
+        author: "عباس محمود العقاد",
+        subject: "سيرة تحليلية ونفسية",
+        curriculum: "فكر وسير",
+        category: "سير وتراجم",
+        pages: 230,
+        downloads: 27500,
+        quote: "إن العظمة في النبي ليست في جانب واحد، بل في تمام التوازن بين كل الصفات الإنسانية النبيلة.",
+        excerpt: "تحليل نفسي وعسكري وإنساني فذ للقيادة النبوية الشريفة؛ يبرز العقاد كيف اجتمعت صفات القائد العبقري، والحاكم العادل، والمربي الرحيم."
+      },
+      {
+        id: 17,
+        code: "LIT-17",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "عبقرية عمر بن الخطاب",
+        author: "عباس محمود العقاد",
+        subject: "سيرة وإدارة وعدالة",
+        curriculum: "فكر وسير",
+        category: "سير وتراجم",
+        pages: 250,
+        downloads: 21300,
+        quote: "كان عمر رجلاً لا يخاف الحق، وأعظم ما فيه أنه كان يملك قوة النفس التي تقهر النفس.",
+        excerpt: "دراسة معمقة في الشخصية القيادية للفاروق عمر، وكيف أسس أركان الدولة المدنية، وفصل القضاء عن الولاية، ووضع قواعد الرقابة والمحاسبة الإدارية."
+      },
+      {
+        id: 18,
+        code: "LIT-18",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "التفكير فريضة إسلامية",
+        author: "عباس محمود العقاد",
+        subject: "فلسفة العقل في الإسلام",
+        curriculum: "فكر وسير",
+        category: "أدب وفكر",
+        pages: 190,
+        downloads: 17800,
+        quote: "الإسلام لا يطلب منك أن تلغي عقلك لتؤمن، بل يأمرك بإعمال عقلك لتبلغ الإيمان.",
+        excerpt: "يستعرض الآيات القرآنية التي تدعو للتدبر والنظر واستقراء قوانين الطبيعة، ويثبت أن تعطيل العقل وتعطيل المنطق يناقضان جوهر الرسالة الإسلامية."
+      },
+      {
+        id: 19,
+        code: "LIT-19",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "أنا (السيرة الذاتية)",
+        author: "عباس محمود العقاد",
+        subject: "سيرة أدبية وتكوين عصامي",
+        curriculum: "فكر وسير",
+        category: "سير وتراجم",
+        pages: 280,
+        downloads: 14200,
+        quote: "الكتب ليست زينة المجالس، بل هي عيون إضافية نرى بها ما خفي من أسرار الحياة.",
+        excerpt: "سيرة ذاتية ملهمة لعملاق الفكر الذي لم ينل سوى الشهادة الابتدائية، ثم كوّن نفسه بالقراءة والمطالعة حتى أصبح أستاذ الأساتذة وموسوعة تمشي على قدمين."
+      },
+      {
+        id: 20,
+        code: "LIT-20",
+        wing: "heritage",
+        level: "تراث وفكر",
+        title: "الله (نشأة العقيدة الإلهية)",
+        author: "عباس محمود العقاد",
+        subject: "تاريخ الأديان والأنثروبولوجيا",
+        curriculum: "فكر وسير",
+        category: "أدب وفكر",
+        pages: 340,
+        downloads: 13100,
+        quote: "تطور الوعي الإنساني كان دائماً يوازي ارتقاء تصوره للذات الإلهية نحو التوحيد الخالص.",
+        excerpt: "دراسة تاريخية مقارنة لتطور الإدراك البشري لفكرة الألوهية عبر الحضارات القديمة: من الطوطمية إلى التعددية وصولاً إلى التوحيد الكامل في رسالات السماء."
+      },
+
+      // ==============================================================
+      // 4. جناح المناهج التأسيسية المدرسية والجامعية (STEM)
+      // ==============================================================
+      {
+        id: 21,
+        price: { AE: 25, SA: 25, EG: 190 },
+        code: "STEM-01",
+        wing: "foundational",
+        level: "تأسيسي",
+        title: "ملخص الفيزياء المتقدمة وحسابات كيرشوف",
+        author: "قسم الفيزياء والدوائر الكهربائية",
+        subject: "فيزياء ومحاكاة كهربائية",
+        curriculum: "منهج الإمارات والوزاري",
+        category: "مناهج تأسيسية",
+        pages: 64,
+        downloads: 18900,
+        quote: "القانون الفيزيائي ليس معادلة تُحفظ، بل هو كشفٌ لكيفية سريان القوى وتوازن الطاقة في المادة.",
+        excerpt: "تفكيك شامل لقوانين كيرشوف للجهد والتيار، مع دوائر محاكاة بصرية، وحلول تفصيلية لنماذج اختبارات الثانوية والجامعة التأسيسية."
+      },
+      {
+        id: 22,
+        price: { AE: 25, SA: 25, EG: 190 },
+        code: "STEM-02",
+        wing: "foundational",
+        level: "تأسيسي",
+        title: "مذكرة التفاضل والتكامل وتطبيقات المساحات",
+        author: "قسم الرياضيات والتحليل الحسابي",
+        subject: "رياضيات وتفاضل وتكامل",
+        curriculum: "المنهج العام والثانوية",
+        category: "مناهج تأسيسية",
+        pages: 72,
+        downloads: 24500,
+        quote: "التفاضل يصف معدل تغير اللحظة، والتكامل يجمع تلك اللحظات لبناء الواقع.",
+        excerpt: "مذكرة مكثفة تغطي قواعد الاشتقاق، سلوك الدوال، حساب المساحات والحجوم الدورانية، مع مسائل منتقاة لقياس مستويات الفهم والتفكير النقدي."
+      },
+      {
+        id: 23,
+        price: { AE: 25, SA: 25, EG: 190 },
+        code: "STEM-03",
+        wing: "foundational",
+        level: "تأسيسي",
+        title: "دليل الكيمياء العضوية وتفاعلات الهيدروكربونات",
+        author: "قسم الكيمياء والتحاليل المخبرية",
+        subject: "كيمياء عضوية وتجارب",
+        curriculum: "منهج الإمارات ومصر",
+        category: "مناهج تأسيسية",
+        pages: 58,
+        downloads: 15300,
+        quote: "الكيمياء تبدأ حين تدرك أن الرابطة الذرية ليست خطاً في ورقة، بل طاقة جذب تدير كل ما تراه حولك.",
+        excerpt: "شرح تفاعلي لتسمية مركبات الألكانات والألكينات والكحولات، وميكانيكية تفاعلات الاستبدال والإضافة، مع خرائط مفاهيم ملونة."
+      }
+    ];
+
+    let activeWing = "all";
+    let activeLevel = "all";
+    let searchQuery = "";
+    let currentOpenedBook = null;
+    let selectedPayBook = null;
+    let selectedCurrency = "AED";
+
+    const currencyRates = {
+      AED: { symbol: "AED", rate: 1, label: "درهم إماراتي" },
+      SAR: { symbol: "SAR", rate: 1, label: "ريال سعودي" },
+      EGP: { symbol: "EGP", rate: 12.67, label: "جنيه مصري" },
+      USD: { symbol: "USD", rate: 0.272, label: "دولار أمريكي" }
+    };
+
+    // -------------------------------------------------------------
+    // 2. MANUSCRIPT DATABASE (Classical Heritage + Applied)
+    // -------------------------------------------------------------
+    const manuscriptDatabase = {
+
+      // -----------------------------------------------------------
+      // BOOK 5: إحياء علوم الدين - الإمام أبو حامد الغزالي
+      // -----------------------------------------------------------
+      5: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40 shadow-md">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي إسلامي وإنساني حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">متاح لجميع طلبة العلم والباحثين بدون أي قيود أو رسوم</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">
+        وقف لوجه الله تعالى
+      </span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <span class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">كود المرجع: LIT-05 · تصنيف: تزكية وفقه وسلوك</span>
+      <span class="text-xs font-bold text-emerald-300 bg-emerald-950/80 border border-emerald-400/30 px-3 py-1 rounded-full">
+        4 أرباع كاملة · 40 كتاباً جامعاً
+      </span>
+    </div>
+    <h3 class="text-xl sm:text-2xl font-black text-white mt-3 leading-snug">إحياء علوم الدين</h3>
+    <p class="text-xs sm:text-sm text-cyan-200 mt-1 font-semibold">تأليف: حجة الإسلام الإمام أبو حامد محمد بن محمد الغزالي الطوسي (ت 505 هـ)</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block flex items-center gap-2">
+      <span class="text-cyan-400">🏛️</span> الهيكل الجامع لأرباع الإحياء الأربعة:
+    </strong>
+    
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+      <div class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/25 space-y-2">
+        <strong class="text-cyan-300 font-black text-xs block">١. ربع العبادات (١٠ كتب)</strong>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          كتاب العلم وفضله وفرض طلبه، قواعد العقائد، أسرار الطهارة، الصلاة، الزكاة، الصوم، الحج، آداب تلاوة القرآن، الأذكار والدعوات، وترتيب الأوراد.
+        </p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/25 space-y-2">
+        <strong class="text-cyan-300 font-black text-xs block">٢. ربع العادات (١٠ كتب)</strong>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          آداب الأكل والضيافة، النكاح، الكسب والمعاش والحلال والحرام، الصحبة وحقوق الأخوة، العزلة، السفر، السماع، الأمر بالمعروف، وأخلاق النبوة.
+        </p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/25 space-y-2">
+        <strong class="text-amber-300 font-black text-xs block">٣. ربع المهلكات (١٠ كتب)</strong>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          شرح عجائب القلب، رياضة النفس، كسر شهوتي البطن والفرج، آفات اللسان العشرون، الغضب والحقد والحسد، ذم الدنيا، ذم البخل، ذم الجاه والرياء، ذم الكبر، وذم الغرور.
+        </p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/25 space-y-2">
+        <strong class="text-emerald-300 font-black text-xs block">٤. ربع المنجيات (١٠ كتب)</strong>
+        <p class="text-[11px] text-slate-300 leading-relaxed">
+          التوبة وشروطها، الصبر والشكر، الخوف والرجاء، الفقر والزهد، التوحيد والتوكل، المحبة والشوق، النية والصدق والإخلاص، المراقبة والمحاسبة، التفكر، وذكر الموت.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/30 space-y-3 font-serif">
+    <div class="flex items-center justify-between border-b border-cyan-400/20 pb-2">
+      <strong class="text-xs font-black text-amber-300 font-sans">📖 نص من كتاب العلم (الباب الأول: في فضل العلم والتعليم والتعلّم):</strong>
+      <span class="text-[10px] text-slate-400 font-mono">نص المخطوط الأصلي</span>
+    </div>
+    <div class="p-3 rounded-xl bg-cyan-950/20 border-r-4 border-cyan-400 text-xs sm:text-sm text-slate-100 leading-loose">
+      «... اعلم أن العلم أشرف ما يرغب فيه الراغب، وأفضل ما يكتسبه الكاسب؛ إذ هو الموصل إلى سعادة الأبد، والوسيلة إلى القرب من رب العالمين... واعلم أن مثل العالم بعلمه كمثل السراج يضيء لغيره ولا يحترق في نفسه إذا راعى الإخلاص؛ فالطالب الحقيقي هو الذي يتعلم ليزكي نفسه، ويرفع الجهل عن عقله، ويعمل بما علم ليكون علمه حجة له لا عليه...»
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 6: المنقذ من الضلال والمفصح بالأحوال - الإمام أبو حامد الغزالي
+      // -----------------------------------------------------------
+      6: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">السيرة الفكرية والشك المنهجي نحو اليقين</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-06</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">المنقذ من الضلال والمفصح بالأحوال</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: الإمام أبو حامد الغزالي — خلاصة التجربة الروحية والمعرفية</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 مسارات البحث عن الحقيقة في المنقذ:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. مدخل الشك المنهجي:</strong> إسقاط الثقة بالحواس والبديهيات العقلية للوصول إلى اليقين المطلق.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. محاكمة المتكلمين والباطنية:</strong> كشف حدود علم الكلام ونقد فكرة التعليم المغلق عند الباطنية.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. تفكيك الفلسفة والمنطق:</strong> فرز العلوم الرياضية والطبيعية عن الإلهيات ومواطن الزلل الفلسفي.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. طريق الذوق واليقين:</strong> الانكشاف القلبي ونور النبوة، والانتقال من العلم بالشيء إلى تذوقه والتحقق به.
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/30 text-xs sm:text-sm leading-relaxed text-slate-100 font-serif">
+    «... فأعضل هذا الداء ودام قريباً من شهرين، أنا فيهما على مذهب السفسطة بحكم الحال لا بحكم النطق والمقال؛ حتى شفى الله تعالى من ذلك المرض، وعادت النفس إلى الصحة والاعتدال، ولم يكن ذلك بنظم دليل وترتيب كلام، بل بنور قذفه الله تعالى في الصدر، وذلك النور هو مفتاح أكثر المعارف...»
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 7: تهافت الفلاسفة - الإمام الغزالي
+      // -----------------------------------------------------------
+      7: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">نقد المنطق الأرسطي وتأسيس نظرية السببية</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-07</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">تهافت الفلاسفة</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: الإمام أبو حامد الغزالي — 340 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 المسائل العشرين ونظرية السببية:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. نقد قدم العالم:</strong> إثبات حدوث الكون بالدليل العقلي والرياضي الصارم.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. نظرية الاقتران لا العلية:</strong> السببية اقتران عادي متكرر بمشيئة الخالق، وليست ضرورة ذاتية كاحتراق القطن بملامسة النار.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. إحاطة العلم الإلهي:</strong> إثبات علم الله التام بالكليات والجزئيات ودقائق الذرات.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. البعث والمعاد:</strong> إثبات حشر الأجساد والأرواح وبطلان قصر الثواب والعقاب على التجرد العقلي.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 8: أيها الولد (رسالة المتعلم) - الإمام الغزالي
+      // -----------------------------------------------------------
+      8: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">الوصية الذهبية لإصلاح النية وقيمة الوقت والعمل</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-08</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">أيها الولد (رسالة إلى طالب العلم)</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: الإمام أبو حامد الغزالي</p>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/30 text-xs sm:text-sm leading-relaxed text-slate-100 font-serif">
+    «... أيها الولد، كم من ليلة أحييتها بتكرار العلم ومطالعة الكتب، وحرمت على نفسك النوم! فلا أعلم ما كان الباعث لك؟ إن كانت نيتك نيل عرض الدنيا وجذب حطامها والمباهاة بين الأقران، فويل لك ثم ويل لك! وإن كان قصدك إحياء شريعة النبي ﷺ وتهذيب أخلاقك وكسر النفس الأمارة بالسوء، فطوبى لك ثم طوبى لك... أيها الولد: العلم بلا عمل جنون، والعمل بغير علم لا يكون!...»
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 9: الرسالة في أصول الفقه - الإمام محمد بن إدريس الشافعي
+      // -----------------------------------------------------------
+      9: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">أول كتاب كُتب في علم أصول الفقه ومناهج الاستدلال</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-09</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">الرسالة في أصول الفقه</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: الإمام أبو عبد الله محمد بن إدريس الشافعي المطلبي (ت 204 هـ)</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 القواعد التأسيسية لفلسفة التشريع في الرسالة:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. مراتب البيان الخمسة:</strong> نص القرآن المجرد، البيان بالسنة المؤكدة، البيان بالسنة المفسرة للمجمل، والبيان بالاجتهاد والقياس.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. حجية خبر الآحاد:</strong> إرساء القواعد العلمية الصارمة لتوثيق الرواة وقبول الحديث الصحيح.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. الناسخ والمنسوخ:</strong> فقه السياق والترتيب الزمني لنزول التشريعات.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. ضوابط القياس:</strong> ربط الفرع بالأصل بعلة جامعة مستنبطة، وإبطال الاستحسان المبني على الهوى.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 10: ديوان الإمام الشافعي
+      // -----------------------------------------------------------
+      10: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">روائع الحكمة والأخلاق وعزة النفس</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-10</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">ديوان الإمام الشافعي</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">جمع وتحقيق درر الحكمة الشعرية للإمام الشافعي</p>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/30 text-xs sm:text-sm leading-loose text-slate-100 font-serif space-y-3">
+    <p>دَعِ الأَيَّامَ تَفْعَلُ مَا تَشَاءُ ... وَطِبْ نَفْساً إِذَا حَكَمَ القَضَاءُ<br>
+    وَلا تَجْزَعْ لِحَادِثَةِ اللَّيَالِي ... فَمَا لِحَوَادِثِ الدُّنْيَا بَقَاءُ<br>
+    وَكُنْ رَجُلاً عَلَى الأَهْوَالِ جَلْداً ... وَشِيمَتُكَ السَّمَاحَةُ وَالوَفَاءُ</p>
+    <hr class="border-cyan-400/20 my-2">
+    <p>تَعَلَّمْ فَلَيْسَ المَرْءُ يُولَدُ عَالِماً ... وَلَيْسَ أَخُو عِلْمٍ كَمَنْ هُوَ جَاهِلُ<br>
+    وَإِنَّ كَبِيرَ القَوْمِ لا عِلْمَ عِنْدَهُ ... صَغِيرٌ إِذَا التَفَّتْ عَلَيْهِ المَحَافِلُ</p>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 16: عبقرية محمد ﷺ - عباس محمود العقاد
+      // -----------------------------------------------------------
+      16: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">تحليل العبقرية الإنسانية والقيادية للنبي الخاتم</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-16</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">عبقرية محمد ﷺ</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: عملاق الفكر العربي عباس محمود العقاد — 240 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 وجوه العبقرية في سيرة النبي الأعظم:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. عبقرية الداعية:</strong> مواءمة الخطاب مع طبائع النفوس وتحويل الأعراب إلى أمة قائدة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. العبقرية العسكرية:</strong> الشجاعة الثابتة، التخطيط الاستراتيجي، وحقن الدماء عند فتح مكة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. العبقرية السياسية:</strong> وثيقة المدينة كأول دستور مدني يضمن حقوق المواطنة والتعايش.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. العبقرية الإنسانية:</strong> الصدق المطلق، الرحمة بالضعفاء، والتواضع في ذروة النصر.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 17: عبقرية عمر بن الخطاب - عباس محمود العقاد
+      // -----------------------------------------------------------
+      17: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">فلسفة العدل، بناء الدولة، وحقوق الإنسان</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-17</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">عبقرية عمر بن الخطاب</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: عباس محمود العقاد — 220 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 مفاتيح شخصية الفاروق:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. الجندي والعدل المحض:</strong> القوة التي تخضع للحق بلا تردد، ومحاسبة الولاة وأولياء العهد.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. تأسيس الإدارة المدنية:</strong> تدوين الدواوين، تنظيم البريد، التقويم الهجري، وإنشاء بيت المال.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. فقه المصلحة والواقع:</strong> اجتهادات عام الرمادة، وإيقاف سهم المؤلفة قلوبهم لتبدل العلة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. الإعلان الخالد للحرية:</strong> «متى استعبدتم الناس وقد ولدتهم أمهاتهم أحراراً؟».
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 18: التفكير فريضة إسلامية - عباس محمود العقاد
+      // -----------------------------------------------------------
+      18: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">إلزامية العقل والتدبر في المنظور القرآني</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-18</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">التفكير فريضة إسلامية</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: عباس محمود العقاد — 192 صفحة</p>
+  </div>
+
+  <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/30 text-xs sm:text-sm leading-relaxed text-slate-100 font-serif">
+    «... إن القرآن الكريم لا يذكر العقل إلا في مقام التعظيم والحث على العمل به؛ فالإسلام لا يكتفي بإباحة التفكير، بل يوجبه ويجعله فريضة دينية محكمة على كل مسلم... ولا يقبل من الإنسان أن يعطل عقله بالتقليد الأعمى للموروثات أو اتباع الظن والهوى...»
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 1: حوار مع صديقي الملحد - د. مصطفى محمود
+      // -----------------------------------------------------------
+      1: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">متاح للتحميل والطباعة بدون أي رسوم</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-01</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">حوار مع صديقي الملحد</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: د. مصطفى محمود — 188 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 فصول الحوار العقلي والبرهاني:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">الفصل الأول:</strong> لماذا خلق الله الشر والألم؟ حكمة الابتلاء والحرية الإنسانية.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">الفصل الثاني:</strong> ماذا بعد الموت؟ والبعث والنشور بميزان العقل والفيزياء.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">الفصل الثالث:</strong> الجنة والنار، ونسبية النعيم والعذاب وتجاوز البعد الزمني.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">الفصل الرابع:</strong> التوازن الكوني الدقيق وضبط الثوابت الفيزيائية كدليل على الصانع.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 2: رحلتي من الشك إلى الإيمان - د. مصطفى محمود
+      // -----------------------------------------------------------
+      2: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">رحلة البحث عن الحقيقة عبر العلم والتأمل</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-02</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">رحلتي من الشك إلى الإيمان</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: د. مصطفى محمود — 160 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 محطات الرحلة الفكرية الثمانية:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. النبأ العظيم:</strong> معضلة الوجود، ولماذا نحن هنا؟
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. الجسد والروح:</strong> تشريح الخلية الحية وسر الوعي الذي يتجاوز المادة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. العدل الأزلي:</strong> ميزان القسط الكوني وحتمية الحساب العادل.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. الوصول إلى النور:</strong> سكون النفس بالطمأنينة بعد عواصف القلق الفلسفي.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 4: أينشتاين والنسبية - د. مصطفى محمود
+      // -----------------------------------------------------------
+      4: {
+        isFree: true,
+        fullContent: `
+<div class="space-y-6 text-slate-200 font-sans" dir="rtl">
+  <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-[#0A3045] to-[#020B16] border border-emerald-400/40">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xl">📜</span>
+        <div>
+          <h4 class="text-sm font-black text-emerald-300">وقف معرفي حر ومجاني 100%</h4>
+          <span class="text-[11px] text-slate-300">فيزياء وفلسفة العلم للمفكرين</span>
+        </div>
+      </div>
+      <span class="text-xs font-mono font-bold text-emerald-200 bg-emerald-900/60 px-3 py-1 rounded-full border border-emerald-400/30">LIT-04</span>
+    </div>
+  </div>
+
+  <div class="border-b border-cyan-400/20 pb-4">
+    <h3 class="text-xl font-black text-white">أينشتاين والنسبية</h3>
+    <p class="text-xs text-cyan-200 mt-1 font-semibold">تأليف: د. مصطفى محمود — 144 صفحة</p>
+  </div>
+
+  <div class="space-y-3">
+    <strong class="text-sm font-black text-white block">📑 المحاور الفيزيائية والفلسفية:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">١. ثبات سرعة الضوء:</strong> تحطيم مفهوم الزمن المطلق وإثبات نسبية الحركة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٢. تكافؤ المادة والطاقة:</strong> معادلة E=mc² وانهيار مادية المادة الصلبة.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٣. هندسة الزمكان:</strong> الجاذبية كانحناء في النسيج الكوني لا كقوة جذب ميكانيكية.
+      </div>
+      <div class="p-3 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+        <strong class="text-cyan-300 block mb-1">٤. الأثر الفلسفي والإيماني:</strong> نهاية الغرور المادي والاعتراف بمحدودية الحواس البشرية.
+      </div>
+    </div>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 101: دبلومة شبكات الري الذكية والذكاء الاصطناعي - م. عمرو سليم
+      // -----------------------------------------------------------
+      101: {
+        isFree: false,
+        fullContent: `
+<div class="space-y-5 text-slate-200 font-sans" dir="rtl">
+  <div class="border-b border-cyan-400/20 pb-3 mb-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <span class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">كود المنهج: APP-201 · معتمد للعام 2026</span>
+      <span class="text-xs font-bold text-amber-300 bg-amber-950/80 border border-amber-400/30 px-3 py-1 rounded-full font-mono">
+        دبلومة مهنية متقدمة مع شيتات الإكسيل
+      </span>
+    </div>
+    <h3 class="text-xl font-black text-white mt-2.5">الحسابات الهيدروليكية المتقدمة لشبكات الري بالتنقيط والرش وتطبيقات الذكاء الاصطناعي</h3>
+    <p class="text-xs text-slate-300 mt-1 font-semibold">إعداد وإشراف: م. عمرو سليم — مؤسس منصة مِحور التعليمية</p>
+  </div>
+
+  <div class="p-4 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20 space-y-2">
+    <strong class="text-cyan-300 text-xs font-bold block">🎯 الأهداف الأكاديمية والمهنية للمنهج:</strong>
+    <p class="text-xs leading-relaxed text-slate-200">
+      تأهيل المهندسين لتصميم شبكات الري والمكتب الفني من الصفر وحتى تسليم المشروع، مع استخدام معادلات Hazen-Williams و Darcy-Weisbach، والربط بنماذج الذكاء الاصطناعي التنبؤية (AI Flow Optimization) لترشيد استهلاك المياه بنسبة تصل إلى 42%.
+    </p>
+  </div>
+
+  <div class="space-y-2.5">
+    <strong class="text-white text-xs font-bold block">📑 الوحدات التدريبية المعتمدة في هذا المنهج:</strong>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-300">
+      <div class="p-2.5 rounded-lg bg-[#020B16] border border-cyan-400/15">
+        ✓ <strong>الوحدة الأولى:</strong> هيدروليكا خطوط الأنابيب وفواقد الاحتكاك والمحابس.
+      </div>
+      <div class="p-2.5 rounded-lg bg-[#020B16] border border-cyan-400/15">
+        ✓ <strong>الوحدة الثانية:</strong> حسابات المناوبات وقطاعات الري المتزامنة.
+      </div>
+      <div class="p-2.5 rounded-lg bg-[#020B16] border border-cyan-400/15">
+        ✓ <strong>الوحدة الثالثة:</strong> نمذجة شبكات الري والمحاكاة التفاعلية عبر EPANET.
+      </div>
+      <div class="p-2.5 rounded-lg bg-[#020B16] border border-cyan-400/15">
+        ✓ <strong>الوحدة الرابعة:</strong> شيتات الإكسيل التفاعلية لحساب أقطار المواسير وتكلفة المشروع.
+      </div>
+    </div>
+  </div>
+
+  <div class="p-4 rounded-xl bg-gradient-to-r from-[rgba(10,48,69,0.7)] to-[rgba(7,26,45,0.9)] border border-cyan-400/25 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+    <div>
+      <span class="text-xs font-black text-white block">النسخة المعتمدة تشمل: المذكرة + شيتات الإكسيل + شهادة الإتمام</span>
+      <span class="text-[11px] text-amber-300 font-mono font-bold">السعر المعتمد: 75 AED (أو ما يعادله بالعملات المحلية)</span>
+    </div>
+    <button onclick="openPaymentModalFromReader()" class="btn-glow-cyan text-white text-xs font-black py-2.5 px-6 rounded-full cursor-pointer shadow">
+      💳 الحصول على المنهج المعتمد والملفات الآن
+    </button>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 102: المكتب الفني وحصر الكميات والـ BOQ
+      // -----------------------------------------------------------
+      102: {
+        isFree: false,
+        fullContent: `
+<div class="space-y-5 text-slate-200 font-sans" dir="rtl">
+  <div class="border-b border-cyan-400/20 pb-3 mb-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <span class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">كود المنهج: SPC-301 · معتمد للعام 2026</span>
+      <span class="text-xs font-bold text-amber-300 bg-amber-950/80 border border-amber-400/30 px-3 py-1 rounded-full font-mono">
+        إدارة المشروعات والمكتب الفني
+      </span>
+    </div>
+    <h3 class="text-xl font-black text-white mt-2.5">ممارسات المكتب الفني، حصر الكميات، وإعداد جداول الـ BOQ</h3>
+    <p class="text-xs text-slate-300 mt-1 font-semibold">قسم إدارة المشروعات والمكتب الفني — منصة مِحور</p>
+  </div>
+
+  <div class="p-4 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20 space-y-2">
+    <strong class="text-cyan-300 text-xs font-bold block">🎯 محاور المنهج المهني:</strong>
+    <p class="text-xs leading-relaxed text-slate-200">
+      دليل تطبيقي شامل لحصر أعمال شبكات المياه، الحفر والردم، صمامات العزل، محابس الهواء والضغط، وربط بنود المقايسة (BOQ) بمعدلات استهلاك العمالة والمعدات وتحليل الأسعار التنافسي.
+    </p>
+  </div>
+</div>
+`
+      },
+
+      // -----------------------------------------------------------
+      // BOOK 201: ترابط المياه والطاقة والغذاء (WEF Nexus)
+      // -----------------------------------------------------------
+      201: {
+        isFree: false,
+        fullContent: `
+<div class="space-y-5 text-slate-200 font-sans" dir="rtl">
+  <div class="border-b border-cyan-400/20 pb-3 mb-4">
+    <div class="flex items-center justify-between flex-wrap gap-2">
+      <span class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950 px-3 py-1 rounded-full border border-cyan-500/30">كود المنهج: SYS-401 · معتمد للعام 2026</span>
+      <span class="text-xs font-bold text-cyan-300 bg-cyan-950/80 border border-cyan-400/30 px-3 py-1 rounded-full font-mono">
+        هندسة النظم واستدامة الموارد
+      </span>
+    </div>
+    <h3 class="text-xl font-black text-white mt-2.5">ترابط المياه والطاقة والغذاء (WEF Nexus): الحسابات والنظم والسياسات</h3>
+    <p class="text-xs text-slate-300 mt-1 font-semibold">فريق أبحاث الاستدامة وهندسة النظم — منصة مِحور</p>
+  </div>
+
+  <div class="p-4 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20 space-y-2">
+    <strong class="text-cyan-300 text-xs font-bold block">🌐 الأبعاد الاستراتيجية للترابط:</strong>
+    <p class="text-xs leading-relaxed text-slate-200">
+      نمذجة العلاقات التبادلية بين استهلاك الطاقة في تحلية المياه وضخها، واستخدام المياه في توليد الطاقة والإنتاج الزراعي، مع تحليل السيناريوهات المناخية وحساب البصمة البيئية الشاملة.
+    </p>
+  </div>
+</div>
+`
+      }
+
+    };
+
+    // -------------------------------------------------------------
+    // 3. UI RENDERING & FILTERING LOGIC
+    // -------------------------------------------------------------
+    function setWing(wing) {
+      activeWing = wing;
+
+      // Update button visual states
+      document.querySelectorAll(".wing-tab").forEach(tab => {
+        const tabWing = tab.getAttribute("data-wing");
+        if (tabWing === wing) {
+          tab.className = "wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-gradient-to-r from-[#12BFC1] to-[#075B68] text-white border-cyan-400 shadow-[0_0_20px_rgba(18,191,193,0.35)] scale-105";
+        } else {
+          tab.className = "wing-tab text-xs sm:text-sm font-black px-5 py-2.5 rounded-2xl transition-all cursor-pointer flex items-center gap-2 border bg-[rgba(10,48,69,0.6)] text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white scale-100";
+        }
+      });
+
+      // Update section header titles
+      const titleEl = document.getElementById("wingHeaderTitle");
+      const descEl = document.getElementById("wingHeaderDesc");
+      if (titleEl && descEl) {
+        if (wing === "engineering") {
+          titleEl.innerText = "جناح العلوم الهندسية والتطبيقية";
+          descEl.innerText = "مناهج المكتب الفني، شبكات الري، الهيدروليكا، وشيتات الإكسيل المعتمدة";
+        } else if (wing === "nexus") {
+          titleEl.innerText = "جناح الاستدامة وترابط المياه والطاقة والغذاء (WEF Nexus)";
+          descEl.innerText = "أبحاث الاقتصاد الدائري، المحاسبة الكربونية، وهندسة النظم المتكاملة";
+        } else if (wing === "heritage") {
+          titleEl.innerText = "جناح الفكر والتراث الإنساني (وقف معرفي حر)";
+          descEl.innerText = "مؤلفات الغزالي، الشافعي، العقاد، ومصطفى محمود المتاحة مجاناً بالكامل";
+        } else if (wing === "foundational") {
+          titleEl.innerText = "المناهج التأسيسية التخصصية (STEM)";
+          descEl.innerText = "مذكرات الفيزياء والرياضيات والكيمياء التأسيسية للجامعات";
+        } else {
+          titleEl.innerText = "كل المناهج والمؤلفات المعتمدة";
+          descEl.innerText = "تصفح وقراءة فورية مع استعراض فكرة الأثر وجوهر الفهم";
+        }
+      }
+
+      renderSubFilters();
+      filterData();
+    }
+
+    function renderSubFilters() {
+      const container = document.getElementById("subFiltersContainer");
+      if (!container) return;
+
+      const filtersByWing = {
+        all: [
+          { label: "كل المراجع (30)", query: "" },
+          { label: "الإمام الغزالي (4)", query: "الغزالي" },
+          { label: "م. عمرو سليم (شبكات الري)", query: "عمرو سليم" },
+          { label: "عباس العقاد (5)", query: "العقاد" },
+          { label: "د. مصطفى محمود (4)", query: "مصطفى محمود" },
+          { label: "الإمام الشافعي (3)", query: "الشافعي" },
+          { label: "د. طه حسين (4)", query: "طه حسين" },
+          { label: "المكتب الفني والهندسة", query: "المكتب الفني" },
+          { label: "الاستدامة و WEF", query: "Nexus" }
+        ],
+        engineering: [
+          { label: "كل المناهج الهندسية (5)", query: "" },
+          { label: "م. عمرو سليم (الري واللاندسكيب)", query: "عمرو سليم" },
+          { label: "المكتب الفني وجداول الـ BOQ", query: "المكتب الفني" },
+          { label: "محطات الضخ واختيار المضخات", query: "الضخ" },
+          { label: "كيمياء التربة ومحاليل المياه", query: "التربة" }
+        ],
+        nexus: [
+          { label: "كل أبحاث الاستدامة (2)", query: "" },
+          { label: "ترابط WEF Nexus والنظم", query: "ترابط" },
+          { label: "تقييم دورة الحياة LCA والمحاسبة الكربونية", query: "دورة الحياة" }
+        ],
+        heritage: [
+          { label: "كل مؤلفات التراث (20)", query: "" },
+          { label: "الإمام الغزالي (الإحياء، المنقذ، التهافت، أيها الولد)", query: "الغزالي" },
+          { label: "عباس العقاد (عبقرية محمد، عمر، التفكير، أنا)", query: "العقاد" },
+          { label: "د. مصطفى محمود (الشك للإيمان، صديقي الملحد، النسبية)", query: "مصطفى محمود" },
+          { label: "الإمام الشافعي (الرسالة، الديوان، الأم)", query: "الشافعي" },
+          { label: "د. طه حسين (الأيام، الشعر الجاهلي، حديث الأربعاء)", query: "طه حسين" }
+        ],
+        foundational: [
+          { label: "المناهج التأسيسية كاملة (3)", query: "" },
+          { label: "الفيزياء المتقدمة وكيرشوف", query: "الفيزياء" },
+          { label: "التفاضل والتكامل وحساب المساحات", query: "التفاضل" },
+          { label: "الكيمياء العضوية والهيدروكربونات", query: "الكيمياء" }
+        ]
+      };
+
+      const list = filtersByWing[activeWing] || filtersByWing.all;
+      
+      container.innerHTML = list.map((item, idx) => `
+        <button onclick="applySubFilter('${item.query}', this)" class="subfilter-pill text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all cursor-pointer border ${idx === 0 ? 'bg-gradient-to-r from-[#12BFC1] to-[#075B68] text-white border-cyan-400 shadow-md scale-105' : 'bg-[#020B16]/85 text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white'}">
+          ${item.label}
+        </button>
+      `).join("");
+    }
+
+    function applySubFilter(query, btn) {
+      document.querySelectorAll('.subfilter-pill').forEach(p => {
+        p.className = 'subfilter-pill text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all cursor-pointer border bg-[#020B16]/85 text-slate-300 border-cyan-400/20 hover:border-cyan-400 hover:text-white';
+      });
+      if (btn) {
+        btn.className = 'subfilter-pill text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all cursor-pointer border bg-gradient-to-r from-[#12BFC1] to-[#075B68] text-white border-cyan-400 shadow-md scale-105';
+      }
+
+      const searchInput = document.getElementById('libSearchInput');
+      if (searchInput) searchInput.value = query;
+      filterData();
+    }
+
+    function renderBooks(data) {
+      const grid = document.getElementById("booksGrid");
+      const countEl = document.getElementById("booksCountBadge");
+
+      if (countEl) {
+        countEl.innerText = `عرض ${data.length} مرجعاً ومنهجاً`;
+      }
+
+      if (!grid) return;
+
+      if (!data || data.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-slate-400 bg-[rgba(10,48,69,0.3)] border border-cyan-400/20 rounded-2xl p-8">
+            <span class="text-4xl block mb-2">🔍</span>
+            <h4 class="text-base font-bold text-white">لا توجد مراجع مطابقة لبحثك في هذا الجناح</h4>
+            <p class="text-xs text-slate-400 mt-1">جرب تغيير كلمات البحث أو إعادة ضبط الفلاتر لاستعراض بقية المراجع.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-950 to-[#0A3045] text-cyan-200 border border-cyan-400/30 text-xs font-bold hover:text-white cursor-pointer transition">
+              🔄 استعراض كافة المراجع (30 مرجعاً)
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = data.map(book => {
+        const isFree = (book.wing === 'heritage' || book.wing === 'foundational');
+        const priceBadge = isFree 
+          ? '<span class="text-[10px] font-bold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-400/30">وقف معرفي حر</span>'
+          : '<span class="text-[10px] font-bold text-amber-300 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-mono">75 AED</span>';
+
+        const wingIcon = book.wing === 'engineering' ? '⚙️' : (book.wing === 'nexus' ? '🌐' : (book.wing === 'heritage' ? '📜' : '📐'));
+
+        return `
+          <div class="rounded-2xl bg-gradient-to-b from-[#071A2D] to-[#020B16] border border-cyan-400/25 hover:border-cyan-400 transition-all duration-300 p-5 flex flex-col justify-between group shadow-lg hover:shadow-[0_0_30px_rgba(18,191,193,0.2)] relative overflow-hidden">
+            
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-cyan-300 bg-cyan-950/80 px-2.5 py-1 rounded-lg border border-cyan-500/30 flex items-center gap-1.5">
+                  <span>${wingIcon}</span>
+                  <span>${book.code || 'REF'}</span>
+                </span>
+                ${priceBadge}
+              </div>
+
+              <div>
+                <h4 class="text-base font-black text-white group-hover:text-cyan-300 transition line-clamp-2 leading-snug">
+                  ${book.title}
+                </h4>
+                <p class="text-xs text-slate-300 mt-1 font-medium">
+                  ${book.author}
+                </p>
+              </div>
+
+              <p class="text-xs text-slate-400 line-clamp-3 leading-relaxed">
+                ${book.excerpt}
+              </p>
+            </div>
+
+            <div class="mt-5 pt-3 border-t border-cyan-400/15 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400 font-mono">
+                ${book.pages} صفحة
+              </span>
+
+              <button onclick="openReaderModal(${book.id})" class="btn-glow-cyan text-white text-xs font-bold py-2 px-4 rounded-xl cursor-pointer shadow hover:scale-105 transition">
+                استعراض وقراءة 📖
+              </button>
+            </div>
+
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterData() {
+      const searchInput = document.getElementById("libSearchInput");
+      const levelSelect = document.getElementById("libLevelSelect");
+
+      searchQuery = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      activeLevel = (levelSelect ? levelSelect.value : "all");
+
+      const filtered = resources.filter(book => {
+        const matchesWing = (activeWing === "all" || book.wing === activeWing);
+        const matchesLevel = (activeLevel === "all" || book.level === activeLevel);
+        const matchesSearch = !searchQuery || 
+          book.title.toLowerCase().includes(searchQuery) ||
+          book.author.toLowerCase().includes(searchQuery) ||
+          book.excerpt.toLowerCase().includes(searchQuery) ||
+          (book.code && book.code.toLowerCase().includes(searchQuery));
+
+        return matchesWing && matchesLevel && matchesSearch;
+      });
+
+      renderBooks(filtered);
+    }
+
+    function resetFilters() {
+      const searchInput = document.getElementById("libSearchInput");
+      if (searchInput) searchInput.value = "";
+      setWing("all");
+    }
+
+    function openReaderModal(bookId) {
+      const book = resources.find(b => b.id === bookId);
+      if (!book) return;
+      currentOpenedBook = book;
+
+      document.getElementById("modalBookTitle").innerText = book.title;
+      document.getElementById("modalBookAuthor").innerText = `${book.author} · ${book.category || ''} · ${book.subject || ''}`;
+      document.getElementById("modalBookQuote").innerText = `"${book.quote || 'العلم أمانة وفهم وتطبيق.'}"`;
+      document.getElementById("modalBookPages").innerText = `${book.pages} صفحة / وحدة معتمدة`;
+
+      const codeBadge = document.getElementById("modalBookCode");
+      if (book.code) {
+        codeBadge.innerText = book.code;
+        codeBadge.classList.remove("hidden");
+      } else {
+        codeBadge.classList.add("hidden");
+      }
+
+      const statusBadge = document.getElementById("modalBookStatusBadge");
+      const isFree = (book.wing === 'heritage' || book.wing === 'foundational');
+
+      if (isFree) {
+        statusBadge.innerText = "وقف معرفي حر ومجاني 100%";
+        statusBadge.className = "text-[11px] font-bold text-emerald-300 bg-emerald-950/80 px-2.5 py-0.5 rounded-full border border-emerald-400/30";
+        document.getElementById("modalPricingNote").innerText = "متاح للتحميل والطباعة مجاناً بالكامل";
+      } else {
+        statusBadge.innerText = "دبلومة تطبيقية معتمدة (75 AED)";
+        statusBadge.className = "text-[11px] font-bold text-amber-300 bg-amber-950/80 px-2.5 py-0.5 rounded-full border border-amber-400/30 font-mono";
+        document.getElementById("modalPricingNote").innerText = "تشمل شهادة الإتمام وشيتات الإكسيل الهندسية";
+      }
+
+      // Check manuscript database
+      const customManuscript = manuscriptDatabase[book.id];
+      if (customManuscript) {
+        document.getElementById("modalExcerptLabel").innerHTML = '<span>📑</span> محتوى وفصول المخطوطة كاملاً:';
+        document.getElementById("modalBookExcerpt").innerHTML = customManuscript.fullContent;
+      } else {
+        // Universal Structured Fallback
+        document.getElementById("modalExcerptLabel").innerHTML = '<span>📑</span> المحاور الأكاديمية وفصول المرجع:';
+        document.getElementById("modalBookExcerpt").innerHTML = `
+          <div class="space-y-4 text-slate-200 text-xs sm:text-sm" dir="rtl">
+            <div class="p-3.5 rounded-xl bg-[rgba(10,48,69,0.55)] border border-cyan-400/20">
+              <strong class="text-cyan-300 block mb-1">📖 نبذة عن المرجع وأهميته:</strong>
+              <p class="leading-relaxed text-slate-300">${book.excerpt}</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-[#020B16] border border-cyan-400/20 space-y-3">
+              <strong class="text-amber-300 text-xs sm:text-sm font-black block">🎯 المحاور الأكاديمية والدروس المستفادة:</strong>
+              <div class="space-y-2 text-xs text-slate-300">
+                <div class="p-2.5 rounded-xl bg-[rgba(10,48,69,0.4)] border border-cyan-400/15 flex items-start gap-2">
+                  <span class="text-cyan-400 font-bold">١.</span>
+                  <span><strong>الأسس المنهجية والتأصيل الفكري:</strong> تفكيك المفاهيم الجوهرية للمرجع وبناء قاعدة الفهم الرصين.</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[rgba(10,48,69,0.4)] border border-cyan-400/15 flex items-start gap-2">
+                  <span class="text-cyan-400 font-bold">٢.</span>
+                  <span><strong>التحليل التطبيقي والقوانين الحاكمة:</strong> الانتقال من المعرفة النظرية إلى استنباط القواعد الحاكمة للسلوك والقرارات.</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-[rgba(10,48,69,0.4)] border border-cyan-400/15 flex items-start gap-2">
+                  <span class="text-cyan-400 font-bold">٣.</span>
+                  <span><strong>إسقاطات الواقع والميدان المعاصر:</strong> كيفية توظيف حكمة وخبرة هذا الأثر في مواجهة التحديات الهندسية والإنسانية الراهنة.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Configure Modal Action Buttons
+      const actionsContainer = document.getElementById("modalActionButtons");
+      if (isFree) {
+        actionsContainer.innerHTML = `
+          <button onclick="requestBookViaWhatsApp()" class="bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white text-xs font-black py-2.5 px-5 rounded-full cursor-pointer shadow flex items-center gap-2">
+            <span>📥</span> استلام نسخة PDF عبر واتساب فوراً
+          </button>
+          <button onclick="printBookReaderView()" class="btn-glow-cyan text-white text-xs font-bold py-2.5 px-4 rounded-full cursor-pointer shadow flex items-center gap-1.5">
+            <span>📑</span> طباعة وحفظ المخطوطة
+          </button>
+          <button onclick="closeReaderModal()" class="bg-[rgba(10,48,69,0.8)] hover:bg-cyan-950 text-slate-300 font-bold text-xs px-4 py-2.5 rounded-full transition border border-cyan-400/30 cursor-pointer">
+            إغلاق
+          </button>
+        `;
+      } else {
+        actionsContainer.innerHTML = `
+          <button onclick="downloadBookAlert()" class="bg-[rgba(10,48,69,0.8)] hover:bg-cyan-950 text-slate-200 text-xs font-bold py-2.5 px-4 rounded-full border border-cyan-400/30 cursor-pointer flex items-center gap-1.5">
+            <span>📑</span> تحميل التوصيف (PDF)
+          </button>
+          <button onclick="openPaymentModalFromReader()" class="btn-glow-cyan text-white text-xs font-black py-2.5 px-6 rounded-full cursor-pointer shadow flex items-center gap-2">
+            <span>💳</span> الحصول على الاعتماد وشيتات الإكسيل
+          </button>
+          <button onclick="closeReaderModal()" class="bg-[rgba(10,48,69,0.8)] hover:bg-cyan-950 text-slate-300 font-bold text-xs px-4 py-2.5 rounded-full transition border border-cyan-400/30 cursor-pointer">
+            إغلاق
+          </button>
+        `;
+      }
+
+      const modal = document.getElementById("readerModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex", "active");
+        modal.style.display = "flex";
+      }
+      document.body.style.overflow = "hidden";
+    }
+
+    let currentReaderFontSize = 14;
+
+    function changeFontSize(delta) {
+      currentReaderFontSize = Math.min(22, Math.max(12, currentReaderFontSize + (delta * 2)));
+      const excerptEl = document.getElementById("modalBookExcerpt");
+      if (excerptEl) {
+        excerptEl.style.fontSize = currentReaderFontSize + "px";
+        excerptEl.style.lineHeight = (currentReaderFontSize * 1.85) + "px";
+      }
+    }
+
+    
+    function showDownloadToast(title) {
+      let toast = document.getElementById("downloadToastNotice");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "downloadToastNotice";
+        toast.className = "fixed top-6 left-1/2 -translate-x-1/2 z-[200000] bg-gradient-to-r from-emerald-600 to-teal-700 text-white font-bold text-xs sm:text-sm px-6 py-3 rounded-full shadow-[0_10px_35px_rgba(16,185,129,0.4)] border border-emerald-300/40 flex items-center gap-2 transition-all duration-300 transform scale-100";
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<span>📥</span> <span>جاري تجهيز وتحميل: ${title}...</span>`;
+      toast.style.display = "flex";
+      setTimeout(() => {
+        if (toast) toast.style.display = "none";
+      }, 3500);
+    }
+
+    function copyCurrentBookQuote() {
+      if (!currentOpenedBook) return;
+      const quoteText = `"${currentOpenedBook.quote || ''}" — ${currentOpenedBook.title} (${currentOpenedBook.author}) · منصة مِحور المعرفية`;
+      navigator.clipboard.writeText(quoteText).then(() => {
+        const label = document.getElementById("copyQuoteLabel");
+        if (label) {
+          const oldText = label.innerText;
+          label.innerText = "تم النسخ ✓";
+          label.classList.add("text-emerald-300");
+          setTimeout(() => {
+            label.innerText = oldText;
+            label.classList.remove("text-emerald-300");
+          }, 2000);
+        }
+      }).catch(err => {
+        console.error('Copy failed:', err);
+      });
+    }
+
+    function closeReaderModal() {
+      const modal = document.getElementById("readerModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex", "active");
+        modal.style.display = "none";
+      }
+      document.body.style.overflow = "auto";
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "readerModal") {
+        closeReaderModal();
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 5. CLEAN DOWNLOAD SYSTEM (PDF / Standalone Document)
+    // -------------------------------------------------------------
+    function downloadBookAlert() {
+      if (!currentOpenedBook) return;
+      
+      // Visual feedback toast
+      showDownloadToast(title);
+      
+      const book = currentOpenedBook;
+      const title = book.title;
+      const author = book.author;
+      const code = book.code || "MIHWAR-REF";
+      const isFree = (book.wing === 'heritage' || book.wing === 'foundational');
+      const quote = book.quote || "العلم نور وعمل وفهم.";
+
+      // Extract only clean content from modal
+      let excerptHtml = document.getElementById("modalBookExcerpt").innerHTML;
+
+      // Clean out any interactive buttons, scripts, or checkout widgets that might be present
+      excerptHtml = excerptHtml.replace(/<button[\s\S]*?<\/button>/gi, '');
+      excerptHtml = excerptHtml.replace(/<script[\s\S]*?<\/script>/gi, '');
+
+      const docContent = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>${title} - منصة مِحور</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      margin: 35px;
+      color: #0c2340;
+      background: #ffffff;
+      line-height: 1.8;
+    }
+    .header-box {
+      border-bottom: 3px solid #0284c7;
+      padding-bottom: 18px;
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo-badge {
+      background: #0284c7;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 16px;
+    }
+    .code-tag {
+      font-family: monospace;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      color: #0c2340;
+      margin: 10px 0 5px;
+    }
+    .author-meta {
+      font-size: 13px;
+      color: #0284c7;
+      font-weight: bold;
+    }
+    .quote-box {
+      background: #fef3c7;
+      border-right: 5px solid #f59e0b;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 20px 0;
+      font-style: italic;
+      color: #78350f;
+      font-weight: 600;
+    }
+    .content-area {
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .footer {
+      margin-top: 40px;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 15px;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+    @media print {
+      body { margin: 20px; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header-box">
+    <div>
+      <span class="code-tag">${code} · ${isFree ? 'وقف معرفي حر مجاني' : 'منهج تطبيقي معتمد'}</span>
+      <h1>${title}</h1>
+      <span class="author-meta">إعداد: ${author}</span>
+    </div>
+    <div class="logo-badge">منصة مِـحـوَر</div>
+  </div>
+
+  <div class="quote-box">
+    <strong>💡 فكرة الأثر وجوهر الفهم:</strong><br>
+    "${quote}"
+  </div>
+
+  <div class="content-area">
+    ${excerptHtml}
+  </div>
+
+  <div class="footer">
+    وثيقة صادرة عن منصة مِحور التعليمية (mihwar-edu.com) — مخصصة للدراسة والقراءة — جميع الحقوق محفوظة © 2026
+  </div>
+
+  <script>
+    window.onload = function() {
+      window.print();
+    };
+  <\/script>
+</body>
+</html>`;
+
+      // 1. Download file directly
+      const blob = new Blob([docContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `مِحور - ${title}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      // 2. Open clean print window
+      const printWin = window.open('', '_blank');
+      if (printWin) {
+        printWin.document.write(docContent);
+        printWin.document.close();
+      }
+    }
+
+    // -------------------------------------------------------------
+    // 6. PAYMENT MODAL LOGIC (For Applied Commercial Curricula)
+    // -------------------------------------------------------------
+    function openPaymentModalFromReader() {
+      if (!currentOpenedBook) return;
+      closeReaderModal();
+      openPaymentModal(currentOpenedBook);
+    }
+
+    function openPaymentModal(book) {
+      selectedPayBook = book;
+      document.getElementById("payItemTitle").innerText = book.title;
+      document.getElementById("payItemCode").innerText = `كود: ${book.code || 'APP-201'} · معتمد للعام 2026`;
+      
+      switchCurrency(selectedCurrency);
+
+      const modal = document.getElementById("paymentGatewayModal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex", "active");
+        modal.style.display = "flex";
+      }
+      document.body.style.overflow = "hidden";
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById("paymentGatewayModal");
+      if (modal) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex", "active");
+        modal.style.display = "none";
+      }
+      document.body.style.overflow = "auto";
+    }
+
+    function switchCurrency(curr) {
+      selectedCurrency = curr;
+      const rateInfo = currencyRates[curr] || currencyRates.AED;
+      const basePriceAED = 75;
+      const convertedPrice = Math.round(basePriceAED * rateInfo.rate);
+
+      document.getElementById("payItemPrice").innerText = `${convertedPrice} ${rateInfo.symbol}`;
+    }
+
+    function submitOrderViaWhatsApp() {
+      const book = selectedPayBook || currentOpenedBook || { title: "المنهج التخصصي المعتمد", code: "APP-201" };
+      const name = (document.getElementById("payStudentName")?.value || "").trim() || "طالب / مهندس مِحور";
+      const email = (document.getElementById("payStudentEmail")?.value || "").trim() || "غير مسجل";
+      const channel = document.querySelector('input[name="payChannel"]:checked')?.value || "card";
+      const channelName = channel === "card" ? "بطاقة بنكية / فيزا / ماستركارد" : "تحويل فوري (InstaPay / فودافون كاش / STC)";
+      const priceText = document.getElementById("payItemPrice")?.innerText || "75 AED";
+
+      const message = `مرحباً منصة مِحور، أود التسجيل والحصول على المنهج المعتمد:
+- اسم الدبلومة: ${book.title}
+- كود المرجع: ${book.code || 'APP-201'}
+- وسيلة الدفع المفضلة: ${channelName}
+- العملة والسعر: ${priceText}
+- الاسم: ${name}
+- البريد: ${email}
+يرجى إرسال رابط الدفع المباشر وملفات المرجع وشيتات الإكسيل.`;
+
+      const whatsappUrl = `https://wa.me/201035075006?text=${encodeURIComponent(message)}`;
+      
+      // CRITICAL FOR MOBILE BROWSERS: window.location.href directly triggers the native WhatsApp app
+      window.location.href = whatsappUrl;
+    }
+
+    function requestBookViaWhatsApp() {
+      const book = currentOpenedBook || selectedPayBook || { title: "مرجع علمي من مِحور", author: "مِحور" };
+      const msg = `مرحباً منصة مِحور، أود استلام نسخة الـ PDF المعتمدة للمرجع المجاني (وقف معرفي حر):\n- اسم الكتاب: ${book.title}\n- المؤلف: ${book.author}\n- كود المرجع: ${book.code || 'REF'}\nيرجى إرسال ملف الـ PDF عبر الواتساب.`;
+      window.location.href = `https://wa.me/201035075006?text=${encodeURIComponent(msg)}`;
+    }
+
+    function printBookReaderView() {
+      window.print();
+    }
+
+    // -------------------------------------------------------------
+    // 7. INITIALIZATION
+    // -------------------------------------------------------------
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("libSearchInput");
+      const levelSelect = document.getElementById("libLevelSelect");
+
+      if (searchInput) searchInput.addEventListener("input", filterData);
+      if (levelSelect) levelSelect.addEventListener("change", filterData);
+
+      setWing("all");
+    });
+
+    // In case DOMContentLoaded already fired
+    if (document.readyState === "complete" || document.readyState === "interactive") {
+      setWing("all");
+    }
+  </script>
+</body>
+</html>

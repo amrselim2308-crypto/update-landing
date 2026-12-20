@@ -1,0 +1,440 @@
+
+@font-face {
+  font-family: 'MihwarArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarDisplay';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarMath';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarMath';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 14mm 17mm 14mm;
+  @top-left {
+    content: "MIHWAR MATH MASTERBOOK · Grade 5 Egypt (2026–2027)";
+    font-family: 'MihwarMath', sans-serif;
+    font-size: 7.5pt;
+    color: #48737A;
+  }
+  @top-right {
+    content: "مِحور التعليمية · الرياضيات بلا خوف";
+    font-family: 'MihwarArabic', 'MihwarMath', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0B6E7A;
+  }
+  @bottom-center {
+    content: "صفحة " counter(page) " من " counter(pages);
+    font-family: 'MihwarArabic', 'MihwarMath', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #084F5A;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'MihwarArabic', 'MihwarMath', sans-serif;
+  color: #12363E;
+  background: #FFFFFF;
+  margin: 0;
+  padding: 0;
+  font-size: 9.8pt;
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'MihwarDisplay', 'MihwarArabic', 'MihwarMath', sans-serif;
+  margin: 0 0 6pt 0;
+  color: #084F5A;
+}
+
+.ltr-inline {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-family: 'MihwarMath', 'MihwarArabic', sans-serif;
+  display: inline-block;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+}
+
+/* Cover */
+.cover-page {
+  display: block;
+  width: 210mm;
+  height: 296.5mm;
+  background: linear-gradient(155deg, #063841 0%, #0B6E7A 50%, #0E8792 100%);
+  color: #FFFFFF;
+  padding: 16mm 16mm 14mm 16mm;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-top {
+  display: table;
+  width: 100%;
+  border-bottom: 1.5pt solid rgba(255,255,255,0.28);
+  padding-bottom: 8pt;
+  margin-bottom: 14pt;
+}
+
+.cover-brand {
+  display: table-cell;
+  text-align: right;
+  font-family: 'MihwarDisplay', sans-serif;
+  font-size: 14pt;
+  font-weight: 700;
+  color: #FAF7F0;
+}
+
+.cover-badge-cell {
+  display: table-cell;
+  text-align: left;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: #F59E0B;
+  color: #1F1604;
+  padding: 4pt 11pt;
+  border-radius: 5pt;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+
+.cover-title {
+  color: #FFFFFF;
+  font-size: 25pt;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 4pt 0 8pt 0;
+}
+
+.cover-sub {
+  color: #D5F3F5;
+  font-size: 12pt;
+  line-height: 1.65;
+  margin-bottom: 12pt;
+}
+
+.cover-photo-wrap {
+  margin: 10pt auto 14pt auto;
+  text-align: center;
+  background: rgba(255,255,255,0.08);
+  border: 1.5pt solid rgba(255,255,255,0.26);
+  border-radius: 12pt;
+  padding: 8pt;
+}
+
+.cover-photo {
+  width: 100%;
+  max-height: 112mm;
+  object-fit: cover;
+  border-radius: 8pt;
+  display: block;
+}
+
+.cover-cards {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8pt 0;
+  margin: 8pt -8pt 12pt -8pt;
+}
+
+.cover-card {
+  display: table-cell;
+  width: 33.33%;
+  background: rgba(255,255,255,0.11);
+  border: 1pt solid rgba(255,255,255,0.25);
+  border-radius: 8pt;
+  padding: 8pt 10pt;
+  vertical-align: top;
+}
+
+.cover-card-title {
+  font-size: 9pt;
+  font-weight: 700;
+  color: #FDE68A;
+  margin-bottom: 3pt;
+}
+
+.cover-card-body {
+  font-size: 8.3pt;
+  color: #EAF7F8;
+  line-height: 1.5;
+}
+
+.cover-footer {
+  position: absolute;
+  bottom: 14mm;
+  left: 16mm;
+  right: 16mm;
+  border-top: 1pt solid rgba(255,255,255,0.25);
+  padding-top: 8pt;
+  font-size: 8.5pt;
+  color: #D5F3F5;
+  text-align: center;
+}
+
+/* Unit Header */
+.unit-banner {
+  background: linear-gradient(135deg, #084F5A 0%, #0B6E7A 100%);
+  color: #FFFFFF;
+  border-radius: 10pt;
+  padding: 12pt 14pt;
+  margin-bottom: 10pt;
+}
+
+.unit-meta {
+  font-size: 8.5pt;
+  color: #FDE68A;
+  font-weight: 700;
+  margin-bottom: 3pt;
+}
+
+.unit-title {
+  color: #FFFFFF;
+  font-size: 15pt;
+  font-weight: 700;
+  margin: 0 0 3pt 0;
+}
+
+.unit-sub {
+  color: #D8F4F6;
+  font-size: 9.5pt;
+}
+
+.two-col {
+  display: table;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 8pt 0;
+  margin: 0 -8pt 8pt -8pt;
+}
+
+.col-half {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.col-wide {
+  display: table-cell;
+  width: 62%;
+  vertical-align: top;
+}
+
+.col-side {
+  display: table-cell;
+  width: 38%;
+  vertical-align: top;
+}
+
+.box {
+  background: #FAF7F0;
+  border: 1pt solid #CFE4E6;
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 8pt;
+}
+
+.box-teal {
+  background: #E8F6F7;
+  border: 1pt solid #8CD1D6;
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 8pt;
+}
+
+.box-amber {
+  background: #FFFBEB;
+  border: 1pt solid #FCD34D;
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 8pt;
+}
+
+.box-emerald {
+  background: #ECFDF5;
+  border: 1pt solid #6EE7B7;
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 8pt;
+}
+
+.box-rose {
+  background: #FEF2F2;
+  border: 1pt solid #FCA5A5;
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 8pt;
+}
+
+.stage-tag {
+  display: inline-block;
+  background: #084F5A;
+  color: #FFFFFF;
+  font-size: 7.8pt;
+  font-weight: 700;
+  padding: 2pt 7pt;
+  border-radius: 4pt;
+  margin-bottom: 4pt;
+}
+
+.stage-tag-amber {
+  background: #B45309;
+}
+
+.stage-tag-emerald {
+  background: #047857;
+}
+
+.stage-tag-rose {
+  background: #B91C1C;
+}
+
+.svg-frame {
+  background: #FFFFFF;
+  border: 1pt solid #CFE4E6;
+  border-radius: 8pt;
+  padding: 7pt;
+  margin-bottom: 8pt;
+  direction: ltr;
+  text-align: center;
+}
+
+.svg-caption {
+  direction: rtl;
+  text-align: center;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: #084F5A;
+  margin-top: 4pt;
+}
+
+.photo-thumb {
+  width: 100%;
+  height: 118pt;
+  object-fit: cover;
+  border-radius: 6pt;
+  display: block;
+}
+
+.photo-caption {
+  font-size: 7.8pt;
+  color: #35565E;
+  margin-top: 3pt;
+}
+
+table.grid {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8pt 0;
+  font-size: 8.4pt;
+}
+
+table.grid thead {
+  display: table-header-group;
+}
+
+table.grid th {
+  background: #084F5A;
+  color: #FFFFFF;
+  padding: 6pt 7pt;
+  border: 1pt solid #084F5A;
+  text-align: right;
+  font-weight: 700;
+}
+
+table.grid td {
+  padding: 5.5pt 7pt;
+  border: 1pt solid #CFE4E6;
+  vertical-align: top;
+}
+
+table.grid tr {
+  page-break-inside: avoid;
+}
+
+table.grid tr:nth-child(even) td {
+  background: #F6FAFA;
+}
+
+.q-card {
+  border: 1pt solid #CFE4E6;
+  border-radius: 8pt;
+  padding: 8pt 10pt;
+  margin-bottom: 7pt;
+  background: #FFFFFF;
+  page-break-inside: avoid;
+}
+
+.q-level {
+  display: inline-block;
+  background: #E0F2FE;
+  color: #0369A1;
+  font-size: 7.5pt;
+  font-weight: 700;
+  padding: 1.5pt 6pt;
+  border-radius: 4pt;
+  margin-bottom: 3pt;
+}
+
+.q-opts {
+  display: table;
+  width: 100%;
+  margin-top: 4pt;
+}
+
+.q-opt {
+  display: inline-block;
+  width: 48%;
+  margin: 2pt 1% 2pt 0;
+  padding: 3pt 6pt;
+  background: #F7FBFB;
+  border: 1pt solid #DCEBEB;
+  border-radius: 4pt;
+  font-size: 8.6pt;
+}

@@ -1,0 +1,980 @@
+[
+  {
+    "id": "nature_to_molecule",
+    "badgeNumber": "01",
+    "title": "صيدلية الطبيعة التي صنعت الطب الحديث",
+    "englishTitle": "From Nature & Venom to Modern Pharmaceuticals",
+    "categoryLabel": "الأصل والجزيء · عقاقير وكيمياء دوائية",
+    "hookLine": "كيف تحول سم أفعى برازيلية إلى حبة ضغط يتناولها الملايين كل صباح؟",
+    "coreInsight": "الأدوية الحديثة لم تهبط من الفراغ؛ أفعى الجاراراكا (Bothrops jararaca) كانت تصيب فريستها بهبوط حاد قاتل في الضغط عبر ببتيدات توقف إنزيم ACE، فدرس العلماء هذا السم وصنعوا منه Captopril ثم Enalapril لحماية قلوب مرضى الضغط والسكري.",
+    "clinicalPower": "معرفة أصل الجزيء تجعلك تتنبأ بأعراضه الجانبية فورًا: تثبيط ACE يرفع Bradykinin فيسبب السعال الجاف، ولحاء الصفصاف (Salicin) يثبط COX فينفع التجلط ويؤذي غشاء المعدة.",
+    "linkedLabTab": "tox",
+    "references": [
+      {
+        "title": "Goodman & Gilman’s The Pharmacological Basis of Therapeutics",
+        "authorOrSource": "McGraw Hill — الفصل التأسيسي لتاريخ العقاقير",
+        "eraOrType": "مرجع علم الأدوية الأول عالميًا",
+        "valueNote": "يوثق رحلة عزل القلويدات والجليكوسيدات وببتيدات سم الأفاعي وتحويلها لأدوية معيارية."
+      },
+      {
+        "title": "From Snake Venom to ACE Inhibitors (Ferreira & Cushman/Ondetti)",
+        "authorOrSource": "Nature / Squibb Institute Historical Archives",
+        "eraOrType": "إنجاز بحثي دوائي",
+        "valueNote": "يشرح كيف تحول العامل المقوي للبراديكينين (BPF) من سم الأفعى إلى أول مثبط فموي لإنزيم ACE."
+      },
+      {
+        "title": "Natural Products in Drug Discovery: Digitalis, Taxol & Cinchona",
+        "authorOrSource": "Journal of Natural Products / NIH",
+        "eraOrType": "مراجعة دوائية محكمة",
+        "valueNote": "توثق تطور الديجوكسين من قفاز الثعلب والباكليتاكسيل من لحاء الطقسوس."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_nature",
+      "title": "سيناريو الجزيء: مريض يتناول دواء ضغط وبدأ يعاني من سعال جاف مزعج ليلًا",
+      "context": "مريض ضغط عمره 55 عامًا بدأ تناول Enalapril منذ 3 أسابيع، ثم اشتكى من كحة جافة مستمرة رغم أن أشعة الصدر سليمة ولا توجد حرارة. طبيب آخر فكر في صرف مضاد حيوي ومذيب بلغم.",
+      "question": "بمنطق «أصل الجزيء» في محور، ما التفسير الدقيق وما البديل الذكي؟",
+      "options": [
+        {
+          "id": "nat_opt_1",
+          "label": "إنزيم ACE هو نفسه Kininase II الذي يكسر Bradykinin؛ تثبيطه يراكم Bradykinin في الشعب الهوائية مسببًا السعال الجاف، والحل التحول إلى Losartan (ARB)",
+          "isCorrect": true,
+          "rationale": "تفسير عبقري! أدوية ARBs تغلق مستقبل Angiotensin II مباشرة دون إيقاف تكسير Bradykinin، فتُبقي حماية القلب والكلى وتختفي الكحة."
+        },
+        {
+          "id": "nat_opt_2",
+          "label": "إضافة مثبط للسعال (Dextromethorphan) والاستمرار على Enalapril لأن السعال يعني التهابًا بكتيريًا عابرًا",
+          "isCorrect": false,
+          "rationale": "فخ شائع! كحة مثبطات ACE لا تستجيب لمهدئات السعال ولا للمضادات الحيوية لأنها وسيط التهابي كيميائي (Bradykinin/Substance P)."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: علاج العرض الجانبي للدواء بدواء ثانٍ (Prescribing Cascade) بدل فهم الجزيء وتبديل المجموعة الدوائية."
+    },
+    "courseForVideo": {
+      "id": "unc_course_nature",
+      "yearId": 1,
+      "title": "صيدلية الطبيعة التي صنعت الطب الحديث",
+      "englishTitle": "Nature & Venoms to Modern Drugs",
+      "discipline": "كيمياء دوائية وتاريخ طب",
+      "difficulty": "جسر إكلينيكي",
+      "totalHours": 12,
+      "summary": "كيف تحولت النباتات والأفاعي والعفن إلى أدوية منقذة للحياة؟",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_nature",
+      "title": "من سم الأفعى ولحاء الصفصاف إلى صيدلية الطوارئ",
+      "englishTitle": "Captopril, Aspirin, Digoxin & Paclitaxel Origins",
+      "durationMinutes": 18,
+      "conceptualIntuition": "الطبيعة تخوض حروبًا كيميائية منذ ملايين السنين؛ النبات يصنع سلاحًا ليبعد الحشرات، والأفعى تصنع ببتيدًا ليهبط ضغط الفريسة. عالم الدواء الذكي يسرق المفتاح ويعدّل الجرعة ليصبح علاجًا.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "أفعى الجاراراكا ← Captopril",
+          "detail": "عزل الببتيد المثبط لـ ACE فتح باب السيطرة على محور الرينين-أنجيوتنسين وحماية القلب والكلى."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "لحاء الصفصاف ← Aspirin",
+          "detail": "تعديل حمض الساليسيليك بالأسيتلة (Acetylation) قلل تهييج المعدة ومكّن تثبيط صفائح الدم بجرعة 75–100 mg."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "قفاز الثعلب ← Digoxin",
+          "detail": "جليكوسيد قلبي يثبط مضخة Na+/K+-ATPase فيزيد كالسيوم الانقباض، لكن بفارق ضيق بين الشفاء والسمية."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Jararaca Target",
+          "value": "ACE / Kininase",
+          "unit": "Captopril"
+        },
+        {
+          "label": "Willow Molecule",
+          "value": "Salicin",
+          "unit": "COX Irreversible"
+        },
+        {
+          "label": "Digoxin Window",
+          "value": "0.5 – 0.9",
+          "unit": "ng/mL (Narrow)"
+        },
+        {
+          "label": "Yew Tree Drug",
+          "value": "Paclitaxel",
+          "unit": "Microtubule lock"
+        }
+      ],
+      "clinicalCorrelation": "إذا عرفت النافذة الضيقة للديجوكسين تدرك لماذا نطلب البوتاسيوم والكرياتينين قبل صرفه.",
+      "highYieldPearls": [
+        "نقص البوتاسيوم يضاعف ارتباط الديجوكسين بمضخة Na+/K+-ATPase فيطلق تسمم الديجوكسين حتى بمستوى طبيعي بالدم."
+      ],
+      "awarenessPrompt": "لماذا يتشابه خطر سمية الديجوكسين في مريض فشل كلوي مع مريض يتناول مدرّ بول ثيازيدي؟"
+    }
+  },
+  {
+    "id": "diagnostic_autopsies",
+    "badgeNumber": "02",
+    "title": "لماذا أخطأنا في هذا المريض؟ (ملفات التحقيق السريري)",
+    "englishTitle": "Cognitive Traps & Clinical Diagnostic Autopsies",
+    "categoryLabel": "أخطاء إكلينيكية وصيدلانية شائعة",
+    "hookLine": "90% من الأخطاء الطبية القاتلة ليست جهلًا بالكتاب، بل انحياز إدراكي لحظة الاستقبال.",
+    "coreInsight": "الخطأ الطبي يحدث غالبًا بسبب «الانحياز للتشخيص الأول المريح» (Anchoring Bias): ألم فم المعدة عند مريض سكري يُصرف له فوار حموضة، فيعود بعد ساعتين بسكتة قلبية لأن الجدار السفلي للقلب يجاور الحجاب الحاجز ويُترجم ألمه كمغص.",
+    "clinicalPower": "تعلم تقنية «استبعد القاتل أولًا» (Rule Out Worst-Case Scenario) وتدقيق أسماء الأدوية المتشابهة صوتيًا وشكليًا (LASA) قبل إغلاق الملف.",
+    "linkedLabTab": "labs",
+    "references": [
+      {
+        "title": "How Doctors Think",
+        "authorOrSource": "Dr. Jerome Groopman (Harvard Medical School)",
+        "eraOrType": "مرجع التفكير الإكلينيكي",
+        "valueNote": "يحلل الانحيازات المعرفية الأخطر (Anchoring, Availability, Premature Closure) بأمثلة واقعية."
+      },
+      {
+        "title": "ISMP List of Look-Alike Sound-Alike (LASA) Medications",
+        "authorOrSource": "Institute for Safe Medication Practices",
+        "eraOrType": "دليل سلامة صيدلاني دولي",
+        "valueNote": "يوثق أخطاء الصرف القاتلة بين الأسماء المتشابهة (مثل Hydralazine مقابل Hydroxyzine)."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_trap_mi",
+      "title": "ملف تحقيق رقم 4: سيدة عمرها 62 عامًا تشكو من «حموضة وغثيان» منذ ساعتين",
+      "context": "مريضة سكري من النوع الثاني جاءت بشعور حارق في أعلى البطن وغثيان وتعرق خفيف. قال المرافق: «دائمًا تأتيها الحموضة بعد الأكل». الضغط 100/65 والنبض 54/دقيقة.",
+      "question": "أين الفخ المعرفي وكيف تكسر القاعدة قبل كتابة علاج المعدة؟",
+      "options": [
+        {
+          "id": "trap_opt_1",
+          "label": "عمل رسم قلب (ECG) وتروبونين فورًا؛ لأن مرضى السكري والنساء قد يظهر لديهم احتشاء الجدار السفلي بألم معدة وتباطؤ نبض (تفعيل الحائر)",
+          "isCorrect": true,
+          "rationale": "أنقذت حياة المريضة! احتشاء الجدار السفلي (RCA) يهيّج الحجاب الحاجز والعصب الحائر، فينخدع الطبيب بألم المعدة وبطء النبض (54 bpm) ويغفل الـ STEMI."
+        },
+        {
+          "id": "trap_opt_2",
+          "label": "إعطاء مضاد حموضة وريدي (Pantoprazole + Metoclopramide) وملاحظتها ساعة في البيت",
+          "isCorrect": false,
+          "rationale": "كارثة التسرع! حتى «الارتياح المؤقت» بعد شراب الحموضة قد يحدث صدفة في جلطات القلب ولا ينفي وجود نقص تروية تاجي."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: قاعدة لا تُكسر أبدًا في الطوارئ — «أي ألم في أعلى البطن لمريض فوق 45 سنة أو مريض سكري يستوجب رسم قلب خلال 10 دقائق»."
+    },
+    "courseForVideo": {
+      "id": "unc_course_autopsy",
+      "yearId": 1,
+      "title": "تشريح الأخطاء الطبية القاتلة",
+      "englishTitle": "Cognitive Bias & Diagnostic Safety",
+      "discipline": "طب الطوارئ وسلامة المرضى",
+      "difficulty": "احترافي متقدم",
+      "totalHours": 14,
+      "summary": "كشف الانحيازات الذهنية التي تخدع الطبيب والصيدلي لحظة الضغط.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_autopsy",
+      "title": "لماذا خُدع الفريق الطبي رغم وجود كل العلامات أمامه؟",
+      "englishTitle": "Anchoring Bias, LASA Errors & Inferior MI Disguise",
+      "durationMinutes": 19,
+      "conceptualIntuition": "العقل البشري تحت ضغط الزحام يقفز لأول قصة منطقية يسمعها من المريض («أكلت أكلة دسمة») فيغلق ملف البحث. مهارة المحقق الطبي هي أن يجبر نفسه على سؤال واحد: ما أسوأ تشخيص لو أهملته اليوم سيموت المريض؟",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "انحياز التثبيت (Anchoring Bias)",
+          "detail": "التمسك بفرضية المريض أو التمريض الأولى وتفسير كل عرض جديد لخدمتها وتجاهل تباطؤ النبض أو انخفاض الضغط."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "تلاقي الأعصاب (Referred Visceral Pain)",
+          "detail": "ألياف القلب السفلية والمعدة تشترك في مستويات شوكية وعصبية متقاربة (T5–T9 & Vagus)، لذا يتنكر القلب في زي المعدة."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "أخطاء الأسماء المتشابهة في الصيدلية (LASA)",
+          "detail": "خط اليد السيء يحول Hydroxyzine (حساسية) إلى Hydralazine (ضغط) أو Vinblastine إلى Vincristine — القاعدة: اقرأ الغرض العلاجي قبل الصرف."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "ECG Door Time",
+          "value": "< 10",
+          "unit": "Minutes"
+        },
+        {
+          "label": "Anchoring Risk",
+          "value": "High",
+          "unit": "Under ER load"
+        },
+        {
+          "label": "LASA Check",
+          "value": "Tall-Man",
+          "unit": "Lettering safety"
+        },
+        {
+          "label": "Diabetes Atypical MI",
+          "value": "Silent / GI",
+          "unit": "Autonomic neuropathy"
+        }
+      ],
+      "clinicalCorrelation": "قاعدة ذهبية: تحسّن الألم بـ GI Cocktail (مضاد حموضة + ليدوكايين) لا ينفي الذبحة الصدرية نهائيًا.",
+      "highYieldPearls": [
+        "اسأل دائمًا في الصيدلية: «لأي غرض كتب لك الطبيب هذا الدواء؟» — هذا السؤال يلتقط 80% من أخطاء LASA فورًا."
+      ],
+      "awarenessPrompt": "ما التشخيص القاتل الذي قد يتنكر في صورة «التواء كاحل» أو «مغص كلوي» أو «دور برد» في الطوارئ؟"
+    }
+  },
+  {
+    "id": "day_one_survival",
+    "badgeNumber": "03",
+    "title": "خرائط النجاة لأول يوم نبطشية وصيدلية وعيادة",
+    "englishTitle": "Day-One Intern & New Graduate Survival Maps",
+    "categoryLabel": "دليل الخريجين والامتياز العملي",
+    "hookLine": "في المدرج تحفظ 20 سببًا للصداع؛ في أول يوم نبطشية تحتاج معرفة الأسباب الثلاثة التي تمنعك من صرف مسكن وإرسال المريض للبيت.",
+    "coreInsight": "الانتقال من الكلية للواقع العملي لا يحتاج موسوعة نظرية جديدة، بل خوارزمية فرز سريعة: العلامات الحمراء (Red Flags)، قراءة ورقة التحاليل بنظرة شاملة، ومراجعة الروشتة بـ 5 أسئلة أمان.",
+    "clinicalPower": "تمكّنك الخريطة من التعامل بثقة في أول يوم عمل: لا تكتب مسكنًا قويًا قبل قياس العلامات الحيوية، ولا تصرف دواءً لمسن قبل فحص وظائف الكلى (eGFR) والقائمة الكاملة لأدويته.",
+    "linkedLabTab": "labs",
+    "references": [
+      {
+        "title": "Oxford Handbook of Clinical Medicine (Emergency & Ward Essentials)",
+        "authorOrSource": "Oxford University Press",
+        "eraOrType": "دليل النبطشية والامتياز الأشهر",
+        "valueNote": "يرتب أولويات الطبيب المبتدئ من ABCDE إلى التعامل مع الألم الحاد والعدوى."
+      },
+      {
+        "title": "Beers Criteria for Potentially Inappropriate Medication Use in Older Adults",
+        "authorOrSource": "American Geriatrics Society (AGS)",
+        "eraOrType": "معيار الأمان الصيدلاني للمسنين",
+        "valueNote": "قائمة الأدوية الخطرة على كبار السن (مثل NSAIDs أو مضادات الكولين القوية)."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_day1_headache",
+      "title": "أول نبطشية: مريض عمره 42 عامًا يطلب مسكنًا لـ «أسوأ صداع في حياته»",
+      "context": "جاء مريض يمسك رأسه بألم انفجاري بدأ فجأة خلال ثوانٍ أثناء رفع وزن ثقيل (Thunderclap headache)، ومعه غثيان وتصلب خفيف بالرقبة.",
+      "question": "ما التصرف القاتل وما خريطة النجاة الفورية؟",
+      "options": [
+        {
+          "id": "d1_opt_1",
+          "label": "رفض إرساله للمنزل بمسكن؛ هذا Red Flag صريح لنزيف تحت العنكبوتية (SAH) ويتطلب Non-contrast CT Brain فورًا ومراقبة ضغط الدم",
+          "isCorrect": true,
+          "rationale": "خريطة نجاة نموذجية! الصداع الرعدي المفاجئ الذي يصل لذروته خلال < 60 ثانية هو علامة حمراء كلاسيكية لانفجار تمدد شرياني دماغي."
+        },
+        {
+          "id": "d1_opt_2",
+          "label": "حقن Diclofenac أو Ketorolac عضل وقياس الضغط بعد نصف ساعة وصرفه إذا تحسن الألم",
+          "isCorrect": false,
+          "rationale": "خطأ مزدوج قاتل! المسكن المضاد للالتهاب (NSAID) يثبط الصفائح ويزيد النزيف، وتأخير الأشعة يضيع فرص إنقاذ المريض قبل إعادة النزيف."
+        }
+      ],
+      "commonTrap": "الفخ الشائع لأي حديث تخرج: الاستسلام لضغط المريض أو الزحام وإعطاء مسكن قوي (NSAID / Opioid) قبل التحقق من العلامات الحمراء."
+    },
+    "courseForVideo": {
+      "id": "unc_course_day1",
+      "yearId": 1,
+      "title": "خرائط النجاة لأول يوم عمل طبي",
+      "englishTitle": "First Shift Red Flags & Prescribing Audit",
+      "discipline": "مهارات الممارسة للخريجين",
+      "difficulty": "جسر إكلينيكي",
+      "totalHours": 10,
+      "summary": "القواعد الذهبية للامتياز، الصيدلي المناوب، وطبيب الأسنان حديث التخرج.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_day1",
+      "title": "بروتوكول الـ 90 ثانية: كيف تقرأ المريض والروشتة بأمان في أول نبطشية؟",
+      "englishTitle": "Red Flags Triage & 5-Point Prescription Safety Check",
+      "durationMinutes": 16,
+      "conceptualIntuition": "الفرق بين الممارس المتوتر والممارس المحترف ليس في عدد الصفحات التي يحفظها، بل في قائمة الفحص القصيرة (Checklist) التي تمنع الكوارث: العلامات الحيوية أولًا، العلامات الحمراء ثانيًا، ثم الكلى والحساسية والتداخلات.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "الخطوة الأولى: العلامات الحيوية ليست ديكورًا",
+          "detail": "ارتفاع النبض (Tachycardia) أو التنفس (RR > 22) هو أول إنذار لصدمة أو جلطة رئوية أو تعفن دم قبل هبوط الضغط بساعات."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "الخطوة الثانية: قاعدة العلامات الحمراء (Red Flags)",
+          "detail": "صداع مفاجئ رعدي، ألم ظهر مع تنميل بالساقين واحتباس بول (Cauda Equina)، أو كحة مع نقص وزن — ممنوع الاكتفاء بالمسكن."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "الخطوة الثالثة: مراجعة الروشتة الخماسية",
+          "detail": "الحساسية، الحمل والرضاعة، eGFR الكلى، السن (< 12 سنة أو مسن)، والتداخلات الدوائية (خاصة مضادات التجلط والضغط)."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Vital Red Flag RR",
+          "value": "> 22",
+          "unit": "breaths/min (Sepsis/PE)"
+        },
+        {
+          "label": "Thunderclap Peak",
+          "value": "< 60",
+          "unit": "Seconds (SAH alert)"
+        },
+        {
+          "label": "Renal Check Cutoff",
+          "value": "eGFR < 30",
+          "unit": "Avoid NSAIDs/Metformin"
+        },
+        {
+          "label": "Handover Format",
+          "value": "SBAR",
+          "unit": "Situation-Background-Assessment-Rec"
+        }
+      ],
+      "clinicalCorrelation": "حتى في عيادة الأسنان والصيدلية: مريض يشكو من ألم متكرر في الفك السفلي مع المجهود قد يكون ذبحة صدرية مستقرة وليس ضرس عقل!",
+      "highYieldPearls": [
+        "إعطاء مريض كلى مسن حقنة Diclofenac أو Ketorolac في الصيدلية قد يدفعه للفشل الكلوي الحاد بسبب إغلاق Prostaglandins الموسعة للشريان الوارد للكلية."
+      ],
+      "awarenessPrompt": "ما هي أول 3 أرقام تنظر إليها في ورقة مريض مسن قبل أن توافق على صرف حقنة مسكن التهاب غير ستيرويدي؟"
+    }
+  },
+  {
+    "id": "extreme_physiology",
+    "badgeNumber": "04",
+    "title": "طب البيئات المستحيلة: الفضاء والأعماق والقمم",
+    "englishTitle": "Extreme Physiology: Aerospace, Diving & High Altitude",
+    "categoryLabel": "فسيولوجيا الضغط والجاذبية المتطرفة",
+    "hookLine": "لماذا ينتفخ وجه رائد الفضاء وتنكمش ساقاه في المدار، ولماذا يموت الغواص إذا صعد بسرعة رغم امتلاء الرئة بالهواء؟",
+    "coreInsight": "البيئات المتطرفة هي أعظم مختبر لفهم القوانين الفيزيائية لجسم الإنسان: قانون بويل (الضغط × الحجم) وقانون هنري (ذوبان الغازات في الدم) يفسران مرض تخفيف الضغط، وانعدام الجاذبية يكشف لماذا يبتكر القلب والعظام هيكلها بفضل شد الجاذبية الأرضية.",
+    "clinicalPower": "الطالب الذي يفهم انقباض الأوعية الرئوية بنقص الأكسجين على قمة إفرست (Hypoxic Pulmonary Vasoconstriction) لن ينسى أبدًا لماذا يحدث فشل القلب الأيمن (Cor Pulmonale) في مريض COPD على سطح الأرض!",
+    "linkedLabTab": "extreme",
+    "references": [
+      {
+        "title": "Principles of Clinical Medicine for Space Flight",
+        "authorOrSource": "NASA / Springer Aerospace Medicine",
+        "eraOrType": "مرجع وكالة ناسا لطب الفضاء",
+        "valueNote": "يوثق تحول السوائل للأعلى (Cephalad Shift)، فقدان كثافة العظام 1–1.5% شهريًا، وهبوط الضغط الانتصابي بعد العودة."
+      },
+      {
+        "title": "Bove and Davis’ Diving Medicine",
+        "authorOrSource": "Elsevier — مرجع طب الأعماق والضغط العالي",
+        "eraOrType": "المرجع القياسي للغوص والـ Hyperbaric Oxygen",
+        "valueNote": "يشرح ذوبان النيتروجين، تخدر الأعماق، وفقاعات الانسداد الغازي وعلاجها بغرف الضغط."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_diver_flight",
+      "title": "سيناريو الأعماق والسفر: غواص صعد سريعًا ثم قرر ركوب الطائرة نفس المساء",
+      "context": "غواص نزل لعمق 30 مترًا (4 ATA) لمدة 40 دقيقة ثم صعد بسرعة دون توقفات تخفيف الضغط، وبدأ يشعر بألم مفصلي حاد وتنميل بالساقين، ومع ذلك حجز رحلة طيران بعد 3 ساعات.",
+      "question": "ما الظاهرة الفيزيائية القاتلة وما التصرف الطبي الوحيد الصحيح؟",
+      "options": [
+        {
+          "id": "ext_opt_1",
+          "label": "فقاعات النيتروجين الذائبة تحررت في الدم والمفاصل (Decompression Sickness)، وركوب الطائرة يخفض الضغط أكثر فيضاعف حجم الفقاعات؛ العلاج 100% O2 + غرفة إعادة الضغط (Hyperbaric Chamber)",
+          "isCorrect": true,
+          "rationale": "فهم فيزيائي فسيولوجي كامل! كبينة الطائرة تضبط عند ضغط يعادل ارتفاع 2,400 متر (أقل من سطح البحر)، مما يجعل فقاعات النيتروجين تتمدد فورًا حسب قانون بويل وتسبب جلطة دماغية أو شللًا."
+        },
+        {
+          "id": "ext_opt_2",
+          "label": "إعطاؤه مسكنًا والسماح له بركوب الطائرة لأن ألم المفاصل مجرد إجهاد عضلي من السباحة",
+          "isCorrect": false,
+          "rationale": "خطأ قاتل! ألم المفاصل وتنميل الأطراف بعد الغوص («The Bends») هو انسداد وعائي بفقاعات النيتروجين حتى يثبت العكس."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: نسيان سؤال الغواص عن توقيت آخر غطسة قبل ركوب الطائرة (يجب الانتظار 12–24 ساعة) أو التمييز بين التمزق السنخي السريع وبين فقاعات النيتروجين."
+    },
+    "courseForVideo": {
+      "id": "unc_course_extreme",
+      "yearId": 1,
+      "title": "فسيولوجيا البيئات المستحيلة",
+      "englishTitle": "Space, Diving & High-Altitude Physiology",
+      "discipline": "الفسيولوجيا التطبيقية والفيزياء الحيوية",
+      "difficulty": "جسر إكلينيكي",
+      "totalHours": 12,
+      "summary": "استثمار الفضاء والأعماق والقمم لفهم القلب والرئة والعظام بوضوح لا يُنسى.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_extreme",
+      "title": "قوانين الفيزياء داخل جسدك: من 30 مترًا تحت الماء إلى مدار الفضاء",
+      "englishTitle": "Henry’s Law, Microgravity Shifts & High-Altitude Adaptation",
+      "durationMinutes": 20,
+      "conceptualIntuition": "تخيل زجاجة مياه غازية مغلقة تحت ضغط عالٍ؛ الغاز ذائب ولا تراه. لو فتحت الغطاء فجأة (صعود الغواص السريع) ينفجر الغاز على شكل فقاعات داخل الأوعية والمفاصل! هكذا تتحكم الفيزياء البسيطة في بقاء الإنسان بالبيئات المستحيلة.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "قانون هنري تحت الأعماق (4 ATA عند 30 مترًا)",
+          "detail": "كل 10 أمتار عمق في ماء البحر تضيف 1 ضغط جوي كامل؛ يذوب النيتروجين 4 أضعاف في الدهون والأعصاب فيلزم صعود متدرج لخروجه ببطء."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "القمم الشاهقة وقاعدة الرئة الذكية",
+          "detail": "نقص الأكسجين العام على ارتفاع 4000 متر يجعل كل شرايين الرئة تنقبض معًا (HPV) فيقفز ضغط الشريان الرئوي وتترشح السوائل للرئة (HAPE)."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "انعدام الجاذبية في الفضاء",
+          "detail": "يصعد لتران من الدم نحو الصدر والرأس (وجه منتفخ + أنف محتقن)، فتظن الأذينات أن الحجم زائد فتطرد البول وينقص حجم البلازما!"
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Sea Depth Rule",
+          "value": "+1 ATA",
+          "unit": "Every 10 meters"
+        },
+        {
+          "label": "No-Fly After Dive",
+          "value": "18 – 24",
+          "unit": "Hours minimum"
+        },
+        {
+          "label": "Space Bone Loss",
+          "value": "1 – 1.5%",
+          "unit": "Per month in orbit"
+        },
+        {
+          "label": "Everest PiO2",
+          "value": "~43",
+          "unit": "mmHg (vs 150 sea level)"
+        }
+      ],
+      "clinicalCorrelation": "مرضى COPD على الأرض يفعلون نفس آلية متسلقي القمم الشاهقة (انقباض أوعية الرئة)، لذا يصف الطبيب الأكسجين المنزلي لخفض ضغط الشريان الرئوي.",
+      "highYieldPearls": [
+        "الفرق بين فشل الحويصلات الرئوية في الأعماق: في الرئة المتماسكة يقتلها التمدد عند حبس النفس أثناء الصعود (Arterial Gas Embolism)."
+      ],
+      "awarenessPrompt": "لماذا ينقص حجم دم رائد الفضاء خلال الأيام الأولى بالمدار رغم عدم إصابته بأي نزيف أو جفاف؟"
+    }
+  },
+  {
+    "id": "gut_brain_immune",
+    "badgeNumber": "05",
+    "title": "أطلس محور الدماغ والأمعاء والمناعة",
+    "englishTitle": "Psychoneuroimmunology & Gut-Brain Axis",
+    "categoryLabel": "العلاقة العضوية بين التوتر والجسد",
+    "hookLine": "لماذا لا يكون «القولون العصبي» و«خفقان التوتر» مجرد أوهام في رأس المريض، وكيف نحميه من ظلم التشخيص النفسي السطحي؟",
+    "coreInsight": "القلق المزمن ليس شعورًا مجردًا؛ اللوزة الدماغية تُطلق محور HPA (الكورتيزول) والأدرينالين وتُعدّل إشارات العصب الحائر (Vagus Nerve) والميكروبيوم المعوي، فتتغير حركة الأمعاء ونفاذيتها ونظم القلب فعليًا.",
+    "clinicalPower": "قاعدة محور الذهبية: «الربط النفسي العضوي تشخيص بالاستبعاد بعد فحص العلامات العضوية» — لا يجوز تعليق تعب مريض أو خفقانه على التوتر قبل فحص الغدة الدرقية والأنيميا ونسبة السكر!",
+    "linkedLabTab": "labs",
+    "references": [
+      {
+        "title": "Rome IV Criteria for Disorders of Gut-Brain Interaction (DGBI)",
+        "authorOrSource": "Rome Foundation Clinical Gastroenterology",
+        "eraOrType": "المرجع الدولي لأمراض الأمعاء الوظيفية",
+        "valueNote": "استبدل مصطلح «أمراض وظيفية» بمصطلح «اضطرابات التفاعل بين الأمعاء والدماغ» مع قائمة Red Flags صارمة."
+      },
+      {
+        "title": "The Mind-Gut Connection",
+        "authorOrSource": "Dr. Emeran Mayer (UCLA Center for Neurobiology of Stress)",
+        "eraOrType": "مرجع عصبي-هضمي مبسط وموثق",
+        "valueNote": "يشرح تواصل العصب الحائر و90% من السيروتونين الموجود في الجهاز الهضمي مع المخ."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_pni_thyroid",
+      "title": "سيناريو الفرز الدقيق: شابة تشكو من «نوبات قلق وخفقان ونقص وزن وإسهال»",
+      "context": "مريضة عمرها 28 عامًا تمر بضغوط عمل، جاءت بأرق وخفقان (118 bpm) ورعشة خفيفة باليد وإسهال متكرر، فأخبرها طبيب أن هذه «نوبة هلع وقولون عصبي من الشغل» ووصف لها مهدئًا.",
+      "question": "ما الفحص الحاسم الذي كسر هذا الفخ ومنع ظلم المريضة؟",
+      "options": [
+        {
+          "id": "pni_opt_1",
+          "label": "فحص TSH وFree T4 قبل التشخيص النفسي؛ لأن فرط نشاط الغدة الدرقية (Hyperthyroidism) يقلد القلق والقولون العصبي مع نقص الوزن وتسرع النبض",
+          "isCorrect": true,
+          "rationale": "فطنة سريرية حقيقية! الغدة الدرقية المفرطة تضاعف حساسية مستقبلات بيتا للأدرينالين فتصنع صورة مطابقة لنوبة الهلع، وعلاجها بمهدئ فقط يتركها تتدهور لعاصفة درقية."
+        },
+        {
+          "id": "pni_opt_2",
+          "label": "البدء بمضاد اكتئاب SSRI فورًا دون تحاليل طالما المريضة تمر بضغط نفسي واضح",
+          "isCorrect": false,
+          "rationale": "فخ خطير! وجود ضغط نفسي في حياة الإنسان لا يعطيه حصانة من أمراض الغدد أو السيلياك أو الأنيميا."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: تشخيص القولون العصبي أو الهلع «عن طريق السماع فقط» دون فحص العلامات الحمراء (نقص وزن، دم بالبراز، فقر دم، حمى، أو استيقاظ ليلي بالألم)."
+    },
+    "courseForVideo": {
+      "id": "unc_course_pni",
+      "yearId": 1,
+      "title": "لغة الجسد الصامتة ومحور الدماغ-الأمعاء",
+      "englishTitle": "HPA Axis, Vagal Tone & Exclusion Discipline",
+      "discipline": "الطب التكاملي والأعصاب والباطنة",
+      "difficulty": "جسر إكلينيكي",
+      "totalHours": 10,
+      "summary": "كيف يؤثر التوتر في الجسد حقيقيًا، ومتى يكون العرض مرضًا عضويًا متنكرًا؟",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_pni",
+      "title": "الطريق السريع ذو الاتجاهين بين المخ والأمعاء والمناعة",
+      "englishTitle": "Serotonin in the Gut, HPA Cortisol & Organic Red Flags",
+      "durationMinutes": 17,
+      "conceptualIntuition": "جدار الأمعاء يضم شبكة عصبية كاملة (Enteric Nervous System) تحتوي على خلايا عصبية تعادل الحبل الشوكي وتصنّع نحو 90% من سيروتونين الجسم! لذلك حين يتوتر دماغك تستجيب أمعاؤك بالتقلص، وحين تلتهب أمعاؤك يرسل العصب الحائر إشارة توتر وكآبة إلى دماغك.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "محور HPA وتأثير الكورتيزول المزمن",
+          "detail": "التوتر المستمر يبقي الكورتيزول مرتفعًا فيُضعف التئام مخاطية الأمعاء ويرفع السكر ويكبح مناعة الخلايا القاتلة."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "طريق العصب الحائر (80% صاعد للأعلى)",
+          "detail": "معظم ألياف العصب الحائر تنقل معلومات من البطن إلى المخ؛ لذلك تهدئة التنفس والهضم تهدئ القلق نفسه."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "قاعدة الاستبعاد الإلزامية",
+          "detail": "ابحث عن الغدة الدرقية، السيلياك، نقص الحديد، والبراز المدمم قبل أن تقول للمريض: «هذا توتر عصبي»."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Gut Serotonin",
+          "value": "~90%",
+          "unit": "Enterochromaffin cells"
+        },
+        {
+          "label": "Vagus Afferent",
+          "value": "~80%",
+          "unit": "Gut → Brain fibers"
+        },
+        {
+          "label": "IBS Red Flag",
+          "value": "Weight Loss / Anemia",
+          "unit": "Colonoscopy/Labs"
+        },
+        {
+          "label": "Panic Mimic",
+          "value": "TSH / Hypoglycemia",
+          "unit": "Must rule out"
+        }
+      ],
+      "clinicalCorrelation": "حالات نقص فيتامين B12 والغدة الدرقية تسبب أعراض اكتئاب وقلق قبل أن تظهر علاماتها الجسدية الواضحة.",
+      "highYieldPearls": [
+        "القولون العصبي لا يوقظ المريض من نومه العميق ليلًا ولا يسبب فقر دم ولا نزول وزن غير مبرر."
+      ],
+      "awarenessPrompt": "أذكر 4 أمراض عضوية صامتة تتنكر في صورة «قلق وتوتر وإرهاق نفسي» ويلزم استبعادها بتحاليل بسيطة؟"
+    }
+  },
+  {
+    "id": "lab_imaging_detective",
+    "badgeNumber": "06",
+    "title": "فك شفرة التحاليل والأشعة بعقلية المحقق",
+    "englishTitle": "Lab & Radiology Pattern Detective",
+    "categoryLabel": "أنماط المعمل والأشعة بدل الحفظ",
+    "hookLine": "المعمل لا يقرأ رقمًا رقمًا؛ الرقم الواحد أعمى حتى تضعه بجانب جاره في المعادلة!",
+    "coreInsight": "الارتفاع في AST وحده قد يكون من العضلات أو القلب وليس الكبد! والانخفاض في الهيموجلوبين أعمى حتى تقرأ معه MCV وRDW وعدد الشبكيات (Reticulocytes). المحقق الطبي يقرأ «بصمة النسبة والتناظر» لا الأرقام المعزولة.",
+    "clinicalPower": "باستخدام نسبة AST:ALT (> 2:1 في الكبد الكحولي مقابل < 1 في التهاب الكبد الفيروسي أو الكبد الدهني)، ومقارنة ALP مع GGT، وفجوة الأسموزية؛ تختصر ساعات التفكير إلى 30 ثانية دقيقة.",
+    "linkedLabTab": "labs",
+    "references": [
+      {
+        "title": "Wallach’s Interpretation of Diagnostic Tests",
+        "authorOrSource": "Wolters Kluwer — المرجع القياسي لتفسير التحاليل",
+        "eraOrType": "مرجع مختبرات إكلينيكي",
+        "valueNote": "يربط كل نمط معملي بالتفريق التشخيصي المنطقي وبالتداخلات الدوائية."
+      },
+      {
+        "title": "Felson’s Principles of Chest Roentgenology",
+        "authorOrSource": "Elsevier — أشهر كتاب لتعليم قراءة أشعة الصدر بالمنطق",
+        "eraOrType": "مرجع أشعة مبسط",
+        "valueNote": "يؤسس مبدأ علامة الظل (Silhouette Sign) وAir Bronchogram بدل التحديق العشوائي."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_lab_alp",
+      "title": "شفرة المعمل: ارتفاع حاد في ALP عند مراهق عمره 15 سنة أو مريض كبد",
+      "context": "طالب عمره 15 عامًا ظهر في تحليله الروتيني ارتفاع إنزيم ALP إلى 320 U/L، بينما AST وALT والصفراء (Bilirubin) طبيعية تمامًا والمريض نشيط بلا أي شكوى.",
+      "question": "أين مفتاح التفرقة قبل تخويف الأسرة بأمراض الكبد والمرارة؟",
+      "options": [
+        {
+          "id": "lab_opt_1",
+          "label": "فحص GGT؛ إذا كان GGT طبيعيًا فمصدر ALP هو العظام (طفرة النمو الفسيولوجية في المراهقين أو فيتامين D)، وليس انسدادًا مراريًا بالكبد",
+          "isCorrect": true,
+          "rationale": "قراءة محقق! إنزيم ALP يُنتج من الكبد ومن العظام (Osteoblasts)، أما إنزيم GGT فمختص بالقنوات المرارية ولا يرتفع بنمو العظام."
+        },
+        {
+          "id": "lab_opt_2",
+          "label": "إدخال المريض فورًا لمنظار قنوات مرارية (ERCP) للاشتباه في حصوة صامتة بالقناة المرارية",
+          "isCorrect": false,
+          "rationale": "تسرع خطير! فحص بسيط غير تداخلي مثل GGT يحسم فورًا هل الـ ALP عظمي أم كبدي-مراري."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: القفز لتشخيص كبدي عند ارتفاع AST أو ALP وحدهما دون التحقق من العضلات (CK لـ AST) أو العظام (GGT لـ ALP)."
+    },
+    "courseForVideo": {
+      "id": "unc_course_labs",
+      "yearId": 1,
+      "title": "فك شفرة التحاليل والأشعة بالمنطق",
+      "englishTitle": "Pattern Recognition in Labs & Chest X-Ray",
+      "discipline": "التشخيص المخبري والأشعة",
+      "difficulty": "جسر إكلينيكي",
+      "totalHours": 14,
+      "summary": "تحويل قراءة صورة الدم والكبد والأشعة من حفظ أرقام إلى منطق بصري فوري.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_labs",
+      "title": "خوارزمية القراءة المزدوجة: الكبد، الدم، وأشعة الصدر في دقيقة",
+      "englishTitle": "R-Ratio, Retic Index & Felson’s Silhouette Sign",
+      "durationMinutes": 20,
+      "conceptualIntuition": "تخيل اثنين يركضان؛ إذا سبق إنزيما ALT/AST إنزيم ALP بكثير فالمعركة داخل خلايا الكبد (Hepatocellular)، وإذا طار ALP ومعه GGT فالسدّ في مواسير العصارة الصفراوية (Cholestatic)! وفي الأشعة، لو اختفى حدّ القلب الأيمن فالمصيبة في الفص الأوسط المجاور له تمامًا.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "بصمة الكبد (Hepatocellular vs Cholestatic)",
+          "detail": "ALT متمركز في سيتوبلازم الكبد (أدق للكبد)، بينما AST في الميتوكوندريا والعضلات؛ وGGT يوثّق أصل الـ ALP الصفراوي."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "بصمة الأنيميا (Reticulocyte Response)",
+          "detail": "هل المصنع (النخاع) شغال أم عاطل؟ شابكيات مرتفعة تعني نزفًا أو تكسرًا والـنخاع سليم؛ شابكيات منخفضة تعني نقص مواد خام أو فشل نخاع."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "علامة الظل في أشعة الصدر (Silhouette Sign)",
+          "detail": "إذا لامس التهاب رئوي حدّ القلب (كلاهما كثافة مائية) يختفي الخط الفاصل بينهما؛ اختفاء حد القلب الأيمن = الفص الأيمن الأوسط."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "AST:ALT > 2:1",
+          "value": "Alcoholic / Muscle",
+          "unit": "Check CK & GGT"
+        },
+        {
+          "label": "ALP + Normal GGT",
+          "value": "Bone Origin",
+          "unit": "Growth / Paget / Vit D"
+        },
+        {
+          "label": "High RDW + Low MCV",
+          "value": "Iron Deficiency",
+          "unit": "vs Thalassemia (Normal RDW)"
+        },
+        {
+          "label": "Retic < 2%",
+          "value": "Hypoproliferative",
+          "unit": "Marrow supply issue"
+        }
+      ],
+      "clinicalCorrelation": "قيمة RDW تفرق لك في 5 ثوانٍ بين أنيميا نقص الحديد (تباين أحجام عالٍ) وبين أنيميا البحر المتوسط الصغرى (حجم صغير موحّد RDW طبيعي).",
+      "highYieldPearls": [
+        "الرياضة العنيفة ورفع الأثقال ترفع AST وALT قليلًا مع قفزة هائلة في CK؛ لا تشخص التهاب كبد في رياضي دون فحص CK!"
+      ],
+      "awarenessPrompt": "مريض سليم بدنيًا مارس تمرينًا شاقًا بالأمس وجاء بتحليل AST = 180 وALT = 55؛ ما التحليل الواحد الذي يحسم البراءة الكبدية فورًا؟"
+    }
+  },
+  {
+    "id": "toxicology_antidotes",
+    "badgeNumber": "07",
+    "title": "السموم والترياق ومصيدة الطوارئ اليومية",
+    "englishTitle": "Clinical Toxicology, Toxidromes & Antidotes",
+    "categoryLabel": "إضافة حصرية · طوارئ السموم والترياق",
+    "hookLine": "في حالات التسمم لا تنتظر تحليل السموم ليظهر بعد يومين؛ جسم المريض نفسه يصرخ بنوع السم عبر 5 علامات (Toxidrome)!",
+    "coreInsight": "بدل حفظ قائمة عشوائية من الترياق، صنّف المريض حسب العلامات الخمس (الحدقة، الجلد، النبض، الأمعاء، الوعي): المريض الرطب الغارق في إفرازاته ذو الحدقة الدبوسية = مبيد حشري (Organophosphate)، والمريض الجاف المحمر المجنون = مضادات كولين!",
+    "clinicalPower": "كشف مصيدة جهاز قياس الأكسجين (Pulse Oximeter) الذي يقرأ 99% كاذبًا في التسمم بأول أكسيد الكربون (CO)، وحساب فجوة الأسموزية في تسمم الكحول الميثيلي قبل العمى الدائم.",
+    "linkedLabTab": "tox",
+    "references": [
+      {
+        "title": "Goldfrank’s Toxicologic Emergencies",
+        "authorOrSource": "McGraw Hill — المرجع العالمي الأول لطب السموم",
+        "eraOrType": "مرجع طوارئ السموم",
+        "valueNote": "يفصّل المتلازمات السمية (Toxidromes) وبروتوكولات الترياق السريعة."
+      },
+      {
+        "title": "Rumack-Matthew Nomogram & NAC Protocol (Acetaminophen Toxicity)",
+        "authorOrSource": "Clinical Toxicology / Poison Control Standards",
+        "eraOrType": "بروتوكول إنقاذ الكبد",
+        "valueNote": "يحدد توقيت قياس الباراسيتامول (بعد 4 ساعات من البلع) وبدء ترياق N-Acetylcysteine."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_tox_co",
+      "title": "مصيدة الطوارئ: أسرة خرجت من حمام بسخان غاز مغلق وتشعر بصداع ودوخة",
+      "context": "وُجد شاب مغمى عليه قليلًا في مكان مغلق به مدفأة/سخان غاز؛ عند وضع مشبك الأكسجين على إصبعه (Pulse Oximeter) أظهر الجهاز قراءة 99%، فظن المسعف أن الأكسجين ممتاز!",
+      "question": "أين الخدعة القاتلة في جهاز الـ SpO2 وما الإجراء المنقذ فورًا؟",
+      "options": [
+        {
+          "id": "tox_opt_1",
+          "label": "الكربوكسي هيموجلوبين (COHb) يمتص نفس الطول الموجي للأوكسي هيموجلوبين فيخدع الـ Pulse Oximeter؛ العلاج 100% O2 فورًا وفحص CO-oximetry",
+          "isCorrect": true,
+          "rationale": "وعي طوارئ منقذ للحياة! أول أكسيد الكربون له ألفة للهيموجلوبين أعلى 240 مرة من الأكسجين ويمنع تحريره للأنسجة رغم قراءة 99% المزيفة على الشاشة."
+        },
+        {
+          "id": "tox_opt_2",
+          "label": "الاعتماد على قراءة 99% والاكتفاء بمحلول ملحي ومراقبة المريض في هواء الغرفة العادي",
+          "isCorrect": false,
+          "rationale": "انتحار إكلينيكي! عمر النصف لـ COHb في هواء الغرفة ~5 ساعات، بينما مع أكسجين 100% ينخفض إلى ~70 دقيقة."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: تصديق قراءة Pulse Oximeter في حالات التسمم بأول أكسيد الكربون (CO) أو الميتهيموجلوبينيميا (حيث يعلق الجهاز عند ~85%)."
+    },
+    "courseForVideo": {
+      "id": "unc_course_tox",
+      "yearId": 1,
+      "title": "خريطة السموم والترياق السريعة",
+      "englishTitle": "Toxidromes & Life-Saving Antidotes",
+      "discipline": "طب الطوارئ والسموم الإكلينيكية",
+      "difficulty": "احترافي متقدم",
+      "totalHours": 12,
+      "summary": "كيف تقرأ بصمة السم في الجسد وتضبط الترياق قبل فوات الأوان؟",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_tox",
+      "title": "المتلازمات السمية الخمس وخدعة الشاشة في الطوارئ",
+      "englishTitle": "Cholinergic, Anticholinergic, Opioid, CO & Methanol Traps",
+      "durationMinutes": 19,
+      "conceptualIntuition": "السموم تتجمع في 5 «عائلات سلوكية» كبرى. بدل أن تسأل «ماذا بلع المريض؟» وأنت لا تعلم، اسأل جسمه: هل حدقته متسعة أم دبوسية؟ هل جلده غارق في العرق واللعاب أم ناشف كالحطب؟",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "المتلازمة الكولينية (DUMBBELLS — المبيدات الفوسفورية)",
+          "detail": "إفرازات في كل مكان + بطء نبض + حدقة دبوسية + تضيق شعب (القاتل الأول). الترياق: Atropine يجفف الرئة أولًا ثم Pralidoxime."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "سمية الباراسيتامول والإنقاذ بـ NAC",
+          "detail": "يستهلك الجلوتاثيون الكبدي وينتج NAPQI السام؛ نبدأ NAC لتعويض الجلوتاثيون (أقوى حماية خلال أول 8 ساعات)."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "العمى في تسمم الميثانول ومضاد التجمد",
+          "detail": "فجوة أسموزية مرتفعة بالبداية ثم حماض بفجوة أنيونية عالية لتكون حمض الفورميك المدمر للعصب البصري؛ الترياق: Fomepizole."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "CO Affinity for Hb",
+          "value": "240x",
+          "unit": "Higher than O2"
+        },
+        {
+          "label": "Atropine Endpoint",
+          "value": "Dry Lungs",
+          "unit": "Not pupil size!"
+        },
+        {
+          "label": "NAC Golden Window",
+          "value": "< 8",
+          "unit": "Hours post-ingestion"
+        },
+        {
+          "label": "Osmolar Gap Alert",
+          "value": "> 10",
+          "unit": "mOsm/kg (Toxic alcohols)"
+        }
+      ],
+      "clinicalCorrelation": "أخطر خطأ في علاج تسمم المبيدات الحشرية هو إيقاف الأتروبين بمجرد اتساع الحدقة؛ المعيار الحقيقي هو جفاف الرئة واختفاء الخشخشة التنفسية.",
+      "highYieldPearls": [
+        "في تسمم ثلاثيات الحلقات (TCAs)، نراقب عرض QRS على رسم القلب؛ لو زاد عن 100 ms نعطي بيكربونات الصوديوم فورًا لحماية القلب."
+      ],
+      "awarenessPrompt": "لماذا نوقف زيادة جرعة الأتروبين في التسمم بالمبيدات الحشرية بناءً على سماعة الصدر لا على اتساع حدقة العين؟"
+    }
+  },
+  {
+    "id": "chronopharmacology",
+    "badgeNumber": "08",
+    "title": "الساعة البيولوجية وصيدلة التوقيت",
+    "englishTitle": "Circadian Biology & Chronopharmacology",
+    "categoryLabel": "إضافة حصرية · لماذا يؤخذ الدواء في هذه الساعة؟",
+    "hookLine": "نفس القرص بالضبط قد يحقق أقصى حماية ليلًا أو يتسبب في هبوط ضغط وأرق نهارًا؛ السر في الساعة المركزية داخل المخ (SCN)!",
+    "coreInsight": "الإنزيمات الكبدية، مستقبلات الأوعية، الكورتيزول، وتصنيع الكوليسترول ليست ثابتة على مدار 24 ساعة. إنزيم HMG-CoA Reductase يبلغ ذروة تصنيع الكوليسترول بين منتصف الليل والفجر، والكورتيزول يقفز عند الاستيقاظ الفجري ليجهز الجسد لليوم.",
+    "clinicalPower": "التوقيت الدوائي الدقيق يرفع الفاعلية ويقلل الأعراض الجانبية مجانًا: إعطاء قصار العمر من الستاتينات (Simvastatin/Pravastatin) مساءً، وإعطاء الكورتيكوستيرويد الصباحي لمحاكاة ذروة الكورتيزول وتقليل تثبيط الغدة الكظرية.",
+    "linkedLabTab": "extreme",
+    "references": [
+      {
+        "title": "Nobel Prize in Physiology or Medicine 2017 — Molecular Clock Mechanisms",
+        "authorOrSource": "Hall, Rosbash & Young (Nobel Assembly)",
+        "eraOrType": "توثيق علمي مرجعي",
+        "valueNote": "أثبت وجود الجينات الساعية (Clock Genes) داخل كل خلية وكبد وقلب وليس المخ فقط."
+      },
+      {
+        "title": "Chronopharmacology & Circadian Drug Timing Reviews",
+        "authorOrSource": "Annual Review of Pharmacology and Toxicology",
+        "eraOrType": "مراجعات دوائية حديثة",
+        "valueNote": "تفصل توقيت الستاتينات، الستيرويدات، أدوية القرحة، والعلاج الكيميائي زمنيًا."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_chrono_steroid",
+      "title": "توقيت الصيدلية الذكي: مريض يتناول Prednisolone مساءً وSimvastatin صباحًا!",
+      "context": "مريض راجع الصيدلية يشكو من أرق شديد وتوتر ليلي بعد وصف Prednisolone 20 mg يؤخذ قبل النوم، كما أضاف الطبيب Simvastatin 20 mg ليؤخذ بعد الفطور.",
+      "question": "كيف تعيد ضبط الساعة الدوائية لهذا المريض وفق الفسيولوجيا الزمنية؟",
+      "options": [
+        {
+          "id": "chr_opt_1",
+          "label": "نقل Prednisolone إلى الصباح الباكر (8 ص) لمحاكاة قمة الكورتيزول وتجنب الأرق، ونقل Simvastatin قصير العمر إلى المساء لملاقاة ذروة تصنيع الكوليسترول الليلية",
+          "isCorrect": true,
+          "rationale": "احترافية صيدلانية بديعة! أخذ الستيرويد ليلًا يدمر الإيقاع الطبيعي للمحور الكظري ويطير النوم، بينما أخذ سيمفاستاتين القصير صباحًا يضيّع ذروة HMG-CoA Reductase الليلية (بعكس Atorvastatin/Rosuvastatin طويلة العمر التي تعمل أي وقت)."
+        },
+        {
+          "id": "chr_opt_2",
+          "label": "إبقاء المواعيد كما هي طالما الجرعة الكلية في اليوم صحيحة لأن الجسم لا يفرق بين الصباح والليل",
+          "isCorrect": false,
+          "rationale": "مفهوم قديم غير دقيق! نصف عمر Simvastatin قصير جدًا (~2–3 ساعات) وذروة الكورتيزول صباحية، لذا التوقيت هنا يغير الفاعلية والنوم مباشرة."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: تعميم قاعدة «الستاتين قبل النوم» على كل الأنواع دون التمييز بين قصير العمر (Simvastatin) وطويل العمر (Atorvastatin / Rosuvastatin)، أو نسيان تحذير الكورتيزون المسائي."
+    },
+    "courseForVideo": {
+      "id": "unc_course_chrono",
+      "yearId": 1,
+      "title": "الساعة البيولوجية وصيدلة التوقيت",
+      "englishTitle": "Circadian Clocks & Drug Timing Optimization",
+      "discipline": "الفسيولوجيا الزمنية والصيدلة السريرية",
+      "difficulty": "تأسيسي عميق",
+      "totalHours": 8,
+      "summary": "متى يكون التوقيت بنصف قيمة الدواء؟ أسرار الصباح والمساء في الفسيولوجيا.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_chrono",
+      "title": "نواة SCN والكرونو-فارماكولوجي: ساعة جسدك تصنع فاعلية دوائك",
+      "englishTitle": "Suprachiasmatic Nucleus, Cortisol Curve & HMG-CoA Peak",
+      "durationMinutes": 15,
+      "conceptualIntuition": "جسمك لا يعيش على وتيرة خطية مملة بل في موجة إيقاعية متكررة كل 24 ساعة: ضغطك يقفز صباحًا، إنزيم الكوليسترول ينشط ليلًا، وحمض المعدة يزداد في الساعات المتأخرة من المساء. وضع الدواء على الموجة المناسبة يضاعف أثره.",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "الضبط الضوئي في النواة فوق التصالبة (SCN)",
+          "detail": "الضوء الأزرق الصباحي يوقف الميلاتونين ويطلق الكورتيزول؛ والعمل الليلي المستمر يربك جينات الأنسولين الكبدية والبنكرياسية."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "موجة الكورتيزول والستيرويدات",
+          "detail": "تناول الجرعة الوحيدة للستيرويد بين 7–9 صباحًا يوافق المنحنى الطبيعي ويحمي المحور الكظري من الكبت الكامل."
+        },
+        {
+          "stepNumber": "03",
+          "heading": "موجة الكوليسترول وحمض المعدة",
+          "detail": "الستاتينات قصيرة النصف عمر (Simvastatin) تُعطى مساءً، ومضادات الحموضة H2 لمنع النزف الليلي تُركز مساءً."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Cortisol Peak",
+          "value": "6:00 – 8:30",
+          "unit": "AM (Awakening)"
+        },
+        {
+          "label": "HMG-CoA Peak",
+          "value": "12:00 – 3:00",
+          "unit": "AM (Midnight)"
+        },
+        {
+          "label": "CV Event Peak",
+          "value": "6:00 – 11:00",
+          "unit": "AM (Platelet surge)"
+        },
+        {
+          "label": "PPI Optimal Timing",
+          "value": "30–60 min",
+          "unit": "Before 1st meal"
+        }
+      ],
+      "clinicalCorrelation": "كثير من مرضى الارتجاع يشتكون أن الـ PPI (مثل Omeprazole) لا يعمل؛ وعندما تسألهم تجدهم يأخذونه قبل النوم بدون وجبة! مضخات البروتون تحتاج وجبة نشطة لتنفتح ويرتبط بها الدواء.",
+      "highYieldPearls": [
+        "قاعدة لا تُنسى: مضاد مضخة البروتون (PPI) يُؤخذ قبل الفطور بـ 30–60 دقيقة لأن الطعام هو الذي ينشط المضخات لتستقبل القفل الدوائي."
+      ],
+      "awarenessPrompt": "لماذا تفشل حبة Omeprazole إذا تناولها المريض عند النوم على معدة فارغة تمامًا مقارنة بتناولها قبل وجبة الفطور؟"
+    }
+  },
+  {
+    "id": "bedside_signs_decoded",
+    "badgeNumber": "09",
+    "title": "فك شفرة العلامات السريرية الكلاسيكية بجانب السرير",
+    "englishTitle": "Bedside Clinical Signs: Anatomy & Mechanics Decoded",
+    "categoryLabel": "إضافة حصرية · فسيولوجيا الفحص الإكلينيكي",
+    "hookLine": "لماذا ترتعش عضلة الوجه عند طرق العصب السابع في نقص الكالسيوم، ولماذا يزرقّ محيط السرة في التهاب البنكرياس؟",
+    "coreInsight": "أغلب الطلبة يحفظون علامات الفحص الإكلينيكي (Chvostek, Trousseau, Pulsus Paradoxus, Cullen, Babinski) كقائمة أسماء جافة للـ OSCE! عندما تفهم الآلية الكهربائية أو التشريحية خلف كل علامة تستنتجها من النظرة الأولى.",
+    "clinicalPower": "فهم أن نقص الكالسيوم المتأين يقلل عتبة فتح قنوات الصوديوم العصبية يفسر فورًا تشنج اليد عند نفخ جهاز الضغط (Trousseau)، وفهم الجيب الصدري يفسر لماذا ينخفض الضغط الانقباضي > 10 mmHg مع الشهيق في انصباب التامور!",
+    "linkedLabTab": "extreme",
+    "references": [
+      {
+        "title": "Bates’ Guide to Physical Examination and History Taking",
+        "authorOrSource": "Wolters Kluwer",
+        "eraOrType": "المرجع القياسي للفحص السريري",
+        "valueNote": "يشرح تقنيات الفحص البدني الصحيحة ودلالة كل علامة مرضية."
+      },
+      {
+        "title": "McGee’s Evidence-Based Physical Diagnosis",
+        "authorOrSource": "Elsevier — التشخيص السريري المبني على الدليل",
+        "eraOrType": "مرجع حساسيات ونوعية العلامات",
+        "valueNote": "يوضح القيمة التشخيصية الفعلية (Likelihood Ratios) لعلامات مثل Pulsus Paradoxus وTrousseau."
+      }
+    ],
+    "scenario": {
+      "id": "unc_scen_bedside_ca",
+      "title": "غرفة الجراحة والـ OSCE: تشنج الأصابع أثناء قياس الضغط بعد استئصال الغدة الدرقية",
+      "context": "مريضة أجرت جراحة استئصال الغدة الدرقية منذ 24 ساعة؛ أثناء قياس الممرض لضغط الدم وتثبيت الكف منفوخًا لـ 2 دقيقة، انثنى رسغها والأصابع بتشنج مؤلم (Carpal Spasm) رغم أن ألبومين المصل منخفض.",
+      "question": "ما تفسير الظاهرة كهربائيًا وأي قيمة معملية تحسم التشخيص دون تضليل؟",
+      "options": [
+        {
+          "id": "bed_opt_1",
+          "label": "علامة Trousseau الإيجابية لنقص الكالسيوم المتأين (إصابة الجار درقية)؛ نقص الكالسيوم يزيل الاستقرار عن قنوات الصوديوم العصبية، ونقيس Ionized Calcium مباشرة لا الـ Total فقط",
+          "isCorrect": true,
+          "rationale": "فهم فيزيائي كهربائي مدهش! انخفاض الألبومين يخفض الكالسيوم الكلي شكليًا، لكن علامة Trousseau (الأكثر نوعية من Chvostek) تثبت نقص الكالسيوم الحر المتأين وتستدعي كالسيوم وريدي."
+        },
+        {
+          "id": "bed_opt_2",
+          "label": "مجرد ألم عصبي عابر من ضغط الكف على الذراع وتُعطى مسكنًا لأن Total Calcium لم يهبط كثيرًا",
+          "isCorrect": false,
+          "rationale": "خطر تشنج الحنجرة (Laryngospasm)! القلاء التنفسي أثناء القلق أو ألم الجراحة يزيد ارتباط الكالسيوم بالألبومين فينهار الكالسيوم المتأين فجأة."
+        }
+      ],
+      "commonTrap": "الفخ الشائع: نسيان تصحيح الكالسيوم للألبومين أو طلب Ionized Calcium عندما يشكو مريض ما بعد جراحة الدرقية أو التهاب البنكرياس من تنميل حول الفم."
+    },
+    "courseForVideo": {
+      "id": "unc_course_bedside",
+      "yearId": 1,
+      "title": "لماذا تظهر هذه العلامات بجانب السرير؟",
+      "englishTitle": "Electrical & Anatomical Logic of Classic Signs",
+      "discipline": "المهارات السريرية والـ OSCE",
+      "difficulty": "تأسيسي عميق",
+      "totalHours": 10,
+      "summary": "ترجمة 12 علامة سريرية مشهورة من أسماء صماء إلى فيزياء وكهرباء وتشريح حي.",
+      "lessons": []
+    },
+    "lessonForVideo": {
+      "id": "unc_les_bedside",
+      "title": "كهرباء العصب وضغط التامور: سر علامات Trousseau وPulsus Paradoxus",
+      "englishTitle": "Nav Stabilization, Ventricular Interdependence & Retroperitoneal Track",
+      "durationMinutes": 18,
+      "conceptualIntuition": "جسم المريض لا يخفي أسراره: أيون الكالسيوم الموجب (+2) يقف كحارس بوابة على قنوات الصوديوم يمنعها من الفتح العشوائي؛ إذا نقص الكالسيوم تُطلق الأعصاب شرارات تلقائية مع أول ضغط أو طرق خفيف!",
+      "mechanismSteps": [
+        {
+          "stepNumber": "01",
+          "heading": "علامتا Trousseau وChvostek (كهرباء الأعصاب)",
+          "detail": "تثبيت الكف أعلى من الانقباضي بـ 20 mmHg يقلل تروية العصب الأوسط ويكشف فرط استثارية قنوات الصوديوم عند نقص الكالسيوم الحر."
+        },
+        {
+          "stepNumber": "02",
+          "heading": "النبض المتناقض (Pulsus Paradoxus > 10 mmHg)",
+          "detail": "في انصباب التامور الضاغط، يضغط الغلاف المشدود على البطينين؛ أثناء الشهيق يمتلئ الأيمن فيدفع الحاجز نحو البطين الأيسر فينهار حجم الضربة ويهبط الضغط!"
+        },
+        {
+          "stepNumber": "03",
+          "heading": "علامتا Cullen وGrey Turner (خريطة النزف خلف الصفاق)",
+          "detail": "تجمع الدم من التهاب البنكرياس النزفي يتتبع الأربطة الليفية (Falciform) إلى السرة (Cullen) أو مساحات الجنب للخاصرتين (Grey Turner)."
+        }
+      ],
+      "keyMetrics": [
+        {
+          "label": "Trousseau Inflation",
+          "value": "SBP + 20",
+          "unit": "mmHg for 3 min"
+        },
+        {
+          "label": "Pulsus Paradoxus",
+          "value": "> 10",
+          "unit": "mmHg insp drop"
+        },
+        {
+          "label": "Ionized Ca2+ Norm",
+          "value": "1.12 – 1.32",
+          "unit": "mmol/L"
+        },
+        {
+          "label": "Babinski Sign",
+          "value": "UMN Lesion",
+          "unit": "Corticospinal tract"
+        }
+      ],
+      "clinicalCorrelation": "ظهور علامة Trousseau بعد استئصال الدرقية يسبق تشنج الحنجرة القاتل بساعات، وهو إنذار ذهبي من الفحص اليدوي دون انتظار تحليل طويل.",
+      "highYieldPearls": [
+        "توجد علامة Chvostek طبيعيًا في نحو 10% من الأصحاء، أما Trousseau فأعلى نوعية بكثير لنقص الكالسيوم المتأين."
+      ],
+      "awarenessPrompt": "لماذا يؤدي القلق الشديد وفرط التنفس (Hyperventilation) إلى نفس تشنج اليد (Carpopedal Spasm) رغم أن مخزون الكالسيوم في الدم سليم؟"
+    }
+  }
+]

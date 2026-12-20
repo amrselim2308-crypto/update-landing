@@ -1,0 +1,110 @@
+[
+  {
+    "term": "الترم الأول",
+    "theme": "الحس العددي والعمليات",
+    "unit": "الوحدة الأولى: القيمة المكانية للأعداد العشرية وحسابها",
+    "coreSkills": "الكسور العشرية حتى الجزء من ألف · المقارنة · التقريب · الجمع والطرح",
+    "visualRepresentation": "جدول القيمة المكانية العشرية (مئات ← آحاد . جزء من عشرة ← جزء من مائة ← جزء من ألف)",
+    "mentalStrategy": "الطريقة 2: التقدير الذهني أولاً (للتحقق)",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الأول",
+    "theme": "العلاقات بين الأعداد",
+    "unit": "الوحدة الثانية: العلاقات بين الأعداد (المتغيرات · العوامل · ع.م.أ · م.م.أ)",
+    "coreSkills": "التعبيرات الرياضية والمعادلات · التحليل للعوامل الأولية · ع.م.أ و م.م.أ",
+    "visualRepresentation": "شكل فين لتحليل العوامل الأولية للعددين 18 و 24 واستخراج ع.م.أ و م.م.أ",
+    "mentalStrategy": "الطريقة 2: شجرة العوامل الأولية (شكل فين)",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الأول",
+    "theme": "الضرب في الأعداد الصحيحة",
+    "unit": "الوحدة الثالثة: ضرب الأعداد الصحيحة (نموذج مساحة المستطيل والتوزيع والضرب المعياري)",
+    "coreSkills": "تحليل العوامل · نموذج مساحة المستطيل · خاصية التوزيع · الخوارزمية المعيارية",
+    "visualRepresentation": "نموذج مساحة المستطيل لحساب 24 × 15 بتقسيمه إلى (20 + 4) × (10 + 5)",
+    "mentalStrategy": "الطريقة 2: التضعيف والتنصيف",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الأول",
+    "theme": "العمليات الحسابية والتفكير الجبري",
+    "unit": "الوحدة الرابعة: القسمة على أعداد صحيحة وتفسير الباقي",
+    "coreSkills": "نموذج مساحة المستطيل للقسمة · التجزئة · الخوارزمية المعيارية · تفسير الباقي",
+    "visualRepresentation": "القسمة بالتجزئة (خوارزمية نواتج القسمة الجزئية) لحساب 390 ÷ 15",
+    "mentalStrategy": "الطريقة 2: مضاعف العشرين (15 × 20 = 300)",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الأول",
+    "theme": "الضرب والقسمة مع الكسور العشرية",
+    "unit": "الوحدة الخامسة: عمليتا الضرب والقسمة مع الكسور العشرية والنظام المتري",
+    "coreSkills": "الضرب والقسمة في قوى الـ 10 (10، 100، 1000، 0.1، 0.01) · ضرب وقسمة الكسور العشرية · التحويلات المترية",
+    "visualRepresentation": "حركة الأرقام بالنسبة للعلامة العشرية عند الضرب في 10 أو 0.1",
+    "mentalStrategy": "الطريقة 2: التقدير للتحقق",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الأول",
+    "theme": "العمليات الحسابية والتفكير الجبري",
+    "unit": "الوحدة السادسة: التعبيرات العددية والأنماط (ترتيب العمليات والأقواس والمدخلات)",
+    "coreSkills": "أولوية العمليات الحسابية · الأقواس المستديرة والمربعة · كتابة التعبيرات · قاعدة النمط",
+    "visualRepresentation": "شجرة أولوية العمليات: ( ) أولاً ← × و ÷ من اليسار لليمين ← + و - من اليسار لليمين",
+    "mentalStrategy": "حساب ميزانية النزهة بتجميع وجبة الفرد داخل قوسين",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "الكسور الاعتيادية والعمليات عليها",
+    "unit": "الوحدة السابعة: جمع الكسور الاعتيادية وطرحها (الكسور المتكافئة وتوحيد المقامات)",
+    "coreSkills": "إيجاد مقام مشترك أصغر (م.م.أ) · النماذج البصرية للكسور · جمع وطرح كسور غير متحدة المقام",
+    "visualRepresentation": "نموذج شرائط الكسور: تحويل 1/3 و 1/4 إلى أجزاء من 12 (4/12 + 3/12 = 7/12)",
+    "mentalStrategy": "الطريقة 2: التقدير بالكسور المرجعية",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "الأعداد الكسرية",
+    "unit": "الوحدة الثامنة: جمع الأعداد الكسرية وطرحها مع إعادة التسمية",
+    "coreSkills": "الجمع بتجميع الصحيح والكسر · الطرح بالاستلاف وإعادة التسمية · تحويل الكسر غير الفعلي",
+    "visualRepresentation": "إعادة التسمية للطرح: استلاف 1 صحيح على صورة (3/3) لتحويل 4 و 1/3 إلى 3 و 4/3",
+    "mentalStrategy": "الطريقة 2: التحويل إلى كسور غير فعلية",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "الكسور الاعتيادية والعمليات عليها",
+    "unit": "الوحدة التاسعة: ضرب الكسور الاعتيادية وقسمة كسور الوحدة",
+    "coreSkills": "ضرب كسر في عدد صحيح وكسر في كسر · الأعداد الكسرية · قسمة عدد صحيح على كسر وحدة والعكس",
+    "visualRepresentation": "مصفوفة تظليل ضرب كسر في كسر (1/2 × 1/3 = 1/6) وتمثيل 3 ÷ 1/4 = 12 شريحة",
+    "mentalStrategy": "قسمة صحيح على كسر وحدة",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "الهندسة والمستوى الإحداثي",
+    "unit": "الوحدة العاشرة: الأشكال الهندسية المستوية ثنائية الأبعاد والمستوى الإحداثي",
+    "coreSkills": "تصنيف المثلثات والأشكال الرباعية · مساحة المستطيل بأبعاد كسرية · الأزواج المرتبة (x, y)",
+    "visualRepresentation": "المستوى الإحداثي (الربع الأول): تحديد النقاط A(2, 5) و B(6, 3) و C(8, 1)",
+    "mentalStrategy": "التغير على محور y (رأسياً)",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "القياس والحجم",
+    "unit": "الوحدة الحادية عشرة: الحجم (استكشاف المكعب ومتوازي المستطيلات والطبقات)",
+    "coreSkills": "التمييز بين المساحة والحجم · عد الوحدات المكعبة · قانون الحجم V = l × w × h و V = B × h",
+    "visualRepresentation": "متوازي مستطيلات أبعاده 5 × 4 × 3: الطبقة الأرضية 20 مكعباً مكررة 3 طبقات = 60 وحدة مكعبة",
+    "mentalStrategy": "الطريقة 2: ضرب الأبعاد الثلاثة (V = l × w × h)",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  },
+  {
+    "term": "الترم الثاني",
+    "theme": "تحليل البيانات والقطاعات الدائرية",
+    "unit": "الوحدة الثانية عشرة: القطاعات الدائرية وتفسير البيانات والمراجعة الشاملة",
+    "coreSkills": "قراءة القطاعات الدائرية · ربط الكسر والنسبة بالعدد الفعلي · مقارنة البيانات · المراجعة الختامية",
+    "visualRepresentation": "القطاع الدائري لاستطلاع 40 طالباً: 1/2 كرة قدم (20) · 1/4 سباحة (10) · 1/8 تنس (5) · 1/8 سلة (5)",
+    "mentalStrategy": "التحقق بالجمع العكسي",
+    "coveredIn": "Masterbook · Problem Solving · Visual Math · 52-Slide PPTX · Practice · Answer Key · Exams · Excel · Web Lab"
+  }
+]

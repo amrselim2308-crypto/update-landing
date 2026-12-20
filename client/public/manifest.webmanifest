@@ -1,0 +1,41 @@
+{
+  "id": "mihwar-platform-app",
+  "name": "مِحور | Mihwar",
+  "short_name": "مِحور",
+  "description": "مِحور (Mihwar) منصة تعليمية معرفية بمسارات مدرسية وجامعية وتطبيقية واضحة.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#071836",
+  "theme_color": "#071836",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/images/mihwar-earth-logo.webp",
+      "sizes": "1066x1066",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/mihwar-earth-logo.webp",
+      "sizes": "1066x1066",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/mihwar-earth-logo.webp",
+      "sizes": "1066x1066",
+      "type": "image/webp",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/images/mihwar-earth-logo.webp",
+      "sizes": "1066x1066",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ]
+}

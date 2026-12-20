@@ -1,0 +1,108 @@
+{
+  "title": "سلسلة قصص الأنبياء والرسل",
+  "format": "3D CGI",
+  "language": "ar",
+  "rtl": true,
+  "prophet_faces_visible": false,
+  "ordered_stories": [
+    {
+      "order": 1,
+      "id": "adam",
+      "title": "آدم عليه السلام",
+      "scenes": 3,
+      "script": "stories/01-adam.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 2,
+      "id": "nuh",
+      "title": "نوح عليه السلام",
+      "scenes": 3,
+      "script": "stories/02-nuh.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 3,
+      "id": "hud-salih",
+      "title": "هود وصالح عليهما السلام",
+      "scenes": 2,
+      "script": "stories/03-hud-salih.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 4,
+      "id": "ibrahim",
+      "title": "إبراهيم عليه السلام",
+      "scenes": 3,
+      "script": "stories/04-ibrahim.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 5,
+      "id": "yusuf",
+      "title": "يوسف عليه السلام",
+      "scenes": 3,
+      "script": "stories/05-yusuf.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 6,
+      "id": "ayyub",
+      "title": "أيوب عليه السلام",
+      "scenes": 2,
+      "script": "stories/06-ayyub.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 7,
+      "id": "musa",
+      "title": "موسى عليه السلام",
+      "scenes": 8,
+      "script": "stories/07-musa.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 8,
+      "id": "dawud-sulayman",
+      "title": "داود وسليمان عليهما السلام",
+      "scenes": 2,
+      "script": "stories/08-dawud-sulayman.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 9,
+      "id": "yunus",
+      "title": "يونس عليه السلام",
+      "scenes": 2,
+      "script": "stories/09-yunus.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 10,
+      "id": "zakariya-yahya",
+      "title": "زكريا ويحيى عليهما السلام",
+      "scenes": 2,
+      "script": "stories/10-zakariya-yahya.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 11,
+      "id": "isa",
+      "title": "عيسى عليه السلام",
+      "scenes": 2,
+      "script": "stories/11-isa.txt",
+      "script_status": "uploaded"
+    },
+    {
+      "order": 12,
+      "id": "muhammad",
+      "title": "محمد ﷺ",
+      "scenes": 3,
+      "script": "stories/12-muhammad.txt",
+      "script_status": "uploaded"
+    }
+  ],
+  "media_policy": "Do not mark a story as having a finished video unless an actual video file is present and verified.",
+  "source_archive_has_mp4_or_webm": false,
+  "notes": "All 12 source story script files are present in this branch. Selected still images from the ZIP are not yet uploaded. The source ZIP contains no MP4/WebM videos."
+}

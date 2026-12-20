@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حاسبات وجداول كل التخصصات — نسخة تفاعلية أوفلاين</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8f4ec; color: #1c1917; max-width: 1080px; margin: 24px auto; padding: 0 16px; line-height: 1.6; }
+    .card { background: #fffdf9; border: 1px solid #e5dbc9; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    label { display: block; font-size: 12px; font-weight: bold; margin: 6px 0 4px; color: #44403c; }
+    input, select { width: 100%; box-sizing: border-box; padding: 7px 9px; border-radius: 8px; border: 1px solid #dfd2be; font-family: monospace; background: #faf7f2; }
+    .out { margin-top: 10px; padding: 10px; border-radius: 8px; background: #faf5eb; border: 1px solid #dfd2be; font-family: monospace; font-size: 13px; font-weight: bold; color: #1c1917; }
+    h1 { font-size: 22px; margin-bottom: 6px; }
+    h2 { font-size: 16px; margin: 0 0 8px; color: #78350f; }
+  </style>
+</head>
+<body>
+  <p><a href="../index.html">← العودة للفهرس الرئيسي</a></p>
+  <div class="card">
+    <h1>تطبيق الحاسبات الشاملة لكل التخصصات (يعمل بدون إنترنت)</h1>
+    <p>مجمع به حاسبات فورية: الري واللاندسكيب، المدني، الكهرباء، الطب البشري، البيطري، الأسنان، الصيدلة، التربية، التجارة، العلوم، وتنظيم الإنجاز.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>١. الري واللاندسكيب (كمية المياه والفواقد)</h2>
+      <label>المساحة (م²)</label><input id="i_a" type="number" value="800" oninput="calcAll()" />
+      <label>ETo (مم/يوم) × Kc × كفاءة (%)</label>
+      <div style="display:flex;gap:6px;"><input id="i_e" type="number" step="0.5" value="7.5" oninput="calcAll()" /><input id="i_k" type="number" step="0.05" value="0.8" oninput="calcAll()" /><input id="i_ef" type="number" value="80" oninput="calcAll()" /></div>
+      <label>تصرف الزون (م³/س) | القطر ID (مم) | الطول (م)</label>
+      <div style="display:flex;gap:6px;"><input id="i_q" type="number" value="8" oninput="calcAll()" /><input id="i_d" type="number" value="44" oninput="calcAll()" /><input id="i_l" type="number" value="120" oninput="calcAll()" /></div>
+      <div id="o_irr" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٢. الهندسة المدنية (خرسانة وحديد)</h2>
+      <label>الطول × العرض (م) × السمك (سم)</label>
+      <div style="display:flex;gap:6px;"><input id="c_l" type="number" value="10" oninput="calcAll()" /><input id="c_w" type="number" value="5" oninput="calcAll()" /><input id="c_h" type="number" value="20" oninput="calcAll()" /></div>
+      <label>قطر الحديد (مم) × طول السيخ (م) × العدد</label>
+      <div style="display:flex;gap:6px;"><input id="c_dia" type="number" value="16" oninput="calcAll()" /><input id="c_bl" type="number" value="12" oninput="calcAll()" /><input id="c_cnt" type="number" value="40" oninput="calcAll()" /></div>
+      <div id="o_civ" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٣. الكهرباء (تيار ٣ فاز وهبوط الجهد)</h2>
+      <label>القدرة (kW) | PF</label>
+      <div style="display:flex;gap:6px;"><input id="el_kw" type="number" value="15" oninput="calcAll()" /><input id="el_pf" type="number" step="0.05" value="0.85" oninput="calcAll()" /></div>
+      <label>طول الكابل (م) | المقطع (مم²)</label>
+      <div style="display:flex;gap:6px;"><input id="el_l" type="number" value="65" oninput="calcAll()" /><input id="el_a" type="number" value="10" oninput="calcAll()" /></div>
+      <div id="o_el" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٤. الطب البشري (BMI · CrCl · تنقيط)</h2>
+      <label>الوزن (كجم) | الطول (سم) | العمر | الكرياتينين</label>
+      <div style="display:flex;gap:6px;"><input id="m_wt" type="number" value="72" oninput="calcAll()" /><input id="m_ht" type="number" value="174" oninput="calcAll()" /><input id="m_age" type="number" value="48" oninput="calcAll()" /><input id="m_scr" type="number" step="0.1" value="1.1" oninput="calcAll()" /></div>
+      <label>محلول (مل) ÷ ساعات</label>
+      <div style="display:flex;gap:6px;"><input id="m_ml" type="number" value="500" oninput="calcAll()" /><input id="m_hr" type="number" value="4" oninput="calcAll()" /></div>
+      <div id="o_med" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٥. الطب البيطري (جرعة وسوائل وFCR)</h2>
+      <label>الوزن (كجم) | الجرعة mg/kg | التركيز mg/ml</label>
+      <div style="display:flex;gap:6px;"><input id="v_wt" type="number" value="380" oninput="calcAll()" /><input id="v_ds" type="number" value="10" oninput="calcAll()" /><input id="v_cn" type="number" value="100" oninput="calcAll()" /></div>
+      <label>جفاف % | علف (كجم) | زيادة وزن (كجم)</label>
+      <div style="display:flex;gap:6px;"><input id="v_dh" type="number" value="6" oninput="calcAll()" /><input id="v_fd" type="number" value="180" oninput="calcAll()" /><input id="v_gn" type="number" value="95" oninput="calcAll()" /></div>
+      <div id="o_vet" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٦. الأسنان والصيدلة (مخدر وشراب أطفال)</h2>
+      <label>الأسنان: وزن المريض (كجم) ليدوكايين 2%</label><input id="d_wt" type="number" value="22" oninput="calcAll()" />
+      <label>الصيدلة: وزن الطفل | mg/kg/day | جرعات/يوم | تركيز /5ml</label>
+      <div style="display:flex;gap:6px;"><input id="p_wt" type="number" value="16" oninput="calcAll()" /><input id="p_mg" type="number" value="45" oninput="calcAll()" /><input id="p_fr" type="number" value="2" oninput="calcAll()" /><input id="p_cn" type="number" value="250" oninput="calcAll()" /></div>
+      <div id="o_dp" class="out"></div>
+    </div>
+
+    <div class="card">
+      <h2>٧. التجارة والتربية والعلوم</h2>
+      <label>تجارة: تكلفة | بيع | ثابت شهري</label>
+      <div style="display:flex;gap:6px;"><input id="t_c" type="number" value="140" oninput="calcAll()" /><input id="t_p" type="number" value="210" oninput="calcAll()" /><input id="t_f" type="number" value="18000" oninput="calcAll()" /></div>
+      <label>علوم (C1V1=C2V2): C1 | C2 | V2(ml)</label>
+      <div style="display:flex;gap:6px;"><input id="s_c1" type="number" step="0.1" value="2" oninput="calcAll()" /><input id="s_c2" type="number" step="0.05" value="0.25" oninput="calcAll()" /><input id="s_v2" type="number" value="250" oninput="calcAll()" /></div>
+      <div id="o_cts" class="out"></div>
+    </div>
+  </div>
+  <script>
+    function g(id){ return parseFloat(document.getElementById(id).value) || 0; }
+    function calcAll(){
+      const irrM3 = ((g('i_a')*g('i_e')*g('i_k'))/Math.max(20,g('i_ef'))/1000*100);
+      const q = Math.max(0.1,g('i_q')), d = Math.max(10,g('i_d'))/1000, l = g('i_l');
+      const vel = (q/3600)/(Math.PI*Math.pow(d/2,2));
+      const hf = ((10.67*Math.pow(q/3600,1.852))/(Math.pow(150,1.852)*Math.pow(d,4.87))*l)/10.2;
+      document.getElementById('o_irr').textContent = 'المياه: ' + irrM3.toFixed(2) + ' م³/يوم | السرعة: ' + vel.toFixed(2) + ' م/ث | الفاقد: ' + hf.toFixed(2) + ' بار';
+
+      const vol = g('c_l')*g('c_w')*(g('c_h')/100);
+      const bags = Math.ceil((vol*350)/50);
+      const st = ((g('c_dia')*g('c_dia'))/162)*g('c_bl')*g('c_cnt');
+      document.getElementById('o_civ').textContent = 'الخرسانة: ' + vol.toFixed(2) + ' م³ (' + bags + ' شيكارة) | الحديد: ' + st.toFixed(1) + ' كجم';
+
+      const cur = (g('el_kw')*1000)/(Math.sqrt(3)*400*Math.max(0.4,g('el_pf')));
+      const vd = ((Math.sqrt(3)*cur*g('el_l')*0.0178)/Math.max(1,g('el_a')))/400*100;
+      document.getElementById('o_el').textContent = 'التيار: ' + cur.toFixed(1) + ' A | هبوط الجهد: ' + vd.toFixed(2) + '%';
+
+      const bmi = g('m_wt')/Math.pow(Math.max(0.5,g('m_ht')/100),2);
+      const crcl = ((140-g('m_age'))*g('m_wt'))/(72*Math.max(0.3,g('m_scr')));
+      const gtt = Math.round(((g('m_ml')/Math.max(0.5,g('m_hr')))*20)/60);
+      document.getElementById('o_med').textContent = 'BMI: ' + bmi.toFixed(1) + ' | CrCl: ' + crcl.toFixed(1) + ' | تنقيط: ' + gtt + ' gtt/min';
+
+      const vml = (g('v_wt')*g('v_ds'))/Math.max(0.1,g('v_cn'));
+      const vdef = (g('v_wt')*(g('v_dh')/100));
+      const fcr = g('v_fd')/Math.max(0.5,g('v_gn'));
+      document.getElementById('o_vet').textContent = 'الحقن: ' + vml.toFixed(2) + ' ml | السوائل: ' + vdef.toFixed(1) + ' L | FCR: ' + fcr.toFixed(2);
+
+      const dWt = g('d_wt');
+      const dMaxMg = Math.min(dWt < 30 ? 300 : 500, dWt * (dWt < 30 ? 4.4 : 7));
+      const pSingle = ((g('p_wt')*g('p_mg'))/Math.max(1,g('p_fr'))*5)/Math.max(1,g('p_cn'));
+      document.getElementById('o_dp').textContent = 'أسنان (AAPD/Malamed): ' + Math.round(dMaxMg) + 'mg (' + (dMaxMg/36).toFixed(1) + ' أمبول) | صيدلة: ' + pSingle.toFixed(1) + ' ml/جرعة';
+
+      const prf = g('t_p') - g('t_c');
+      const mrg = g('t_p') > 0 ? (prf/g('t_p'))*100 : 0;
+      const be = prf > 0 ? Math.ceil(g('t_f')/prf) : 0;
+      const v1 = (g('s_c2')*g('s_v2'))/Math.max(0.001,g('s_c1'));
+      document.getElementById('o_cts').textContent = 'هامش: ' + mrg.toFixed(1) + '% | تعادل: ' + be + ' وحدة | محلول V1: ' + v1.toFixed(2) + ' ml';
+    }
+    calcAll();
+  </script>
+</body>
+</html>

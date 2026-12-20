@@ -1,0 +1,144 @@
+/* Image continuity between the homepage gateways and their destination pages. */
+.mihwar-image-hero,
+.mihwar-reviews-hero,
+.mihwar-curriculum-hero-agritech {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.mihwar-image-hero::before,
+.mihwar-reviews-hero::before,
+.mihwar-curriculum-hero-agritech::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, rgba(5, 24, 25, .78), rgba(5, 24, 25, .56) 55%, rgba(5, 24, 25, .74));
+}
+.mihwar-image-hero > *,
+.mihwar-reviews-hero > *,
+.mihwar-curriculum-hero-agritech > * {
+  position: relative;
+  z-index: 1;
+}
+.ai-office-hero {
+  background-image: url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.ai-office-hero h1,
+.ai-office-hero p,
+.ai-office-hero .ai-office-founder,
+.ai-office-hero .ai-office-badge { color: #fff !important; }
+.mihwar-university-hero {
+  background-image: url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.mihwar-university-hero h1,
+.mihwar-university-hero > p,
+.mihwar-university-hero .mihwar-university-back,
+.mihwar-university-hero .mihwar-university-audience { color: #fff !important; }
+.directory-hero {
+  background-image: url("https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.directory-hero h1,
+.directory-hero p,
+.directory-hero .hero-kicker { color: #fff !important; }
+.founder-page-hero {
+  background-image: url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.founder-page-hero h1,
+.founder-page-hero p,
+.founder-page-hero .founder-page-eyebrow { color: #fff !important; }
+.mihwar-discover-hero {
+  background-image: url("https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.mihwar-discover-hero h1,
+.mihwar-discover-hero p,
+.mihwar-discover-hero .mihwar-discover-back { color: #fff !important; }
+.mihwar-reviews-hero {
+  background-image: url("https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.mihwar-contact-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff !important;
+  background: url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1600&q=85") center/cover !important;
+}
+.mihwar-contact-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, rgba(5,24,25,.9), rgba(5,24,25,.7));
+}
+.mihwar-contact-panel h1,
+.mihwar-contact-panel p,
+.mihwar-contact-panel .section-eyebrow { color: #fff !important; }
+.mihwar-literary-library {
+  position: relative;
+  isolation: isolate;
+}
+.mihwar-literary-library::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  inset-inline: 0;
+  height: 340px;
+  background: linear-gradient(180deg, rgba(4,19,31,.28), #071522 95%), url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+.mihwar-curriculum-hero-agritech {
+  background-image: url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.mihwar-curriculum-hero-agritech h1,
+.mihwar-curriculum-hero-agritech p { color: #fff !important; }
+
+/* Suite destinations keep the same cover image as their homepage gateway. */
+.mihwar-entry-engineering > .mihwar-engineering-library-hero {
+  background-image: linear-gradient(110deg, rgba(5,24,25,.82), rgba(5,24,25,.6)), url("https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1600&q=85") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.mihwar-entry-engineering .mihwar-engineering-library-hero section {
+  background: rgba(8, 29, 31, .82) !important;
+  border-color: rgba(255,255,255,.24) !important;
+}
+.mihwar-entry-academy #academy-top {
+  position: relative;
+  isolation: isolate;
+}
+.mihwar-entry-academy #academy-top::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 430px;
+  background: linear-gradient(180deg, rgba(5,24,25,.28), rgba(5,24,25,.72)), url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=85") center/cover;
+}
+.mihwar-entry-market .mihwar-marketplace-hero {
+  position: relative;
+  isolation: isolate;
+  background-image: linear-gradient(100deg, rgba(5,24,25,.82), rgba(5,24,25,.55)), url("https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1600&q=85") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.mihwar-entry-market .mihwar-marketplace-hero h1,
+.mihwar-entry-market .mihwar-marketplace-hero p,
+.mihwar-entry-market .mihwar-marketplace-hero .text-xs,
+.mihwar-entry-market .mihwar-marketplace-hero .text-sm { color: #fff !important; }
+.mihwar-entry-market-students .mihwar-marketplace-hero {
+  background-image: linear-gradient(100deg, rgba(5,24,25,.82), rgba(5,24,25,.55)), url("https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1600&q=85") !important;
+}
+.mihwar-entry-literary .mihwar-literary-frontispiece > .no-print {
+  background-image: linear-gradient(100deg, rgba(5,24,25,.78), rgba(5,24,25,.55)), url("https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1600&q=85") !important;
+  background-size: cover !important;
+  background-position: center !important;
+}
+.mihwar-entry-literary .mihwar-literary-frontispiece h1,
+.mihwar-entry-literary .mihwar-literary-frontispiece p { color: #fff !important; }
+@media (max-width: 700px) {
+  .mihwar-image-hero { background-position: center !important; }
+  .mihwar-entry-academy #academy-top::before { height: 360px; }
+}

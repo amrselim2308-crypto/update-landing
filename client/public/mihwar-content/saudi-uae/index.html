@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="مختبرات مراجعة علمية تفاعلية من مِحور لطلاب السعودية والإمارات">
+<title>مختبرات السعودية والإمارات | مِحور</title>
+<style>
+:root{color-scheme:light;--ink:#173d3b;--muted:#607b75;--teal:#087b78;--pale:#edf7f3;--line:#d9e8e2;--gold:#d9a441}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+header{background:linear-gradient(120deg,#0b4650,#168b82);color:white;padding:30px 18px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,4vw,42px);line-height:1.35;margin:8px 0}h2{font-size:24px;margin:0 0 12px}h3{font-size:18px;margin:0 0 8px}.muted{color:var(--muted)}header p{max-width:800px;color:#e0f5ef;margin:8px 0}
+.notice{margin:18px auto;padding:14px 16px;border:1px solid #ead7a9;background:#fff9e9;border-radius:14px;color:#68501c;font-size:13px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chip{border:1px solid #ffffff55;border-radius:999px;padding:4px 10px;font-size:12px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:11px;padding:10px 15px;font-weight:bold;background:var(--teal);color:white}
+button.secondary{background:white;color:var(--ink);border:1px solid var(--line)}button.active{background:#123f46;color:white}
+.tab{display:none}.tab.active{display:block}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;box-shadow:0 5px 18px #123d3b0a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:14px}
+label{display:block;font-weight:bold;font-size:13px;margin:8px 0 4px}
+input[type=range]{width:100%;accent-color:var(--teal)}input[type=number]{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:14px}
+.stat{padding:12px;background:#f2f8f5;border:1px solid var(--line);border-radius:12px;font-size:12px;color:var(--muted)}
+.stat strong{display:block;font-size:19px;color:var(--ink);margin-top:3px}
+canvas{display:block;width:100%;max-width:680px;height:auto;background:#f7faf9;border:1px solid var(--line);border-radius:12px;margin:14px auto}
+.q{border-top:1px solid var(--line);padding:15px 0}.q:first-child{border-top:0}.opts{display:grid;gap:7px;margin-top:9px}.opts button{text-align:right;background:#f6faf8;color:var(--ink);border:1px solid var(--line);font-weight:normal}.opts button:disabled{opacity:1;cursor:default}.opts button.correct{background:#e2f5e9;border-color:#77bd91}.opts button.wrong{background:#fff0ee;border-color:#e5a29a}
+.feedback{font-size:13px;margin-top:8px;padding:9px 12px;border-radius:10px;background:#f3f7f5}
+footer{padding:28px 16px;color:var(--muted);font-size:12px;text-align:center}
+a{color:#087b78}
+@media(max-width:600px){header{padding:24px 16px}.card{padding:15px}nav button{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div style="font-weight:bold;color:#c9f4e9">مِحور | MIHWAR · محتوى تعليمي</div>
+<h1>مختبرات العلوم للسعودية والإمارات</h1>
+<p>أربع تجارب تفاعلية ومراجعة مفاهيم علمية تربط الفيزياء والكيمياء بتطبيقات من البيئة الخليجية، مع بنك أسئلة للتدريب والفهم.</p>
+<div class="meta"><span class="chip">4 مختبرات</span><span class="chip">12 سؤالًا تدريبيًا</span><span class="chip">يعمل دون اتصال خارجي</span></div>
+</div></header>
+<main class="wrap">
+<div class="notice"><strong>تنبيه المنهج:</strong> هذه مادة إثرائية ومراجعة مفاهيم مشتركة، وليست نسخة معتمدة من كتاب دراسي أو خريطة توزيع رسمية لكل صف. في السعودية تُراجع مواءمة الصفوف والاختبارات مع وزارة التعليم وهيئة تقويم التعليم والتدريب. وفي الإمارات يختلف المنهج بحسب المدرسة؛ هذه الصفحة موجهة كإثراء عام، وليست ادعاءً بالتوافق مع كل المناهج. أزيلت إحالات EmSAT بوصفه اختبار قبول عامًّا للصف 12 بعد إلغاء هذا الاستخدام في 2024؛ معايير القبول تحددها الجامعات.
+</div>
+<section class="card">
+<h2>خريطة المراحل التعليمية</h2>
+<div class="grid">
+<div class="tile"><h3>السعودية</h3><p><b>ابتدائي:</b> الصفوف 1–6. <b>متوسط:</b> أول إلى ثالث متوسط. <b>ثانوي:</b> نظام المسارات.</p><p class="muted">اختبارات نافس الوطنية تستهدف الصف الثالث والسادس الابتدائي والثالث المتوسط (التاسع)، وليست اختبار قبول جامعي.</p></div>
+<div class="tile"><h3>الإمارات</h3><p><b>الحلقة الأولى:</b> الصفوف 1–4. <b>الحلقة الثانية:</b> الصفوف 5–8 في مسارات وزارة التربية. <b>الحلقة الثالثة:</b> الصفوف 9–12.</p><p class="muted">الخريطة هنا استرشادية لمنهج وزارة التربية، ولا تنطبق تلقائيًا على المدارس التي تتبع مناهج دولية أخرى.</p></div>
+<div class="tile"><h3>طريقة الاستخدام</h3><p>ابدأ بالسؤال، جرّب تغيير المتغيرات، ثم فسّر النتيجة بالقانون. الأرقام في المحاكاة التعليمية مبسطة ولا تستخدم للتصميم الهندسي أو التنبؤ الصناعي.</p></div>
+</div>
+</section>
+<section class="card" id="dec-update">
+<h2>إضافة المحتوى التفاعلي — تحديث 9 ديسمبر 2026</h2>
+<p>أضيفت إلى الحزمة أربع وحدات شرح منظمة، وثلاثة جداول تلخيصية، وأربع محطات تطبيقية. المعاينة التالية تعرض موضوعاتها دون الادعاء بأنها خريطة رسمية معتمدة لصف أو اختبار بعينه.</p>
+<div class="grid">
+<div class="tile"><h3>الابتدائي · المادة والطاقة</h3><p>الكثافة والطفو، حالات المادة، انتقال الحرارة، وتطبيقات من البيئة اليومية.</p></div>
+<div class="tile"><h3>المتوسط · الطاقة والكهرباء</h3><p>الطاقة والتحولات، الدوائر الكهربائية، قراءة القياسات، والعلاقات بين الجهد والتيار والمقاومة.</p></div>
+<div class="tile"><h3>الثانوي · الفيزياء</h3><p>الحركة والمقذوفات، تحليل المتغيرات، واستخدام الرسوم البيانية في تفسير النتائج.</p></div>
+<div class="tile"><h3>الثانوي · الكيمياء والأحياء</h3><p>الاتزان والتفاعلات، المعايرة، مبادئ الوراثة، والتكامل بين المفاهيم العلمية.</p></div>
+</div>
+<h3 style="margin-top:16px">محطات تطبيقية مضافة</h3>
+<ul>
+<li>برج كثافات يوضح ترتيب سوائل مختلفة الكثافة.</li>
+<li>قراءة الأميتر والفولتميتر في دائرة توازٍ تعليمية.</li>
+<li>تحليل مسار مقذوف وتحديد أعلى نقطة والمدى وفق فروض النموذج.</li>
+<li>فهم منحنى معايرة حمض قوي وقاعدة قوية وتحديد نقطة التكافؤ.</li>
+</ul>
+<p class="muted">تنبيه مهم: ملفات المصدر ما زالت تحتوي إحالات قديمة إلى EmSAT بوصفه اختبار قبول عاماً للصف 12؛ لم ننقل هذا الادعاء. كما لا نربط أي وحدة بمنهج دولة أو صف محدد قبل توثيق الكتاب والإصدار والسنة الدراسية.</p>
+</section>
+<nav aria-label="أقسام المختبرات">
+<button class="active" data-tab="arch">الكثافة والطفو</button>
+<button class="secondary" data-tab="solar">الطاقة والدوائر</button>
+<button class="secondary" data-tab="projectile">المقذوفات والمدار</button>
+<button class="secondary" data-tab="haber">الاتزان الكيميائي</button>
+<button class="secondary" data-tab="quiz">بنك الأسئلة</button>
+</nav>
+<section id="arch" class="tab active">
+<div class="card"><h2>1. لماذا تطفو السفينة وتغوص الغواصة؟</h2><p>قاعدة أرخميدس: قوة الدفع تساوي وزن السائل المزاح. قارن كثافة الجسم بمتوسط كثافة السائل؛ شكل الجسم وحجمه الكلي بما فيه الفراغات يغيران متوسط كثافته.</p>
+<div class="controls">
+<div><label for="mass">كتلة الجسم (كجم)</label><input id="mass" type="range" min="0.2" max="18" step="0.1" value="7.8"><output id="massV">7.8</output></div>
+<div><label for="vol">حجم الجسم الخارجي (لتر)</label><input id="vol" type="range" min="1" max="20" step="0.5" value="14"><output id="volV">14</output></div>
+<div><label for="fluid">كثافة السائل (كجم/لتر)</label><select id="fluid"><option value="1">ماء عذب · 1.00</option><option value="1.03" selected>ماء بحر · 1.03</option><option value="1.2">محلول أكثر كثافة · 1.20</option></select></div>
+</div><canvas id="archCanvas" width="680" height="230" aria-label="رسم توضيحي لجسم داخل الماء"></canvas><div id="archStats" class="stats"></div><p class="muted">نموذج تصوري مبسط؛ لا يمثل شكل سفينة أو غواصة هندسيًا.</p></div>
+</section>
+<section id="solar" class="tab">
+<div class="card"><h2>2. كيف تتحول الشمس إلى كهرباء؟ ولماذا توصل المصابيح على التوازي؟</h2><p>تتأثر الطاقة المستقبلة بزاوية سقوط الضوء ونظافة اللوح. في الدائرة المتوازية يكون فرق الجهد على الفروع متساويًا، ويستمر الفرع السليم عند انقطاع فرع آخر.</p>
+<div class="controls">
+<div><label for="angle">زاوية الضوء عن العمود على اللوح: <output id="angleV">0°</output></label><input id="angle" type="range" min="0" max="85" value="0"></div>
+<div><label for="dust">مؤشر الغبار: <output id="dustV">0%</output></label><input id="dust" type="range" min="0" max="80" value="0"></div>
+</div>
+<div class="meta"><button id="parallel" class="active">توصيل على التوازي</button><button id="series" class="secondary">توصيل على التوالي</button><button id="fault" class="secondary">افصل المصباح الأوسط</button></div>
+<canvas id="solarCanvas" width="680" height="230" aria-label="رسم توضيحي للوح شمسي وثلاثة مصابيح"></canvas><div id="solarStats" class="stats"></div>
+<p class="muted">قدرة اللوح هنا مؤشر نسبي افتراضي للشرح، وليست محاكاة كهروضوئية أو حسابًا لاختيار الألواح والبطاريات.</p></div>
+</section>
+<section id="projectile" class="tab">
+<div class="card"><h2>3. المقذوفات: ماذا يحدث عند أعلى نقطة؟</h2><p>في نموذج الإطلاق والهبوط على الارتفاع نفسه مع إهمال مقاومة الهواء: المركبة الرأسية للسرعة تصبح صفرًا لحظيًا عند القمة، لكن عجلة الجاذبية تظل إلى أسفل.</p>
+<div class="controls">
+<div><label for="speed">سرعة الإطلاق: <output id="speedV">30</output> م/ث</label><input id="speed" type="range" min="10" max="60" value="30"></div>
+<div><label for="theta">زاوية الإطلاق: <output id="thetaV">45</output>°</label><input id="theta" type="range" min="10" max="80" value="45"></div>
+</div><canvas id="projCanvas" width="680" height="230" aria-label="مسار مقذوف توضيحي"></canvas><div id="projStats" class="stats"></div>
+<div class="tile"><h3>المدار الفضائي — تنبيه علمي</h3><p>السرعة المدارية تعتمد على كتلة الأرض ونصف قطر المدار، وليست رقمًا ثابتًا لكل ارتفاع. عند ارتفاع مرجعي 200 كم تقريبًا تكون السرعة الدائرية نحو 7.8 كم/ث وسرعة الإفلات نحو 11.0 كم/ث. يتطلب تحديد المدار معرفة الارتفاع واتجاه السرعة؛ لذلك لا نعرض سرعة واحدة كضمان لدخول المدار.</p></div>
+</div>
+</section>
+<section id="haber" class="tab">
+<div class="card"><h2>4. اتزان هابر–بوش ومبدأ لوشاتلييه</h2><p>N₂ + 3H₂ ⇌ 2NH₃ + حرارة. التفاعل الأمامي طارد للحرارة، وعدد مولات الغاز يقل من أربعة إلى اثنين في اتجاه تكوين الأمونيا.</p>
+<div class="controls">
+<div><label for="pressure">الضغط: <output id="pressureV">100</output> ضغط جوي (قيمة تعليمية)</label><input id="pressure" type="range" min="50" max="300" value="100"></div>
+<div><label for="temperature">درجة الحرارة: <output id="temperatureV">400</output> °م</label><input id="temperature" type="range" min="200" max="650" value="400"></div>
+</div><div class="meta"><button id="catalyst" class="active">العامل الحفاز موجود</button></div>
+<div id="haberResult" class="stats"></div>
+<p class="muted">المخرجات وصف لاتجاه الاتزان فقط؛ لا توجد هنا نسبة إنتاج أو محاكاة صناعية. العامل الحفاز يسرّع الوصول إلى الاتزان ولا يغير موضعه أو ثابت الاتزان.</p></div>
+</section>
+<section id="quiz" class="tab">
+<div class="card"><h2>بنك الأسئلة التدريبي</h2><p class="muted">12 سؤالًا في العلوم والفيزياء والكيمياء والأحياء والقدرات الكمية. اختر إجابة لمعرفة التفسير.</p><div id="questions"></div><div class="meta"><button id="resetQuiz" class="secondary">إعادة المحاولة</button><strong id="score" class="muted"></strong></div></div>
+</section>
+</main>
+<footer>مِحور | MIHWAR — محتوى إثرائي للمراجعة والفهم. لا يمثل اعتمادًا رسميًا من وزارة تعليم أو جهة اختبار.</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('active',x===b);x.classList.toggle('secondary',x!==b)});
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));
+}));
+const stat=(label,value)=>{const d=document.createElement('div');d.className='stat';const s=document.createElement('strong');s.textContent=value;d.append(document.createTextNode(label),s);return d};
+function arch(){
+ const m=+$('mass').value,v=+$('vol').value,r=+$('fluid').value,d=m/v,sub=Math.min(1,d/r),disp=v*sub,buoy=r*disp*9.81,weight=m*9.81;
+ $('massV').textContent=m.toFixed(1);$('volV').textContent=v.toFixed(1);
+ const c=$('archCanvas').getContext('2d');c.clearRect(0,0,680,230);c.fillStyle='#e5f4f8';c.fillRect(30,55,620,155);c.strokeStyle='#53747b';c.lineWidth=3;c.strokeRect(30,25,620,185);
+ c.fillStyle='#80cce3';c.fillRect(32,105,616,103);c.fillStyle='#b2c7c2';c.fillRect(270,Math.max(62,110+(sub-.5)*35),140,52);c.strokeRect(270,Math.max(62,110+(sub-.5)*35),140,52);
+ $('archStats').replaceChildren(stat('كثافة الجسم',d.toFixed(2)+' كجم/لتر'),stat('قوة الدفع',buoy.toFixed(1)+' نيوتن'),stat('وزن الجسم',weight.toFixed(1)+' نيوتن'),stat('الحالة',d<r?'يطفو':Math.abs(d-r)<0.0001?'اتزان داخل السائل':'يغوص'));
+}
+['mass','vol','fluid'].forEach(id=>$(id).addEventListener('input',arch));arch();
+let topology='parallel',broken=false;
+function solar(){
+ const a=+$('angle').value,d=+$('dust').value,rel=Math.max(0,Math.cos(a*Math.PI/180))*(1-d/100),w=400*rel;
+ $('angleV').textContent=a+'°';$('dustV').textContent=d+'%';
+ const on=topology==='parallel'?[true,!broken,true]:[!broken,!broken,!broken];
+ const c=$('solarCanvas').getContext('2d');c.clearRect(0,0,680,230);c.fillStyle='#e8f2fa';c.fillRect(35,35,120,65);c.fillStyle='#1c5b91';c.fillRect(45,45,100,45);c.fillStyle='#f4ca57';c.beginPath();c.arc(90,20,14,0,Math.PI*2);c.fill();
+ c.strokeStyle='#334e54';c.lineWidth=4;c.beginPath();
+ if(topology==='parallel'){c.moveTo(155,70);c.lineTo(210,70);c.lineTo(210,45);c.lineTo(610,45);c.moveTo(210,195);c.lineTo(610,195);c.moveTo(155,70);c.lineTo(155,195);c.lineTo(210,195);[300,430,560].forEach(x=>{c.moveTo(x,45);c.lineTo(x,195)});}
+ else {c.moveTo(155,70);c.lineTo(210,70);c.lineTo(610,70);c.lineTo(610,195);c.lineTo(155,195);c.lineTo(155,70);}
+ c.stroke();
+ [300,430,560].forEach((x,i)=>{const y=topology==='parallel'?120:70;c.fillStyle=on[i]?'#ffe58c':'#d9e1e2';c.beginPath();c.arc(x,y,25,0,Math.PI*2);c.fill();c.strokeStyle=broken&&i===1?'#c54d45':'#334e54';c.stroke();});
+ $('solarStats').replaceChildren(stat('مؤشر قدرة افتراضي',w.toFixed(0)+' W'),stat('المصابيح العاملة',on.filter(Boolean).length+' / 3'),stat('طريقة التوصيل',topology==='parallel'?'توازي':'توالي'));
+}
+$('angle').addEventListener('input',solar);$('dust').addEventListener('input',solar);
+$('parallel').addEventListener('click',()=>{topology='parallel';$('parallel').classList.add('active');$('series').classList.remove('active');solar()});
+$('series').addEventListener('click',()=>{topology='series';$('series').classList.add('active');$('parallel').classList.remove('active');solar()});
+$('fault').addEventListener('click',()=>{broken=!broken;$('fault').textContent=broken?'أعد توصيل المصباح الأوسط':'افصل المصباح الأوسط';solar()});solar();
+function projectile(){
+ const v=+$('speed').value,t=+$('theta').value*Math.PI/180,g=9.81,vx=v*Math.cos(t),vy=v*Math.sin(t),time=2*vy/g,R=vx*time,H=vy*vy/(2*g);
+ $('speedV').textContent=v;$('thetaV').textContent=$('theta').value+'°';
+ const c=$('projCanvas').getContext('2d');c.clearRect(0,0,680,230);c.strokeStyle='#647d7b';c.lineWidth=2;c.beginPath();c.moveTo(35,195);c.lineTo(645,195);c.stroke();c.strokeStyle='#167eaa';c.lineWidth=4;c.beginPath();
+ for(let i=0;i<=50;i++){const tt=time*i/50,x=45+R*i/50/1.3,y=195-(vy*tt-.5*g*tt*tt)*.75;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();
+ $('projStats').replaceChildren(stat('المدى الأفقي',R.toFixed(1)+' م'),stat('أقصى ارتفاع',H.toFixed(1)+' م'),stat('زمن التحليق',time.toFixed(2)+' ث'),stat('عند القمة','vy = 0 ، ay = −9.81 م/ث²'));
+}
+['speed','theta'].forEach(id=>$(id).addEventListener('input',projectile));projectile();
+let cat=true;
+function haber(){
+ const p=+$('pressure').value,t=+$('temperature').value;
+ $('pressureV').textContent=p;$('temperatureV').textContent=t;
+ const pressureEffect=p>150?'زيادة الضغط ترجّح تكوين الأمونيا (مولات غاز أقل)':p<100?'خفض الضغط يرجّح المتفاعلات (مولات غاز أكثر)':'الضغط قريب من نقطة المقارنة؛ لا تغيّر كبير في هذا العرض';
+ const heatEffect=t>450?'رفع الحرارة يرجّح المتفاعلات لأن التفاعل الأمامي طارد للحرارة':t<350?'خفض الحرارة يرجّح تكوين الأمونيا':'الحرارة متوسطة؛ وازن بين السرعة والاتزان';
+ $('haberResult').replaceChildren(stat('أثر الضغط',pressureEffect),stat('أثر الحرارة',heatEffect),stat('العامل الحفاز',cat?'يسرّع الوصول للاتزان فقط':'غير مضاف؛ لا يغيّر موضع الاتزان'));
+}
+$('pressure').addEventListener('input',haber);$('temperature').addEventListener('input',haber);
+$('catalyst').addEventListener('click',()=>{cat=!cat;$('catalyst').textContent=cat?'العامل الحفاز موجود':'بدون عامل حفاز';haber()});haber();
+const qs=[
+['مكعب خشبي كتلته 40 جم وحجمه 50 سم³ في ماء كثافته 1 جم/سم³. ماذا يحدث؟',['يطفو لأن كثافته 0.8 جم/سم³','يغوص لأن كتلته كبيرة','يذوب','تتضاعف كتلته'],0,'الكثافة = 40 ÷ 50 = 0.8 جم/سم³، وهي أقل من كثافة الماء.'],
+['قطرات ماء على زجاج سيارة بارد صباحًا دون مطر. ما العملية؟',['التبخر','التكثف','الانصهار','التسامي'],1,'يفقد بخار الماء حرارة عند ملامسة الزجاج البارد فيتكثف إلى قطرات.'],
+['أي مادة موصلة جيدة داخل أسلاك الشاحن؟',['البلاستيك','الخشب الجاف','النحاس','المطاط'],2,'النحاس موصل جيد، ويستخدم البلاستيك أو المطاط عازلًا حوله.'],
+['مقاومتان 4 أوم على التوازي. ما المقاومة المكافئة؟',['8 أوم','4 أوم','2 أوم','16 أوم'],2,'1/R = 1/4 + 1/4 = 1/2، إذن R = 2 أوم.'],
+['قوة 60 نيوتن تؤثر في عربة كتلتها 15 كجم على سطح أملس. ما العجلة؟',['4 م/ث²','0.25 م/ث²','75 م/ث²','900 م/ث²'],0,'من قانون نيوتن الثاني: a = F/m = 60/15 = 4 م/ث².'],
+['تزاوج نباتين هجينين Tt × Tt. ما نسبة tt؟',['0%','25%','50%','75%'],1,'النسبة الجينية 1 TT : 2 Tt : 1 tt، أي 25% للصفة المتنحية.'],
+['جسم كتلته 2 كجم وسرعته 8 م/ث. ما طاقته الحركية؟',['16 جول','32 جول','64 جول','8 جول'],2,'KE = ½mv² = ½ × 2 × 8² = 64 جول.'],
+['سلك طوله 0.5 م يمر به تيار 4 أمبير في مجال 2 تسلا عموديًا. ما القوة؟',['1 نيوتن','4 نيوتن','8 نيوتن','16 نيوتن'],1,'F = BIL = 2 × 4 × 0.5 = 4 نيوتن.'],
+['إذا كان [H⁺] = 10⁻⁴ مول/لتر عند 25°م، فما pOH؟',['4','10','7','14'],1,'pH = 4، وبما أن pH + pOH = 14 عند 25°م، فإن pOH = 10.'],
+['غاز حجمه 4 لتر عند 2 atm. ضغطه أصبح 8 atm عند ثبات الحرارة. ما الحجم؟',['1 لتر','2 لتر','16 لترًا','0.5 لتر'],0,'قانون بويل: P₁V₁ = P₂V₂، فيكون V₂ = 2×4÷8 = 1 لتر.'],
+['شريط DNA القالب 3′-TAC-GGC-5′. ما mRNA المكمل؟',['5′-ATG-CCG-3′','5′-AUG-CCG-3′','5′-UAC-GGC-3′','5′-GCA-TTA-3′'],1,'بما أن المعطى هو شريط القالب 3′ إلى 5′، يكون mRNA المكمل 5′-AUG-CCG-3′.'],
+['مضختان متماثلتان تملآن خزانًا في 6 ساعات. كم يلزم مع 3 مضخات متماثلة؟',['9 ساعات','4 ساعات','3 ساعات','ساعتان'],1,'الزمن يتناسب عكسيًا مع عدد المضخات: 2×6 = 3×t، إذن t = 4 ساعات.']
+];
+let answered=0,correct=0;
+function renderQuiz(){
+ const root=$('questions');root.replaceChildren();answered=0;correct=0;$('score').textContent='';
+ qs.forEach((q,i)=>{
+  const box=document.createElement('div');box.className='q';const h=document.createElement('h3');h.textContent=(i+1)+'. '+q[0];box.append(h);
+  const opts=document.createElement('div');opts.className='opts';const fb=document.createElement('div');fb.className='feedback';fb.hidden=true;
+  q[1].forEach((o,j)=>{const b=document.createElement('button');b.textContent=o;b.addEventListener('click',()=>{
+   if(b.disabled)return;answered++;if(j===q[2])correct++;
+   [...opts.children].forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('correct');else if(k===j)x.classList.add('wrong')});
+   fb.hidden=false;fb.textContent=(j===q[2]?'إجابة صحيحة. ':'ليست الإجابة الصحيحة. ')+q[3];$('score').textContent='أجبت عن '+answered+' من 12 · الصحيح '+correct;
+  });opts.append(b)});
+  box.append(opts,fb);root.append(box);
+ });
+}
+$('resetQuiz').addEventListener('click',renderQuiz);renderQuiz();
+})();
+</script>
+</body>
+</html>

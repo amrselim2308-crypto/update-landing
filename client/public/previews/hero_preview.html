@@ -1,0 +1,1241 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة مِحور | كل المعارف.. بروح الفهم والوعي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #020B16;
+      color: #f3efe6;
+      overflow-x: hidden;
+    }
+
+    @keyframes float-ember {
+      0% { transform: translateY(0) translateX(0); opacity: 0.45; }
+      50% { transform: translateY(-22px) translateX(12px); opacity: 0.9; }
+      100% { transform: translateY(-44px) translateX(-8px); opacity: 0.45; }
+    }
+
+    .hero-container {
+      position: relative;
+      min-height: 860px;
+      background-image: url('vintage-library-hero.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, 
+        rgba(4, 21, 18, 0.88) 0%, 
+        rgba(6, 28, 24, 0.72) 35%, 
+        rgba(5, 23, 20, 0.84) 70%, 
+        rgba(3, 14, 12, 0.96) 100%),
+        radial-gradient(circle at 85% 25%, rgba(245, 158, 11, 0.18) 0%, transparent 55%),
+        radial-gradient(circle at 15% 45%, rgba(13, 148, 136, 0.22) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .ember-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: 
+        radial-gradient(rgba(245, 158, 11, 0.5) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+      background-size: 85px 85px, 130px 130px;
+      animation: float-ember 14s linear infinite;
+    }
+
+    .golden-title {
+      background: linear-gradient(135deg, #ffffff 10%, #fef08a 48%, #f59e0b 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 18px rgba(0, 0, 0, 0.75));
+      text-shadow: 0 0 35px rgba(245, 158, 11, 0.4);
+    }
+
+    .card-glass {
+      background: rgba(6, 38, 62, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1.2px solid rgba(57, 216, 240, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .card-glass:hover {
+      transform: translateY(-3px) scale(1.03);
+      background: rgba(8, 51, 84, 0.95);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.45), inset 0 0 14px rgba(56, 189, 248, 0.22);
+    }
+
+    .stat-glass {
+      background: rgba(6, 28, 25, 0.72);
+      backdrop-filter: blur(14px);
+      border: 1.2px solid rgba(57, 216, 240, 0.25);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s ease;
+    }
+
+    .stat-glass:hover {
+      transform: translateY(-2px);
+      border-color: rgba(94, 234, 212, 0.6);
+      box-shadow: 0 10px 28px rgba(13, 148, 136, 0.35);
+    }
+
+    .glow-cyan-btn {
+      background: linear-gradient(135deg, #06b6d4 0%, #0d9488 50%, #0284c7 100%);
+      border: 1.5px solid rgba(103, 232, 249, 0.6);
+      box-shadow: 0 6px 24px rgba(6, 182, 212, 0.45);
+      transition: all 0.2s;
+    }
+
+    .glow-cyan-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(20, 184, 166, 0.7);
+      filter: brightness(1.08);
+    }
+
+    .glow-blue-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border: 1.5px solid rgba(96, 165, 250, 0.5);
+      box-shadow: 0 6px 24px rgba(37, 99, 235, 0.45);
+      transition: all 0.2s;
+    }
+
+    .glow-blue-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(37, 99, 235, 0.65);
+      filter: brightness(1.08);
+    }
+
+    .browse-pill-btn {
+      background: rgba(9, 46, 41, 0.75);
+      border: 1.5px solid rgba(57, 216, 240, 0.25);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      transition: all 0.2s;
+    }
+
+    .browse-pill-btn:hover {
+      background: rgba(13, 91, 85, 0.9);
+      border-color: #2dd4bf;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 26px rgba(57, 216, 240, 0.25);
+    }
+  </style>
+  <link rel="stylesheet" href="mihwar_design_system.css">
+</head>
+<body class="mihwar-mesh-bg mihwar-dark-theme antialiased selection:bg-[#06b6d4] selection:text-[#041824]">
+
+  <!-- MIHWAR COMMAND HUB TELEPORT BANNER -->
+  <div id="command-hub-teleport-banner" class="sticky top-0 z-[60] bg-gradient-to-r from-[#071A2D] via-[#0A3045] to-[#071A2D] border-b border-cyan-400/40 px-4 py-2.5 shadow-[0_4px_20px_rgba(57,216,240,0.25)]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200">
+        <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 animate-pulse text-xs">🚀</span>
+        <span>تم تدشين <strong class="text-cyan-300 font-extrabold">مركز القيادة المعرفية الجديد (Command Hub)</strong> بالهوية البصرية الرسمية الموحدة</span>
+      </div>
+      <a href="mihwar_command_hub.html" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#12BFC1] to-[#075B68] hover:from-[#39D8F0] hover:to-[#12BFC1] text-[#020B16] font-black text-xs transition-all shadow-[0_0_12px_rgba(18,191,193,0.45)]">
+        <span>الانتقال لمركز القيادة</span>
+        <span>←</span>
+      </a>
+    </div>
+  </div>
+
+
+  <!-- شريط التنقل العلوي المتناسق والسينمائي -->
+  <header class="sticky top-0 z-40 bg-[#0a1e3f]/95 backdrop-blur-md border-b border-[#38bdf8]/25">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between gap-6">
+      <!-- الشعار اليمين -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-center font-extrabold text-2xl shadow-lg border border-[#38bdf8]/45">
+          <svg width="26" height="26" viewBox="0 0 44 44" fill="none"><path d="M8 30.5C8 18.7 14.5 9 22 9s14 9.7 14 21.5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/><path d="M13.5 31c1.1-6.7 4.1-11 8.5-11s7.4 4.3 8.5 11" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/><circle cx="22" cy="31.5" r="3.5" fill="#fef08a"/><path d="M22 35v4" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <span class="text-2xl font-black tracking-tight text-white block leading-none">مِحور</span>
+          <span class="text-[9px] font-bold tracking-[0.28em] text-[#7dd3fc] uppercase">MIHWAR</span>
+        </div>
+      </div>
+
+      <!-- الروابط في الوسط -->
+      <nav class="hidden md:flex items-center gap-8 text-[14.5px] font-semibold text-[#e2ece6]">
+        <a href="#hero" class="text-[#38bdf8] transition-colors">الرئيسية</a>
+        <a href="teachers_directory_preview.html" class="hover:text-[#38bdf8] transition-colors">المعلمون</a>
+        <a href="sky_planets_preview.html" class="hover:text-[#38bdf8] transition-colors">المكتبة</a>
+        <a href="curricula_guide_preview.html" class="hover:text-[#38bdf8] transition-colors">الأقسام والمناهج</a>
+        <a href="#study" class="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5">
+          <span>مساعد الدراسة</span>
+          <span class="bg-[#10b981]/25 text-[#6ee7b7] text-[10px] px-2 py-0.5 rounded-full border border-[#10b981]/40 font-bold">ذكاء اصطناعي</span>
+        </a>
+        <a href="competitions_arena.html" class="text-orange-400 font-bold hover:text-orange-300 transition-colors flex items-center gap-1">
+          <span>🏆 ساحات التحدي والجوائز</span>
+        </a>
+        <a href="teacher_apply_preview.html" class="hover:text-[#38bdf8] transition-colors">انضم كمعلم</a>
+      </nav>
+
+      <!-- الأزرار على اليسار -->
+      <div class="flex items-center gap-3">
+        <!-- زر احجز حصة متوهج -->
+        <a href="teachers_directory_preview.html" class="glow-cyan-btn text-white text-[13px] font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5">
+          <span>احجز حصة</span>
+        </a>
+        <!-- زر تسجيل الدخول أزرق مميز -->
+        <button class="glow-blue-btn text-white text-[13px] font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path></svg>
+          <span>تسجيل الدخول</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي (Hero Section) المطور بالكامل -->
+  <main class="hero-container flex flex-col justify-between py-12 px-6 lg:px-12">
+    <div class="hero-overlay"></div>
+    <div class="ember-layer"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 items-center my-auto">
+      
+      <!-- العمود الأيمن (Title + Lead + Buttons + Stats) -->
+      <div class="lg:col-span-7 flex flex-col justify-center space-y-6 text-right">
+        <!-- شريط التخصصات والمناهج -->
+        <div class="inline-flex items-center gap-2.5 text-xs font-bold text-[#6ee7b7] tracking-wider">
+          <span class="w-7 h-[2px] bg-[#34d399] inline-block"></span>
+          <span>دروس خصوصية · المناهج الإماراتية والمصرية والسعودية</span>
+        </div>
+
+        <!-- العنوان الرئيسي الضخم باللون الذهبي البراق -->
+        <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.2] golden-title tracking-tight">
+          كل المعارف.. بروح الفهم والوعي
+        </h1>
+
+        <!-- النص التعريفي الدافئ والراقي -->
+        <p class="text-base sm:text-lg text-[#ece4d6] leading-relaxed max-w-2xl font-normal drop-shadow">
+          في محور، نأخذك من الفهم الحقيقي واستيعاب المعنى، إلى مرحلة الوعي والإدراك العميق لما تتعلمه وتراه في الواقع — عبر مختلف التخصصات والمناهج.
+        </p>
+
+        <!-- إصلاح الأزرار: زران متميزان وواضحان بمسافة متناسقة -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <!-- الزر الأول: تصفح المعلمين (Emerald Glassmorphism Pill) -->
+          <a href="#teachers" class="browse-pill-btn text-white text-[15px] font-bold px-7 py-3 rounded-full inline-flex items-center gap-2.5 cursor-pointer">
+            <span>تصفح المعلمين</span>
+            <svg class="w-4 h-4 text-[#38bdf8] transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+
+          <!-- الزر الثاني: احجز حصة الآن (Vibrant Teal Luminous Pill) -->
+          <a href="#booking" class="glow-cyan-btn text-white text-[15px] font-bold px-7 py-3 rounded-full inline-flex items-center gap-2.5 cursor-pointer">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <span>احجز حصة الآن</span>
+          </a>
+        </div>
+
+        <!-- تعريف بقيمة المنصة دون عرض أرقام تشغيلية غير موثقة -->
+        <div class="grid grid-cols-3 gap-3.5 pt-5 max-w-xl border-t border-[#38bdf8]/25">
+          <div class="stat-glass rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-extrabold text-[#fef08a]">مسارات</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#f3ece0] mt-1">تعليمية منظمة</div>
+          </div>
+          <div class="stat-glass rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-extrabold text-[#fef08a]">معرفة</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#f3ece0] mt-1">من المدرسة للجامعة</div>
+          </div>
+          <div class="stat-glass rounded-2xl p-4 text-center">
+            <div class="text-lg sm:text-xl font-extrabold text-[#fef08a]">تطبيق</div>
+            <div class="text-xs sm:text-sm font-semibold text-[#f3ece0] mt-1">مهارات ومشروعات</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- العمود الأيسر: شبكة المواد الدراسية 4×4 (16 بطاقة مجسمة ومضاءة) -->
+      <div class="lg:col-span-5 flex flex-col justify-center">
+        <div class="bg-[#07253a]/90 backdrop-blur-md border border-[#06b6d4]/40 rounded-3xl p-4 sm:p-5 shadow-[0_20px_50px_rgba(0,0,0,0.5)]">
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-3">
+            
+            <!-- 1. القرآن والتربية الإسلامية -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Islamic'" 
+                 title="تصفح معلمي ومناهج القرآن والتربية الإسلامية" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-emerald-600 via-teal-700 to-cyan-900 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-amber-300 drop-shadow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">المصحف الشريف</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">القرآن والتربية الإسلامية</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">تلاوة وتفسير وفقه</span>
+              </div>
+            </div>
+
+            <!-- 2. اللغة العربية -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Arabic'" 
+                 title="تصفح معلمي ومناهج اللغة العربية" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-400 to-teal-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-cyan-700 via-teal-800 to-slate-900 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <span class="text-2xl font-black font-serif text-amber-300 drop-shadow">ض</span>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">لغة الضاد</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">اللغة العربية</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">نحو وبلاغة وأدب</span>
+              </div>
+            </div>
+
+            <!-- 3. الرياضيات -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Mathematics'" 
+                 title="تصفح معلمي ومناهج الرياضيات" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-400 to-blue-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-blue-700 via-indigo-800 to-cyan-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-cyan-300 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-10 4 6 6-8"/><circle cx="10" cy="7" r="1.5" fill="#38bdf8"/><circle cx="14" cy="13" r="1.5" fill="#38bdf8"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">MATH & CALCULUS</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الرياضيات</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">جبر وتفاضل وهندسة</span>
+              </div>
+            </div>
+
+            <!-- 4. الفيزياء الحديثة -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Physics'" 
+                 title="تصفح معلمي ومناهج الفيزياء الحديثة" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-300 to-sky-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-sky-600 via-cyan-700 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-cyan-200 drop-shadow animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)" stroke="#38bdf8"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)" stroke="#22d3ee"/><circle cx="12" cy="12" r="2.5" fill="#f59e0b"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">PHYSICS LAB</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الفيزياء الحديثة</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">ميكانيكا وكهرباء ومحاكاة</span>
+              </div>
+            </div>
+
+            <!-- 5. الكيمياء -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Chemistry'" 
+                 title="تصفح معلمي ومناهج الكيمياء" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-300 to-emerald-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-teal-600 via-cyan-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-teal-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 2v5.5l-6 10.5a2 2 0 001.7 3h12.6a2 2 0 001.7-3L14 7.5V2h-4z"/><circle cx="10" cy="16" r="1" fill="#38bdf8"/><circle cx="14" cy="14" r="1.5" fill="#f59e0b"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">CHEMISTRY LAB</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الكيمياء</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">عضوية ومعادلات تفاعلية</span>
+              </div>
+            </div>
+
+            <!-- 6. الأحياء والجيولوجيا -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Biology'" 
+                 title="تصفح معلمي ومناهج الأحياء والجيولوجيا" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-300 to-teal-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-emerald-700 via-teal-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-emerald-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3c0 3 8 5 8 9s-8 6-8 9M16 3c0 3-8 5-8 9s8 6 8 9M7 6h10M6 12h12M7 18h10" stroke-linecap="round"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">BIOLOGY & DNA</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الأحياء والجيولوجيا</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">وراثة وتشريح وعلوم أرض</span>
+              </div>
+            </div>
+
+            <!-- 7. اللغة الإنجليزية -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=English'" 
+                 title="تصفح معلمي ومناهج اللغة الإنجليزية" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-300 to-indigo-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-indigo-700 via-sky-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <span class="text-xl font-black font-sans text-sky-200 drop-shadow tracking-tighter">ABC</span>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">OXFORD & SAT</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">اللغة الإنجليزية</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">IELTS, SAT & Grammar</span>
+              </div>
+            </div>
+
+            <!-- 8. التاريخ والحضارات -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=History'" 
+                 title="تصفح معلمي ومناهج التاريخ والحضارات" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-300 to-yellow-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-amber-700 via-stone-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-amber-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M4 10h16M4 14h16M4 18h16M7 2v20M17 2v20"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">CHRONICLES</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">التاريخ والحضارات</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">تاريخ إسلامي ومعاصر</span>
+              </div>
+            </div>
+
+            <!-- 9. الجغرافيا ونظم GIS -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Geography'" 
+                 title="تصفح معلمي ومناهج الجغرافيا ونظم GIS" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-300 to-teal-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-teal-700 via-cyan-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-cyan-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">MAPS & GIS</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الجغرافيا ونظم GIS</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">تضاريس وخرائط ومناخ</span>
+              </div>
+            </div>
+
+            <!-- 10. العلوم العامة (Science) -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Science'" 
+                 title="تصفح معلمي ومناهج العلوم العامة (Science)" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-300 to-sky-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-sky-700 via-teal-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-amber-300 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 5 5.6.8-4 4 1 5.6-5-2.6-5 2.6 1-5.6-4-4 5.6-.8z"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">STEM LAB</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">العلوم العامة (Science)</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">استكشاف وتجارب للمراحل</span>
+              </div>
+            </div>
+
+            <!-- 11. الدراسات الاجتماعية -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Social%20Studies'" 
+                 title="تصفح معلمي ومناهج الدراسات الاجتماعية" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-emerald-400 to-green-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-emerald-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M6 18V9l6-5 6 5v9M9 18v-4h6v4"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">HERITAGE</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الدراسات الاجتماعية</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">المواطنة وتراث الإمارات والخليج</span>
+              </div>
+            </div>
+
+            <!-- 12. الفلسفة والمنطق -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Philosophy'" 
+                 title="تصفح معلمي ومناهج الفلسفة والمنطق" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-300 to-slate-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-slate-700 via-cyan-900 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-cyan-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4a5 5 0 015 5c0 2-1.5 3.5-2.5 4.5-.5.5-.5 1-.5 1.5H10c0-.5 0-1-.5-1.5C8.5 12.5 7 11 7 9a5 5 0 015-5zM9 19h6M10 22h4"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">PHILOSOPHY</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الفلسفة والمنطق</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">التفكير النقدي وبناء الحجج</span>
+              </div>
+            </div>
+
+            <!-- 13. علم النفس والاجتماع -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Psychology'" 
+                 title="تصفح معلمي ومناهج علم النفس والاجتماع" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-300 to-indigo-400"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-indigo-800 via-teal-900 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-teal-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9.5 2A2.5 2.5 0 0112 4.5v15a2.5 2.5 0 01-4.96.44 2.5 2.5 0 01-2.96-3.08A3 3 0 014 12a3 3 0 01.08-4.9A2.5 2.5 0 017.04 4.06 2.5 2.5 0 019.5 2z"/><path d="M14.5 2A2.5 2.5 0 0012 4.5v15a2.5 2.5 0 004.96.44 2.5 2.5 0 002.96-3.08A3 3 0 0020 12a3 3 0 00-.08-4.9 2.5 2.5 0 00-2.96-3.04A2.5 2.5 0 0014.5 2z"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">PSYCHOLOGY</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">علم النفس والاجتماع</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">السلوك والإدراك الإنساني</span>
+              </div>
+            </div>
+
+            <!-- 14. الحاسب والذكاء الاصطناعي -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Computer%20Science'" 
+                 title="تصفح معلمي ومناهج الحاسب والذكاء الاصطناعي" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-cyan-300 to-teal-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-cyan-600 via-blue-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-cyan-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">AI & CODING</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">الحاسب والذكاء الاصطناعي</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">برمجة وخوارزميات وAI</span>
+              </div>
+            </div>
+
+            <!-- 15. المهارات والتأسيس -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Skills'" 
+                 title="تصفح معلمي ومناهج المهارات والتأسيس" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-300 to-teal-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-amber-600 via-teal-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-amber-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">CORE SKILLS</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">المهارات والتأسيس</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">تأسيس قراءة وحساب ولغات</span>
+              </div>
+            </div>
+
+            <!-- 16. اللغات الأجنبية -->
+            <div onclick="window.location.href='teachers_directory_preview.html?subject=Foreign%20Languages'" 
+                 title="تصفح معلمي ومناهج اللغات الأجنبية" 
+                 class="group relative bg-[#072438]/90 hover:bg-[#0c3857] border border-[#38bdf8]/35 hover:border-[#22d3ee] rounded-2xl p-2 sm:p-2.5 flex flex-col items-center justify-between text-center cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_12px_25px_rgba(6,182,212,0.35)] overflow-hidden">
+              <!-- Glow Header Accent -->
+              <div class="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sky-300 to-teal-300"></div>
+              
+              <!-- 3D Book / Lab Cover Visual -->
+              <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden shadow-md flex items-center justify-center p-2 mb-1.5 bg-gradient-to-br from-teal-600 via-sky-800 to-slate-950 border border-white/20 group-hover:scale-105 transition-transform duration-300">
+                <!-- Book Spine Effect on the right (RTL) -->
+                <div class="absolute right-0 top-0 bottom-0 w-1.5 bg-white/30 backdrop-blur-sm"></div>
+                <!-- Bookmark ribbon -->
+                <div class="absolute top-0 right-3 w-2 h-4 bg-amber-400 rounded-b-sm shadow-sm"></div>
+                
+                <!-- Center Subject Illustration -->
+                <div class="text-white drop-shadow-md z-10 flex flex-col items-center justify-center">
+                  <svg class="w-8 h-8 text-sky-200 drop-shadow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><circle cx="12" cy="12" r="10"/></svg>
+                </div>
+                
+                <!-- Bottom Micro Badge -->
+                <div class="absolute bottom-1 inset-x-1 flex justify-center">
+                  <span class="text-[8px] font-black tracking-wider uppercase px-1.5 py-0.5 rounded bg-black/40 text-cyan-200 backdrop-blur-sm border border-cyan-400/20">LANGUAGES</span>
+                </div>
+              </div>
+
+              <div class="w-full">
+                <span class="text-[11px] sm:text-xs font-black text-white leading-tight block group-hover:text-[#38bdf8] transition-colors truncate">اللغات الأجنبية</span>
+                <span class="text-[9px] text-cyan-300/80 block mt-0.5 font-medium truncate">فرنسي، ألماني، صيني</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- شريط البحث السريع المتناسق مع السمة الداكنة -->
+    <div class="relative z-10 max-w-5xl mx-auto w-full mt-10 bg-[#061c19]/88 backdrop-blur-md border border-cyan-400/30 rounded-2xl p-3 shadow-2xl">
+      <div class="flex items-center justify-between text-xs font-bold text-[#7dd3fc] px-3 pb-2">
+        <span>بداية موفقة · ابحث عن المعلم الأنسب حسب المادة والصف والمنهج</span>
+        <span class="text-[#34d399]">M / 01</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-3 items-center">
+        <div class="bg-[#041412]/60 border border-[#38bdf8]/25 rounded-xl px-4 py-2">
+          <span class="text-[10px] font-bold text-[#6ee7b7] block">المادة</span>
+          <select class="w-full bg-transparent text-white text-xs font-medium focus:outline-none">
+            <option class="bg-[#082622]">اختر المادة...</option>
+            <option class="bg-[#082622]">اللغة العربية</option>
+            <option class="bg-[#082622]">الرياضيات</option>
+            <option class="bg-[#082622]">الفيزياء</option>
+            <option class="bg-[#082622]">الكيمياء</option>
+          </select>
+        </div>
+        <div class="bg-[#041412]/60 border border-[#38bdf8]/25 rounded-xl px-4 py-2">
+          <span class="text-[10px] font-bold text-[#6ee7b7] block">الصف</span>
+          <select class="w-full bg-transparent text-white text-xs font-medium focus:outline-none">
+            <option class="bg-[#082622]">كل الصفوف...</option>
+            <option class="bg-[#082622]">الصف 12 / الثالث الثانوي</option>
+            <option class="bg-[#082622]">الصف 11 / الثاني الثانوي</option>
+            <option class="bg-[#082622]">الصف 10 / الأول الثانوي</option>
+          </select>
+        </div>
+        <div class="bg-[#041412]/60 border border-[#38bdf8]/25 rounded-xl px-4 py-2">
+          <span class="text-[10px] font-bold text-[#6ee7b7] block">المنهج الدراسي</span>
+          <select class="w-full bg-transparent text-white text-xs font-medium focus:outline-none">
+            <option class="bg-[#082622]">اختر المنهج...</option>
+            <option class="bg-[#082622]">منهج دولة الإمارات (وزاري)</option>
+            <option class="bg-[#082622]">المنهج المصري العام</option>
+            <option class="bg-[#082622]">المنهج السعودي</option>
+            <option class="bg-[#082622]">المنهج البريطاني (IGCSE)</option>
+          </select>
+        </div>
+        <div>
+          <button class="w-full glow-cyan-btn text-white text-sm font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2">
+            <span>استكشف المعلمين</span>
+            <svg class="w-4 h-4 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================== -->
+  <!-- VIP FEATURED FLAGSHIP COURSE: AI FOR ENGINEERS (AMR ABDELSHAFI) -->
+  <!-- ============================================================== -->
+  <section class="py-12 px-6 lg:px-12 bg-gradient-to-r from-[#062420] via-[#041412] to-[#0a3832] border-y border-[#f59e0b]/40 relative overflow-hidden shadow-2xl">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#f59e0b]/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span class="bg-[#f59e0b] text-[#041210] text-[11px] font-black px-3 py-1 rounded-full uppercase tracking-wider shadow">
+            🔥 الكورس الأكثر طلباً على LinkedIn
+          </span>
+          <span class="bg-[#10b981]/20 text-[#6ee7b7] text-xs font-bold px-3 py-1 rounded-full border border-[#10b981]/30">
+            عملي 100% · خبرة 12 سنة بمشاريع دبي وأبوظبي
+          </span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-black golden-title leading-tight">
+          AI Engineering Office · مكتب الذكاء الاصطناعي الهندسي
+        </h2>
+
+        <p class="text-xs sm:text-base text-[#cbd5e1] leading-relaxed max-w-3xl">
+          تصور منتج برمجي مستقل لمساندة تجهيز المخططات والرسومات التنفيذية، جداول الكميات، المواصفات، الحسابات والمذكرات الفنية، تقارير التنسيق واكتشاف التعارضات، وملفات المشروع بصيغ مختلفة. هذه معاينة غير تشغيلية وليست دورة تدريبية أو عرضاً للبيع.
+        </p>
+
+        <div class="flex items-center gap-3.5 pt-2">
+          <div class="w-13 h-13 rounded-full bg-gradient-to-br from-[#0d5b55] to-[#f59e0b] p-0.5 shadow-md flex-shrink-0 overflow-hidden">
+            <img src="/images/eng_amr_selim.jpg" alt="م. عمرو سليم" class="w-12 h-12 object-cover rounded-full" />
+          </div>
+          <div class="text-xs text-[#7dd3fc]">
+            <div class="flex items-center gap-2">
+              <strong class="text-white text-sm">م. عمرو سليم (Eng. Amr Selim)</strong>
+              <span class="text-[10px] bg-[#0d5b55] text-[#fef08a] px-2 py-0.5 rounded-full font-bold">معاينة منتج</span>
+            </div>
+            <span class="text-[11px] text-[#cbd5e1] block mt-0.5">AI Engineering Office · تصور منتج برمجي مستقل</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-3">
+          <a href="ai_engineering_masterclass.html" class="glow-gold-btn text-xs sm:text-sm font-black px-7 py-3 rounded-full inline-flex items-center gap-2 cursor-pointer">
+            <span>استعرض معاينة المنتج</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+          <a href="ai_engineering_masterclass.html#capabilities" class="bg-[#031411] hover:bg-[#062420] text-[#38bdf8] border border-[#38bdf8]/45 px-6 py-3 rounded-full text-xs sm:text-sm font-bold transition flex items-center gap-2">
+            <span>استعراض نطاق العمل المقترح</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 bg-[#031411]/90 border border-[#06b6d4]/40 p-5 rounded-2xl shadow-xl space-y-3">
+        <div class="flex items-center justify-between pb-3 border-b border-[#38bdf8]/25">
+          <span class="text-xs font-bold text-[#fef08a]">حالة المنتج</span>
+          <span class="bg-amber-500/20 text-amber-200 text-[10px] font-bold px-2 py-0.5 rounded border border-amber-300/30">معاينة فقط</span>
+        </div>
+        <div class="text-center py-2">
+          <div class="text-xl font-black text-[#fef08a]">غير متاح للشراء</div>
+          <span class="text-[10px] text-gray-300">لا يوجد سعر أو ترخيص معلن</span>
+        </div>
+        <div class="text-[11px] text-[#e2ece6] space-y-1.5">
+          <div class="flex items-center gap-2">• لا يوجد تسجيل أو دفع من هذه المعاينة</div>
+          <div class="flex items-center gap-2">• الوظائف الموضحة نطاق مقترح وليست مثبتة</div>
+          <div class="flex items-center gap-2">• المخرجات الهندسية تتطلب مراجعة مختص</div>
+        </div>
+        <a href="ai_engineering_masterclass.html#status" class="w-full glow-cyan-btn text-white text-xs font-bold py-2.5 rounded-xl block text-center mt-3">
+          استكشف تصور المنتج
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================== -->
+  <!-- FOUNDER'S PHILOSOPHY & SUBLIME MISSION (ENG. AMR SELIM)       -->
+  <!-- ============================================================== -->
+  <section class="py-14 px-6 lg:px-12 bg-gradient-to-b from-[#020b0a] via-[#041412] to-[#020908] border-b border-[#38bdf8]/25 relative overflow-hidden">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      
+      <div class="lg:col-span-4 flex flex-col items-center text-center">
+        <div class="w-40 h-40 rounded-3xl bg-gradient-to-tr from-[#0d5b55] via-[#14b8a6] to-[#f59e0b] p-1 shadow-2xl relative overflow-hidden">
+          <img src="/images/eng_amr_selim.jpg" alt="م. عمرو سليم - مؤسس منصة مِحور" class="w-full h-full object-cover rounded-[22px]" />
+        </div>
+        <h3 class="text-lg font-black text-white mt-3">م. عمرو سليم (Eng. Amr Selim)</h3>
+        <span class="text-xs font-bold text-[#fef08a] block">مؤسس المنصة وصاحب الرؤية</span>
+        <span class="text-[10px] text-[#7dd3fc] block mt-0.5">Senior Landscape & Infrastructure Engineer</span>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#f59e0b]/20 border border-[#f59e0b]/40 text-[#fef08a] text-xs font-bold">
+          ✨ رسالة مِحور: الفهم ➜ الإدراك ➜ الوعي والإبداع
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-black golden-title leading-snug">
+          "هدفنا ليس ربحياً.. بل بناء طفل وشاب يفهم العلم واقعاً فيتفجر إبداعه"
+        </h2>
+
+        <p class="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+          أنشأنا مِحور بهدف سامٍ لدعم التعليم الحقيقي: أن يفهم الطالب المادة العلمية من صغره ويراها واقعياً لكي يدركها ويحسها ثم يعيها.. ومن هنا تتشكل ملكة الإبداع والابتكار في الطفل منذ مراحله الدراسية الأولى. 
+          ولهذا نعتمد <strong>نموذجاً اقتصادياً أخلاقياً يقتطع 30% فقط</strong> كدعم تشغيلي لتكاليف الخوادم والذكاء الاصطناعي، و <strong>70% كاملة للمعلم</strong> تقديراً لجهده.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="founder_vision.html" class="glow-gold-btn text-xs font-black px-6 py-2.5 rounded-full inline-flex items-center gap-2">
+            <span>اقرأ كلمة ورؤية المؤسس كاملة</span>
+            <svg class="w-3.5 h-3.5 transform rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+          </a>
+          <a href="amr_selim_portfolio.html" class="bg-[#031411] hover:bg-[#062420] text-[#38bdf8] border border-[#38bdf8]/45 px-5 py-2.5 rounded-full text-xs font-bold transition">
+            بورتفوليو المؤسس (18 مشروعاً)
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- شات الذكاء الاصطناعي التفاعلي المدمج (Floating AI Companion) -->
+  <div class="fixed bottom-6 left-6 z-50">
+    <button id="aiToggle" class="glow-cyan-btn text-white p-3.5 rounded-full shadow-2xl flex items-center gap-2.5 hover:scale-105 transition-all">
+      <div class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+      </div>
+      <span class="text-xs font-bold pl-1 hidden sm:inline">مساعد مِحور الذكي</span>
+    </button>
+
+    <!-- صندوق المحادثة التفاعلي -->
+    <div id="aiWindow" class="hidden absolute bottom-16 left-0 w-80 sm:w-96 bg-[#061d19]/95 backdrop-blur-xl border border-[#38bdf8]/45 rounded-3xl shadow-2xl p-4 text-right flex flex-col h-[460px]">
+      <div class="flex items-center justify-between border-b border-[#38bdf8]/25 pb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#10b981] to-[#0d9488] flex items-center justify-center text-white font-bold text-sm shadow">
+            مـ
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-white">المعلم الذكي لمِحور</h4>
+            <span class="text-[10px] text-[#34d399] flex items-center gap-1 font-semibold">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#10b981] inline-block animate-pulse"></span>
+              متصل وجاهز للمساعدة
+            </span>
+          </div>
+        </div>
+        <button id="aiClose" class="text-[#7dd3fc] hover:text-white p-1 rounded-lg">✕</button>
+      </div>
+
+      <!-- الرسائل -->
+      <div class="flex-1 overflow-y-auto py-3 space-y-3 text-xs">
+        <div class="bg-[#0b332d]/80 border border-[#06b6d4]/40 p-3 rounded-2xl text-[#f3ece0] leading-relaxed">
+          أهلاً بك في مِحور! أنا مساعدك الدراسي التفاعلي المدعوم بالذكاء الاصطناعي. يمكنك سؤالي عن أي مسألة في الرياضيات، أو تلخيص درس في التاريخ، أو شرح مفهوم فيزيائي. فيمَ تحب أن نبدأ اليوم؟
+        </div>
+      </div>
+
+      <!-- حقل الإدخال -->
+      <div class="border-t border-[#38bdf8]/25 pt-2 flex items-center gap-2">
+        <input type="text" placeholder="اكتب سؤالك أو اطلب شرح مسألة..." class="flex-1 bg-[#041412] border border-[#06b6d4]/40 rounded-full px-3.5 py-2 text-xs text-white focus:outline-none focus:border-[#2dd4bf]" />
+        <button class="w-8 h-8 rounded-full bg-[#14b8a6] text-white flex items-center justify-center font-bold hover:bg-[#0d9488]">
+          ➤
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- قسم مساعد الدراسة المتطور بالذكاء الاصطناعي (Full AI Study Hub Preview) -->
+  <section id="study" class="py-16 px-6 lg:px-12 bg-[#020b0a] border-t border-[#38bdf8]/25 relative">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- رأس القسم -->
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 text-xs font-bold text-[#6ee7b7] bg-[#062420] px-4 py-1.5 rounded-full border border-[#06b6d4]/40 mb-3 shadow">
+          <svg class="w-4 h-4 text-[#fef08a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          <span>مساعد مِحور الذكي · الجيل الأكاديمي الموجه</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          افهم الفكرة.. وطوّر مهاراتك خطوة بخطوة
+        </h2>
+        <p class="text-sm sm:text-base text-[#c7bfb0] mt-2 leading-relaxed">
+          رفيق دراسي ذكي مصمم خصيصاً لمناهج الإمارات ومصر والسعودية والبريطاني والأمريكي، يدرّبك على التفكير والحل المتدرج ولا يكتفي بتقديم إجابات جاهزة.
+        </p>
+      </div>
+
+      <!-- منصة الشات التعليمية الكبرى -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- الشريط الجانبي لتخصيص المنهج والأوضاع (4 أعمدة) -->
+        <div class="lg:col-span-4 space-y-4">
+          <div class="bg-[#051a17]/90 backdrop-blur-md border border-[#06b6d4]/40 rounded-2xl p-5 shadow-xl">
+            <h3 class="text-sm font-bold text-[#fef08a] pb-2 border-b border-[#38bdf8]/25 flex items-center gap-2 mb-4">
+              <span>🎯 تخصيص المنهج والمادة</span>
+            </h3>
+
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="font-semibold text-[#7dd3fc] block mb-1">المنهج التعليمي</label>
+                <select id="hubCurriculum" class="w-full bg-[#031411] border border-[#06b6d4]/40 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#38bdf8]">
+                  <option>منهج دولة الإمارات (وزاري)</option>
+                  <option>المنهج المصري العام</option>
+                  <option>المنهج السعودي</option>
+                  <option>المنهج البريطاني (IGCSE / Cambridge)</option>
+                  <option>المنهج الأمريكي (AP / SAT)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="font-semibold text-[#7dd3fc] block mb-1">الصف الدراسي</label>
+                <select id="hubGrade" class="w-full bg-[#031411] border border-[#06b6d4]/40 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#38bdf8]">
+                  <option>الصف 12 / الثالث الثانوي</option>
+                  <option>الصف 11 / الثاني الثانوي</option>
+                  <option>الصف 10 / الأول الثانوي</option>
+                  <option>الصف 9 / الثالث الإعدادي</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="font-semibold text-[#7dd3fc] block mb-1">المادة الدراسية (16 مادة)</label>
+                <select id="hubSubject" class="w-full bg-[#031411] border border-[#06b6d4]/40 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#38bdf8]">
+                  <option>الرياضيات</option>
+                  <option>الفيزياء</option>
+                  <option>الكيمياء</option>
+                  <option>الأحياء</option>
+                  <option>اللغة العربية</option>
+                  <option>اللغة الإنجليزية</option>
+                  <option>الحاسب والذكاء الاصطناعي</option>
+                  <option>التاريخ</option>
+                  <option>الجغرافيا</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- أسلوب الشرح والتوجيه -->
+            <div class="mt-4 pt-3 border-t border-[#38bdf8]/25">
+              <label class="text-xs font-semibold text-[#7dd3fc] block mb-2">أسلوب الشرح والتوجيه</label>
+              <div class="grid grid-cols-2 gap-2 text-xs">
+                <button type="button" class="mode-btn p-2 rounded-xl border border-[#2dd4bf] bg-[#14b8a6]/25 text-[#5eead4] font-bold text-start flex items-center gap-1.5 shadow" data-mode="explain">
+                  <span>💡 شرح مفاهيمي</span>
+                </button>
+                <button type="button" class="mode-btn p-2 rounded-xl border border-cyan-400/30 bg-[#031411]/60 text-[#a0b0a8] font-semibold text-start flex items-center gap-1.5 hover:bg-[#062420]" data-mode="step">
+                  <span>🔢 خطوة بخطوة</span>
+                </button>
+                <button type="button" class="mode-btn p-2 rounded-xl border border-cyan-400/30 bg-[#031411]/60 text-[#a0b0a8] font-semibold text-start flex items-center gap-1.5 hover:bg-[#062420]" data-mode="quiz">
+                  <span>📝 تدريب واختبار</span>
+                </button>
+                <button type="button" class="mode-btn p-2 rounded-xl border border-cyan-400/30 bg-[#031411]/60 text-[#a0b0a8] font-semibold text-start flex items-center gap-1.5 hover:bg-[#062420]" data-mode="summary">
+                  <span>📑 تلخيص مركز</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- بطاقة مبادئ الأمان والتعلم الأصيل -->
+          <div class="bg-[#0a1e3f]/95 border border-[#38bdf8]/25 rounded-2xl p-4 text-xs text-[#a0b0a8] space-y-1.5">
+            <div class="flex items-center gap-2 font-bold text-[#6ee7b7]">
+              <span>🛡️ مبادئ الأمان والتعلم الأصيل</span>
+            </div>
+            <p class="leading-relaxed">
+              يساعدك الذكاء الاصطناعي على فهم الخطوات والمنطق ولا يقدم حلولاً جاهزة للغش في الواجبات. مرجعك الدائم هو كتابك المدرسي ومعلمك المعتمد.
+            </p>
+          </div>
+        </div>
+
+        <!-- واجهة المحادثة الرئيسية (8 أعمدة) -->
+        <div class="lg:col-span-8 bg-[#061d19]/90 backdrop-blur-xl border border-[#06b6d4]/40 rounded-3xl shadow-2xl flex flex-col h-[650px] overflow-hidden">
+          
+          <!-- شريط حالة الشات -->
+          <div class="px-5 py-3.5 bg-[#041512] border-b border-[#38bdf8]/25 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#10b981] to-[#0d9488] flex items-center justify-center text-white font-black text-base shadow">
+                مـ
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <strong class="text-sm font-bold text-white">المعلم الذكي لمِحور</strong>
+                  <span id="activeBadge" class="text-[10px] bg-[#10b981]/20 text-[#6ee7b7] px-2.5 py-0.5 rounded-full font-bold border border-[#10b981]/35">
+                    الرياضيات · الصف 12
+                  </span>
+                </div>
+                <span class="text-[10.5px] text-[#34d399] flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse"></span>
+                  متصل وجاهز للشرح التفاعلي
+                </span>
+              </div>
+            </div>
+
+            <button id="hubClear" class="text-xs text-[#a0b0a8] hover:text-[#f87171] px-3 py-1.5 rounded-lg border border-[#38bdf8]/25 hover:bg-[#331111]/30 transition">
+              جلسة جديدة
+            </button>
+          </div>
+
+          <!-- مساحة الرسائل -->
+          <div id="hubChatMessages" class="flex-1 overflow-y-auto p-5 space-y-4 bg-gradient-to-b from-[#03120f]/60 to-[#051a16]/80 text-xs sm:text-sm">
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-center shrink-0 mt-1 shadow border border-[#38bdf8]/45">
+                ✨
+              </div>
+              <div class="bg-[#072420]/90 text-[#f5efe6] border border-[#06b6d4]/40 rounded-2xl rounded-ts-xs p-4 leading-relaxed max-w-[85%] shadow-md">
+                مرحباً بك في **مساعد مِحور الأكاديمي الذكي** 🌟<br><br>
+                أنا رفيقك الدراسي المصمم خصيصاً لمساعدتك على **فهم المفاهيم خطوة بخطوة** بدلاً من الاكتفاء بالحفظ السطحي. اكتب أي سؤال أو مسألة في الرياضيات أو الفيزياء أو الكيمياء، أو اضغط على أحد الرموز السريعة أدناه لتجربتها!
+              </div>
+            </div>
+          </div>
+
+          <!-- شريط الرموز الرياضية والعلمية السريعة -->
+          <div class="px-4 py-2 bg-[#041512] border-t border-[#38bdf8]/25 flex items-center gap-1.5 overflow-x-auto text-xs text-[#7dd3fc]">
+            <span class="text-[10px] font-bold text-[#6ee7b7] shrink-0 me-1">رموز سريعة:</span>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">π</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">√x</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">x²</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">θ</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">Δ</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">±</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">×</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">÷</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">≤</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">≥</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">∞</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">→</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">∫</button>
+            <button class="hub-sym px-2 py-0.5 rounded bg-[#082622] hover:bg-[#14b8a6] hover:text-white border border-cyan-400/30 transition font-mono">∑</button>
+          </div>
+
+          <!-- شريط الإدخال -->
+          <div class="p-4 bg-[#041512]/95 border-t border-[#38bdf8]/25">
+            <div class="flex items-end gap-2 bg-[#020e0c] border border-[#06b6d4]/40 rounded-2xl p-2 focus-within:border-[#38bdf8] focus-within:ring-2 focus-within:ring-[#38bdf8]/20">
+              <textarea id="hubInput" placeholder="اكتب مسألتك أو سؤالك (مثال: اشرح لي حل معادلة تفاضلية خطوة بخطوة)..." rows="2" class="flex-1 bg-transparent border-0 outline-none text-xs sm:text-sm text-white placeholder-[#788e84] px-2 py-1 resize-none"></textarea>
+              <button id="hubSend" class="w-10 h-10 rounded-xl bg-gradient-to-r from-[#14b8a6] to-[#0d9488] text-white flex items-center justify-center font-bold hover:brightness-110 shadow shrink-0">
+                ➤
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-[10px] text-[#a0b0a8] mt-2 px-1">
+              <span>اضغط Enter للإرسال · الذكاء الأكاديمي الموجه</span>
+              <span class="text-[#34d399] font-semibold">✓ محرك المناهج نشط ومحدث</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const aiToggle = document.getElementById('aiToggle');
+    const aiWindow = document.getElementById('aiWindow');
+    const aiClose = document.getElementById('aiClose');
+
+    aiToggle.addEventListener('click', () => {
+      aiWindow.classList.toggle('hidden');
+    });
+
+    aiClose.addEventListener('click', () => {
+      aiWindow.classList.add('hidden');
+    });
+
+    // Quick Symbols Insertion
+    document.querySelectorAll('.hub-sym').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById('hubInput');
+        input.value += btn.textContent;
+        input.focus();
+      });
+    });
+
+    // Interactive Hub Chat Simulation
+    const hubSend = document.getElementById('hubSend');
+    const hubInput = document.getElementById('hubInput');
+    const hubChatMessages = document.getElementById('hubChatMessages');
+
+    function sendHubMessage() {
+      const text = hubInput.value.trim();
+      if (!text) return;
+
+      // Append user bubble
+      const userDiv = document.createElement('div');
+      userDiv.className = 'flex items-start gap-3 justify-end';
+      userDiv.innerHTML = `
+        <div class="bg-gradient-to-r from-[#0d9488] to-[#14b8a6] text-white rounded-2xl rounded-te-xs p-3.5 leading-relaxed max-w-[80%] shadow">
+          ${text}
+        </div>
+        <div class="w-8 h-8 rounded-xl bg-[#093530] text-[#7dd3fc] border border-[#38bdf8]/45 flex items-center justify-center shrink-0 mt-1 shadow">
+          👤
+        </div>
+      `;
+      hubChatMessages.appendChild(userDiv);
+      hubInput.value = '';
+      hubChatMessages.scrollTop = hubChatMessages.scrollHeight;
+
+      // Simulated smart educational tutor response
+      setTimeout(() => {
+        const botDiv = document.createElement('div');
+        botDiv.className = 'flex items-start gap-3 justify-start';
+        botDiv.innerHTML = `
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0284c7] to-[#0ea5e9] text-white flex items-center justify-center shrink-0 mt-1 shadow border border-[#38bdf8]/45">
+            ✨
+          </div>
+          <div class="bg-[#072420]/90 text-[#f5efe6] border border-[#06b6d4]/40 rounded-2xl rounded-ts-xs p-4 leading-relaxed max-w-[85%] shadow-md space-y-2">
+            <div class="font-bold text-[#6ee7b7] text-xs">شرح توجيهي متدرج:</div>
+            <p>سؤالك ممتاز! لنقم بتفكيك المسألة إلى خطوات منطقية:</p>
+            <ol class="list-decimal list-inside space-y-1 text-xs text-[#e2dad0]">
+              <li><strong>تحديد المعطيات:</strong> نقوم أولاً بربط القيم المعطاة بالقانون الرياضي أو الفيزيائي المناسب.</li>
+              <li><strong>تطبيق المعادلة:</strong> التعويض المباشر مع مراعاة الوحدات الدولية وتوحيدها.</li>
+              <li><strong>التحقق الذاتي:</strong> اختبار منطقية النتيجة للتأكد من صحة الحل.</li>
+            </ol>
+            <div class="mt-2 pt-2 border-t border-[#38bdf8]/25 text-[10px] text-[#a0b0a8] flex items-center justify-between">
+              <span>هل تود أن نحل مثالاً مشابهاً معاً الآن؟</span>
+              <span class="text-[#38bdf8]">نسخ الشرح 📋</span>
+            </div>
+          </div>
+        `;
+        hubChatMessages.appendChild(botDiv);
+        hubChatMessages.scrollTop = hubChatMessages.scrollHeight;
+      }, 700);
+    }
+
+    hubSend.addEventListener('click', sendHubMessage);
+    hubInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendHubMessage();
+      }
+    });
+  </script>
+
+  <!-- WhatsApp Direct Support Float -->
+  <a href="https://wa.me/201035075006?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D9%90%D8%AD%D9%88%D8%B1%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%83%D9%88%D8%B1%D8%B3%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3" 
+     target="_blank" 
+     rel="noopener noreferrer"
+     class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white px-5 py-3 rounded-full shadow-[0_8px_30px_rgba(16,185,129,0.5)] border-2 border-emerald-300/40 font-black text-xs transition-all hover:scale-105 group"
+     title="تواصل معنا مباشرة عبر واتساب">
+    <svg class="w-6 h-6 flex-none" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.592 2.654-.696c1.004.57 2.019.882 3.197.882 3.181 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.765-5.769-5.765zm3.435 8.196c-.144.404-.83.774-1.173.824-.343.05-.785.076-2.285-.544-1.879-.776-3.085-2.698-3.178-2.823-.093-.125-.765-1.017-.765-1.939 0-.922.483-1.376.655-1.563.172-.187.376-.234.502-.234.126 0 .252.001.362.006.115.006.269-.044.421.322.157.376.533 1.303.579 1.397.046.094.077.204.015.33-.063.125-.094.204-.188.314-.094.11-.198.245-.282.33-.094.094-.192.196-.083.384.11.188.488.805 1.047 1.302.721.642 1.328.841 1.516.935.188.094.298.078.408-.047.11-.125.469-.548.594-.736.125-.188.25-.157.422-.094.172.063 1.096.517 1.284.611.188.094.313.141.36.219.047.078.047.453-.097.857zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.178L2 22l4.981-1.307A9.957 9.957 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+    <span>تواصل عبر واتساب</span>
+  </a>
+</body>
+</html>

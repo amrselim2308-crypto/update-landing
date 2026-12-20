@@ -1,0 +1,63 @@
+name: Mihwar CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: corepack enable
+      - run: corepack prepare pnpm@10.18.0 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - run: pnpm test
+      - run: pnpm build
+      - name: Prepare and verify Vercel assets
+        run: |
+          node scripts/prepare-vercel-assets.mjs
+          test -f public/vercel-runtime/index.html
+          test -f public/previews/mihwar_command_hub.html
+          test ! -f public/index.html
+      - name: Validate Vercel configuration
+        run: node --input-type=module -e "import fs from 'node:fs'; const c = JSON.parse(fs.readFileSync('vercel.json', 'utf8')); if (c.framework !== 'express' || !c.functions?.['server.ts']?.includeFiles) process.exit(1)"
+      - name: Audit production dependencies
+        run: pnpm audit --prod --audit-level high
+      - run: pnpm preflight
+        env:
+          MIHWAR_CI_ONLY: "true"
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  paymob-config:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/paymob-config-preflight.mjs
+        env:
+          PAYMOB_SECRET_KEY: ${{ secrets.PAYMOB_SECRET_KEY }}
+          PAYMOB_PUBLIC_KEY: ${{ secrets.PAYMOB_PUBLIC_KEY }}
+          PAYMOB_HMAC_SECRET: ${{ secrets.PAYMOB_HMAC_SECRET }}
+          PAYMOB_INTEGRATION_ID: ${{ secrets.PAYMOB_INTEGRATION_ID }}
+          PAYMOB_BASE_URL: https://accept.paymob.com
+          PAYMOB_CHECKOUT_BASE_URL: https://eg.checkout.paymob.com/
+          PAYMOB_CURRENCY: EGP
+          PAYMOB_NOTIFICATION_URL: https://mihwar-edu.com/api/payments/paymob/webhook
+          PAYMOB_REDIRECTION_URL: https://mihwar-edu.com/parent?payment=return

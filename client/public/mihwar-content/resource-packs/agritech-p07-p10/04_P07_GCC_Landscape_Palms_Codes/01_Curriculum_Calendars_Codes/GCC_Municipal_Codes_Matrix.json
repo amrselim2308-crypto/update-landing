@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CODE-SA",
+    "countryAndAuthority": "المملكة العربية السعودية — MOMRAH & الهيئة الملكية للرياض (RCRC)",
+    "documentReference": "دليل الرياض للنباتات (Manual of Arriyadh Landscape Plants) + كود الشوارع الحضرية",
+    "nativeFloraMandate": "≥ 60–70% نباتات برية ومحلية (غاف، طلح، سدر، تين بري، تيكوما) ومنع التوسع بالمسطحات المستهلكة للماء.",
+    "clearancesAndUtilityRules": "رصيف مشاة حر ≥ 1.8م، خلوص رأسي للأغصان ≥ 2.5م (4.5م فوق الطريق)، إبعاد 2.5م عن أعمدة الإنارة، ومثلث رؤية خالٍ عند التقاطعات.",
+    "waterAndSoilMandates": "استبدال التربة الصخرية بتربة زراعية هندسية + حفر تهوية الجذور + اعتماد TSE والغسيل الملحي.",
+    "keyEnforcementNotes": "حظر زراعة الكونوكاربس داخل الأحياء والشوارع؛ الزام حواجز الجذور قرب الكابلات."
+  },
+  {
+    "id": "CODE-AD",
+    "countryAndAuthority": "أبوظبي — دائرة البلديات والنقل (DMT) + نظام استدامة LGRS",
+    "documentReference": "Public Realm Design Manual (PRDM) & Estidama Pearl Rating System",
+    "nativeFloraMandate": "الحد الأقصى للأنواع الأصلية والمتأقلمة؛ خفض استهلاك مياه الري الحضري ضمن ميزانية الماء السنوية لـ Estidama.",
+    "clearancesAndUtilityRules": "فصل ممر المشاة الواضح ≥ 2.0م، تباعد الأشجار 6–10م مع احترام حرم خدمات ADDC/اتصالات ومرافق التبريد.",
+    "waterAndSoilMandates": "مهاّد عضوي/حصوي بسماكة 75 مم، حساسات مطر/رطوبة، واستخدام مياه TSE بدرجة عالية النقاء.",
+    "keyEnforcementNotes": "أي تجاوز لميزانية المياه السنوية لكل متر مربع يُوقف شهادة الاعتماد البلدي (Pearl Rating)."
+  },
+  {
+    "id": "CODE-DXB",
+    "countryAndAuthority": "دبي — بلدية دبي (إدارة الحدائق والزراعة التجميلية)",
+    "documentReference": "Dubai Municipality Horticulture Design & Palm Maintenance Guidelines",
+    "nativeFloraMandate": "توازن بين النخيل في الجزر المحورية وأشجار الظل المحلية والمزهرة قليلة الماء (غاف، سدر، تيكوما).",
+    "clearancesAndUtilityRules": "تقليم فوري للأغصان الحاجبة للوحات المرورية، إزالة عذوق/بلح النخيل المتساقط فوق الممرات، وفصل شبكة TSE البنفسجية.",
+    "waterAndSoilMandates": "عدادات تدفق رئيسية بالمحابس وحصر أوقات الري بالليل منعًا للرطوبة والهدر في الجو الساحلي.",
+    "keyEnforcementNotes": "التزام صارم ببروتوكول سوسة النخيل (RPW) وبلاغ فوري على أي نخلة مصابة."
+  },
+  {
+    "id": "CODE-QA",
+    "countryAndAuthority": "دولة قطر — هيئة الأشغال العامة (أشغال Ashghal)",
+    "documentReference": "Ashghal Beautification & Road Corridor Landscape Specifications",
+    "nativeFloraMandate": "تركيز على الأشجار البرية والصحراوية المظللة لممرات المشاة لتقليل جزيرة الحرارة الحضرية.",
+    "clearancesAndUtilityRules": "قرار صارم بحظر زراعة الكونوكاربس قرب الصرف والكهرباء؛ ارتفاع الشجيرات عند الدوارات ≤ 60 سم؛ خلوص 2.5م حول الإنارة.",
+    "waterAndSoilMandates": "تصميم خنادق وحواجز جذور محكمة + شبكة ري تحت سطحية (Subsurface Drip) وتطبيق صارم لإعادة استخدام TSE.",
+    "keyEnforcementNotes": "إعادة تقييم أي مشروع قائم يحتوي على كونوكاربس فوق خطوط الخدمات واستبداله."
+  },
+  {
+    "id": "CODE-KWBH",
+    "countryAndAuthority": "الكويت (البلدية / EPA) & مملكة البحرين (شؤون البلديات)",
+    "documentReference": "دليل التشجير ومكافحة التصحر & اشتراطات تجميل الطرق الساحلية",
+    "nativeFloraMandate": "الاعتماد على الغاف، الأثل، السدر، العرفج، الرمث في مصدات الرياح وتحمل الملوحة الساحلية الشديدة (6000–12000 ppm).",
+    "clearancesAndUtilityRules": "تكثيف أحزمة مصدات الرياح على حدود المعسكرات والمطارات ومنع حجب رؤية الجزر الوسطية بالبحرين.",
+    "waterAndSoilMandates": "استخدام الصرف المغطى أسفل أحواض الأشجار بالترب السبخية الساحلية لمنع ارتفاع منسوب الماء المالح.",
+    "keyEnforcementNotes": "منع الأصناف ذات الجذور السطحية المرفعة للأرصفة الخرسانية."
+  }
+]

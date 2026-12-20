@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>مِحور | فواقد الاحتكاك في خطوط المياه والري</title>
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{font-family:system-ui,-apple-system,sans-serif;background:#f5f8f6;color:#102b2a;max-width:920px;margin:24px auto;padding:0 18px;line-height:1.85}.meta{color:#58736e;font-size:13px;margin-bottom:8px}h1{font-size:clamp(22px,4vw,32px);line-height:1.4;margin:8px 0 18px}h2{font-size:19px;margin:0 0 10px}.card{background:#fff;border:1px solid #dce8e2;border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 3px 12px #102b2a08}.formula{background:#edf5f1;border:1px solid #c9ded4;border-radius:10px;padding:14px;font-family:ui-monospace,monospace;font-size:16px;font-weight:700;text-align:center;direction:ltr;overflow-wrap:anywhere}.box{background:#f7faf8;border:1px solid #e0ebe5;border-radius:10px;padding:12px;margin:10px 0}.muted{color:#58736e;font-size:13px}.note{background:#fff8e8;border:1px solid #f0dfb5;border-radius:10px;padding:12px;color:#604b1f;font-size:13px}a{color:#087b78;text-decoration:none;font-weight:700}li{margin:6px 0}
+</style></head>
+<body>
+<p><a href="/catalog/imported?tab=labs">← العودة إلى مختبرات مِحور</a></p>
+<div class="meta">مِحور · الهندسة المدنية · هندسة الري · ميكانيكا الموائع · هيدروليكا المواسير</div>
+<h1>لماذا يزداد فقد الضغط في خط الري عند تقليل قطر الماسورة؟</h1>
+<div class="card">
+<h2>١. المشهد من الواقع</h2>
+<p>عند مرور تصرف مائي داخل ماسورة طويلة، ينخفض خط الانحدار الهيدروليكي (HGL) تدريجياً بسبب احتكاك المياه بجدار الماسورة والاضطرابات داخل الجريان. ويزداد الفقد عند تضييق القطر أو استخدام مواسير ذات خشونة داخلية أكبر.</p>
+<p><strong>سؤال الاستكشاف:</strong> تخيل ثبات التصرف Q مع تقليل قطر الماسورة D إلى النصف. كيف تتغير السرعة وفواقد الاحتكاك؟ وما أثر خشونة الماسورة على الضغط المتبقي؟</p>
+</div>
+<div class="card">
+<h2>٢. معادلة دارسي–فايسباخ</h2>
+<div class="formula">h<sub>f</sub> = f × (L / D) × (v² / 2g)</div>
+<p>حيث:</p><ul><li><strong>h<sub>f</sub>:</strong> فاقد الحمل بسبب الاحتكاك (متر).</li><li><strong>f:</strong> معامل احتكاك دارسي، ويتأثر برقم رينولدز والخشونة النسبية.</li><li><strong>L:</strong> طول الماسورة، و<strong>D:</strong> قطرها الداخلي.</li><li><strong>v:</strong> متوسط سرعة المياه، و<strong>g:</strong> عجلة الجاذبية.</li></ul>
+<div class="box"><strong>عند ثبات التصرف Q:</strong> السرعة تتناسب عكسياً مع مربع القطر، أي إن تقليل القطر إلى النصف يرفع السرعة إلى أربعة أمثالها. وإذا افترضنا ثبات معامل الاحتكاك f تقريباً، فإن فاقد الاحتكاك يرتفع نظرياً إلى نحو 32 ضعفاً.</div>
+<div class="note">تنبيه هندسي: علاقة h<sub>f</sub> ∝ Q²/D⁵ تقريب تقريبي مشروط بثبات f. في التصميم الفعلي قد يتغير معامل الاحتكاك مع رقم رينولدز والخشونة النسبية؛ لذلك يجب حساب f وفق حالة الجريان ومادة الماسورة، لا اعتماد 32 ضعفاً كقاعدة مطلقة.</div>
+</div>
+<div class="card">
+<h2>٣. ماذا يحدث عند تغيير مادة الماسورة؟</h2>
+<ul><li>السطح الداخلي الأكثر نعومة يقلل عادةً معامل الاحتكاك مقارنة بسطح متآكل أو خشن، عند ظروف تشغيل متقاربة.</li><li>زيادة الخشونة النسبية ε/D قد ترفع معامل الاحتكاك، خصوصاً في نطاق الجريان المضطرب.</li><li>الفواقد الموضعية عند الأكواع والصمامات والمداخل والمخارج تضاف إلى فواقد الاحتكاك على طول الماسورة.</li></ul>
+<p class="muted">في شبكة الري، لا يكفي فحص قطر الخط وحده؛ راجع التصرف، السرعة، أطوال المواسير، الخشونة، الفواقد الموضعية، والضغط المطلوب عند نقاط الخدمة.</p>
+</div>
+<div class="card">
+<h2>٤. سؤال مراجعة</h2>
+<p><strong>خط ري ينقل تصرفاً ثابتاً Q. إذا انخفض قطر الماسورة إلى النصف مع افتراض ثبات معامل الاحتكاك f، فما نسبة فاقد الاحتكاك الجديد إلى القديم؟</strong></p>
+<ol><li>مرتان</li><li>أربع مرات</li><li>16 مرة</li><li><strong>32 مرة — وفق افتراض ثبات f</strong></li></ol>
+<p class="muted">التفسير: السرعة تزيد 4 مرات، فيزيد مربع السرعة 16 مرة، كما يتضاعف العامل L/D مرتين؛ فيكون الأثر النظري 16 × 2 = 32.</p>
+</div>
+<p class="muted">مادة تعليمية للمراجعة والفهم. لا تُستخدم وحدها لاعتماد تصميم شبكة أو اختيار مضخة أو إصدار مخططات تنفيذية.</p>
+</body></html>

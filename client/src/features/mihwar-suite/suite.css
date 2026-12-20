@@ -1,0 +1,299 @@
+/* MIHWAR suite styles (merged from the standalone app). Tailwind is already loaded by the platform. */
+@custom-variant dark (&:where(.dark, .dark *));
+:root{--font-serif:"Amiri",Georgia,"Times New Roman",serif;--font-suite:"Cairo","IBM Plex Sans Arabic",system-ui,sans-serif}
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-suite);
+}
+
+/* Serene Maldives sand & light sea-mist archival reading surface */
+.aged-paper-surface {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(226, 246, 247, 0.45) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(242, 232, 213, 0.35) 0%, transparent 65%);
+  box-shadow:
+    inset 0 0 36px rgba(11, 110, 122, 0.03),
+    0 14px 34px -18px rgba(11, 79, 90, 0.12),
+    0 4px 12px -4px rgba(11, 79, 90, 0.06);
+}
+
+.dark .aged-paper-surface {
+  background-color: #0E2027;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(76, 201, 208, 0.06) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(200, 168, 120, 0.05) 0%, transparent 65%);
+  box-shadow:
+    inset 0 0 42px rgba(0, 0, 0, 0.35),
+    0 20px 42px -18px rgba(0, 0, 0, 0.55);
+}
+
+.aged-cover-surface {
+  background-color: #FFFDF8;
+  background-image:
+    linear-gradient(155deg, rgba(226, 246, 247, 0.55) 0%, rgba(255, 253, 248, 0.92) 48%, rgba(246, 237, 222, 0.65) 100%);
+  box-shadow:
+    inset 0 0 48px rgba(11, 110, 122, 0.05),
+    0 20px 48px -18px rgba(8, 79, 90, 0.18),
+    0 6px 16px -6px rgba(8, 79, 90, 0.08);
+}
+
+.dark .aged-cover-surface {
+  background-color: #0E2229;
+  background-image:
+    linear-gradient(155deg, rgba(20, 88, 99, 0.35) 0%, rgba(12, 29, 36, 0.94) 52%, rgba(58, 48, 32, 0.25) 100%);
+  box-shadow:
+    inset 0 0 56px rgba(0, 0, 0, 0.45),
+    0 24px 52px -18px rgba(0, 0, 0, 0.65);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-full {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  .aged-paper-surface,
+  .aged-cover-surface {
+    box-shadow: none !important;
+    background-image: none !important;
+    background-color: #FFFFFF !important;
+  }
+
+  article,
+  section {
+    break-inside: avoid-page;
+  }
+}
+
+/* MIHWAR working-knowledge visual system: technical, agricultural, and field-oriented. */
+.mihwar-ecosystem {
+  --mihwar-field-bg: #071825;
+  --mihwar-field-panel: #0d2634;
+  --mihwar-field-panel-2: #123548;
+  --mihwar-field-line: rgba(118, 194, 194, 0.22);
+  --mihwar-field-cyan: #63c9c4;
+  --mihwar-field-green: #86b54b;
+  --mihwar-field-gold: #d2ad67;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 82% 8%, rgba(99, 201, 196, 0.12), transparent 24rem),
+    linear-gradient(155deg, #071825 0%, #0a1d2b 55%, #08151f 100%) !important;
+  color: #eef6f8;
+  font-family: "Cairo", "IBM Plex Sans Arabic", system-ui, sans-serif;
+}
+
+.mihwar-ecosystem [class*="bg-[#FAF"] ,
+.mihwar-ecosystem [class*="bg-white"] {
+  background-color: rgba(13, 38, 52, 0.96) !important;
+  color: #eef6f8;
+}
+
+.mihwar-ecosystem [class*="bg-[#F"] ,
+.mihwar-ecosystem [class*="dark:bg-[#"] {
+  border-color: var(--mihwar-field-line) !important;
+}
+
+.mihwar-ecosystem header {
+  background: rgba(7, 24, 37, 0.94) !important;
+  border-color: var(--mihwar-field-line) !important;
+  backdrop-filter: blur(18px);
+}
+
+.mihwar-ecosystem header [class*="text-[#084F5A"]:not(.mihwar-pwa-install-btn),
+.mihwar-ecosystem h1,
+.mihwar-ecosystem h2,
+.mihwar-ecosystem h3,
+.mihwar-ecosystem h4 {
+  color: #f4f9f9 !important;
+}
+
+.mihwar-ecosystem .mihwar-pwa-install-btn {
+  background-color: #12363F !important;
+  border-color: #56C8CE !important;
+  color: #E5F7F8 !important;
+}
+
+.mihwar-ecosystem .mihwar-pwa-install-btn:hover {
+  background-color: #17444F !important;
+  color: #FFFFFF !important;
+}
+
+html:not(.dark) .mihwar-ecosystem .mihwar-pwa-install-btn {
+  background-color: #084F5A !important;
+  border-color: #0B6E7A !important;
+  color: #FFFFFF !important;
+}
+
+.mihwar-ecosystem p,
+.mihwar-ecosystem [class*="text-[#173038"],
+.mihwar-ecosystem [class*="text-[#23424A"],
+.mihwar-ecosystem [class*="text-[#35565E"],
+.mihwar-ecosystem [class*="text-[#274F57"],
+.mihwar-ecosystem [class*="text-[#4C6D75"] {
+  color: #b9ccd1 !important;
+}
+
+.mihwar-ecosystem [class*="border-[#"] ,
+.mihwar-ecosystem [class*="border-b"] ,
+.mihwar-ecosystem [class*="divide-[#"] {
+  border-color: var(--mihwar-field-line) !important;
+}
+
+.mihwar-ecosystem [class*="rounded"] {
+  border-radius: 14px;
+}
+
+.mihwar-ecosystem [class*="bg-[#0B6E7A"],
+.mihwar-ecosystem [class*="from-[#0B6E7A"],
+.mihwar-ecosystem [class*="to-[#178E99"] {
+  background: linear-gradient(135deg, #1a6f67, #2c8c84) !important;
+  border-color: rgba(99, 201, 196, 0.38) !important;
+}
+
+.mihwar-ecosystem [class*="text-[#0B6E7A"],
+.mihwar-ecosystem [class*="text-[#56C8CE"],
+.mihwar-ecosystem [class*="text-[#047857"] {
+  color: var(--mihwar-field-cyan) !important;
+}
+
+.mihwar-ecosystem [class*="bg-[#059669"],
+.mihwar-ecosystem [class*="bg-[#10B981"] {
+  background: #668f3c !important;
+}
+
+.mihwar-ecosystem [class*="bg-[#FAF6EC"],
+.mihwar-ecosystem [class*="bg-[#F4ECE0"],
+.mihwar-ecosystem [class*="bg-[#FAF4E8"] {
+  background: rgba(210, 173, 103, 0.09) !important;
+  border-color: rgba(210, 173, 103, 0.24) !important;
+}
+
+.mihwar-ecosystem button,
+.mihwar-ecosystem a {
+  transition: border-color 180ms ease, background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.mihwar-ecosystem button:not(:disabled):hover,
+.mihwar-ecosystem a:hover {
+  border-color: rgba(99, 201, 196, 0.52) !important;
+}
+
+.mihwar-ecosystem .content-lock,
+.mihwar-ecosystem .content-lock.compact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(210, 173, 103, 0.32);
+  border-radius: 10px;
+  background: rgba(210, 173, 103, 0.08);
+  color: #e8d7b3;
+}
+
+.mihwar-ecosystem .content-lock-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(210, 173, 103, 0.14);
+  color: #d2ad67;
+}
+
+.mihwar-ecosystem .content-lock strong {
+  color: #f1dfb9 !important;
+  font-size: 12px;
+}
+
+.mihwar-ecosystem .content-lock p {
+  margin: 3px 0 0;
+  color: #cbbfA7 !important;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.mihwar-ecosystem .content-lock.compact {
+  align-items: center;
+  width: auto;
+  padding: 6px 8px;
+  margin: 0;
+}
+
+
+/* Warm the reading surfaces to match Mihwar's platform beige. */
+.mihwar-ecosystem .aged-paper-surface {
+  background-color: #D9CAA9;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(11, 110, 122, 0.035) 0%, transparent 65%),
+    radial-gradient(ellipse at 50% 100%, rgba(200, 178, 141, 0.18) 0%, transparent 65%);
+}
+.mihwar-ecosystem .aged-cover-surface {
+  background-color: #C8B28D;
+  background-image:
+    linear-gradient(155deg, rgba(217, 202, 169, 0.7) 0%, rgba(200, 178, 141, 0.96) 48%, rgba(185, 162, 125, 0.72) 100%);
+}
+html:not(.dark) .mihwar-ecosystem [class*="bg-white"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F3F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#F4F8F8"],
+html:not(.dark) .mihwar-ecosystem [class*="bg-[#FAF7F0"] {
+  background-color: #D9CAA9 !important;
+  color: #203A35 !important;
+}
+html:not(.dark) .mihwar-ecosystem [class*="from-[#FFFFFF"],
+html:not(.dark) .mihwar-ecosystem [class*="to-[#FFFFFF"] {
+  background-image: linear-gradient(135deg, #C8B28D, #D9CAA9) !important;
+}
+/* Ensure amber/pill/white-background action buttons keep high-contrast dark text in light mode. */
+html:not(.dark) .mihwar-ecosystem button[class*="bg-[#FEF3C7]"],
+html:not(.dark) .mihwar-ecosystem a[class*="bg-[#FEF3C7]"] {
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
+  border-color: #D97706 !important;
+}
+html:not(.dark) .mihwar-ecosystem .mihwar-marketplace-hero button[class*="bg-white"],
+html:not(.dark) .mihwar-ecosystem .mihwar-marketplace-hero a[class*="bg-white"] {
+  background-color: #FFFDF8 !important;
+  color: #084F5A !important;
+}
+/* Ensure dark-gradient / solid-teal buttons inside ecosystem keep crisp white text. */
+.mihwar-ecosystem :is(button, a)[class*="bg-[#059669"],
+.mihwar-ecosystem :is(button, a)[class*="bg-[#084F5A"],
+.mihwar-ecosystem :is(button, a)[class*="from-[#0B6E7A"] {
+  color: #FFFFFF !important;
+}
+/* Light (beige) theme: the forced light text above was written for dark panels.
+   On beige surfaces use dark ink, but leave the dark header and dark/teal panels alone. */
+html:not(.dark) .mihwar-ecosystem :is(h1, h2, h3, h4):not(header *):not(:is([class^="bg-[#0"], [class*=" bg-[#0"], [class^="from-[#0"], [class*=" from-[#0"]) *) {
+  color: #12363E !important;
+}
+html:not(.dark) .mihwar-ecosystem :is(p, [class*="text-[#173038"], [class*="text-[#23424A"], [class*="text-[#35565E"], [class*="text-[#274F57"], [class*="text-[#4C6D75"], [class*="text-[#1D4B54"]):not(header *):not(:is([class^="bg-[#0"], [class*=" bg-[#0"], [class^="from-[#0"], [class*=" from-[#0"]) *) {
+  color: #2F4A50 !important;
+}
+
+@media print {
+  .mihwar-ecosystem .aged-paper-surface,
+  .mihwar-ecosystem .aged-cover-surface {
+    background-color: #FFFFFF !important;
+    background-image: none !important;
+  }
+}

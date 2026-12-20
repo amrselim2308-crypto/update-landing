@@ -1,0 +1,33 @@
+============================================================
+02. سيدنا نوح عليه السلام — فُلك اليقين في وجه الطوفان
+ألف سنةٍ إلا خمسين عامًا من الصبر، وبناء السفينة وسط الصحراء حتى استوت على الجودي
+التصنيف: أول أولي العزم من الرسل
+============================================================
+
+--- النص الصوتي الكامل المتصل (للفيديو الواحد) ---
+تسعمائةٍ وخمسين عامًا وهو يدعو قومه ليلًا ونهارًا… لا يملّ من النصح، ولا ييأس من قسوة القلوب.
+وحين جاء الأمر الإلهي، بدأ يغرس الألواح الخشبية في قلب الصحراء الجافة يقينًا بوعد الله، والساخرون يمرون ولا يبصرون.
+فانفتحت أبواب السماء، وفارت الأرض عيونًا، ومضت الفُلك تشقّ أمواجًا كالجبال حتى هدأ الماء واستوت على الجودي وغصنُ السلام يبدأ حياةً جديدة.
+
+--- الوصف البصري للمشهد الجامع ---
+لقطة متصلة تبدأ من لوح خشب الأرز وأدوات النجارة في تراب الصحراء القاحلة، ثم ترتفع نحو فُلكٍ ضخم متين يشقّ سكون السحب الرمادية والضباب فوق قمم الجبال مع انحسار المياه، وفي المقدمة غصن زيتون أخضر يستقر على خشب السفينة تحت شمس الصباح.
+
+--- البرومبت الجامع (3D CGI · EN) ---
+Monumental continuous 3D CGI vista of a massive ancient cedar-wood ark resting peacefully atop misty mountain ridges as warm golden sunlight breaks through clearing storm clouds over vast receding slate-blue waters, with a green olive branch on a weathered wooden beam in the foreground and strictly no human faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+--- تفصيل المشاهد المتسلسلة ---
+
+[المشهد 01] الخشب في الصحراء القاحلة (ظهيرة مشمسة مغبرة)
+التعليق الصوتي: «في أرضٍ لا بحر فيها… بدأ يصنع سفينة النجاة لأن وعد الله أصدق من الواقع.»
+الوصف البصري: أخشاب أرز ضخمة ومسامير حديدية قديمة فوق رمل جاف، مع ظلّ يدين تعملان بثبات دون إظهار وجه.
+Prompt (EN): Low-angle close 3D CGI shot of massive weathered cedar planks and rustic iron nails on dry desert sand, calm weathered hands fitting wooden joints, no faces visible. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+[المشهد 02] الموج كالجبال (عاصفة غائمة ووميض نور)
+التعليق الصوتي: «تلاطمت الأمواج كالجبال… وبقيت السفينة في حفظ من قال لها: بِسْمِ اللَّهِ مَجْرَاهَا وَمُرْسَاهَا.»
+الوصف البصري: السفينة الخشبية الضخمة تمخر أمواجًا داكنة هائلة وسط أمطارٍ وضباب بينما يتسلل شعاع نور من الغيم.
+Prompt (EN): Wide dramatic 3D CGI ocean storm scene, a giant ancient wooden ark sailing steadily through mountain-high slate-blue waves under heavy clouds pierced by one warm golden sunbeam, no faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+[المشهد 03] الاستواء على الجودي وغصن الزيتون (شروق هادئ بعد المطر)
+التعليق الصوتي: «انحسر الطوفان، واستوت الفُلك على الجودي… ليبدأ على الأرض عهدٌ جديد من الإيمان والعمل.»
+الوصف البصري: اللوحة الرئيسة: الفُلك مستقر بسلام فوق قمم الجبال وسط الضباب وانحسار المياه وغصن زيتون أخضر في المقدمة.
+Prompt (EN): Monumental 3D CGI shot of the massive weathered cedar-wood ark resting atop misty mountain ridges as warm sunrise light clears storm clouds, olive branch resting on foreground timber, no faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.

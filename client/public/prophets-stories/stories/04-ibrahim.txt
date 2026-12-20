@@ -1,0 +1,33 @@
+============================================================
+04. سيدنا إبراهيم عليه السلام — خليل الله وباني البيت العتيق
+من تأمل النجوم والقمر، إلى «يَا نَارُ كُونِي بَرْدًا وَسَلَامًا»، وبناء الكعبة في وادٍ غير ذي زرع
+التصنيف: أبو الأنبياء وخليل الرحمن
+============================================================
+
+--- النص الصوتي الكامل المتصل (للفيديو الواحد) ---
+رفع بصره إلى السماء باحثًا عن اليقين… فلما أفلت الكواكب والقمر والشمس، أعلن بقلبٍ صافٍ: إني وجّهت وجهي للذي فطر السماوات والأرض.
+ولمّا أُلقي في النار ليُكسر يقينه، صار الجحيم حوله بردًا وسلامًا لأن الله كان معه.
+ثم سار إلى وادٍ غير ذي زرع، ورفع القواعد من البيت العتيق، ليبقى دعاء الخليل حيًّا في أفئدة الناس إلى يوم الدين.
+
+--- الوصف البصري للمشهد الجامع ---
+من ليلٍ مرصّع بالنجوم فوق الصحراء، إلى رمادٍ دافئ يتحول فيه وهج الجمر إلى نسيم سلام، ثم يشرق ضوء العصر الذهبي فوق البناء الحجري المكعّب البسيط في وادي مكة المحاط بالجبال الصخرية وأدوات البناء الحجرية في هدوءٍ خاشع.
+
+--- البرومبت الجامع (3D CGI · EN) ---
+Serene 3D CGI scene of an ancient simple cubic stone sanctuary in a quiet sunlit desert valley surrounded by rugged sandstone hills at golden hour, warm volumetric sunbeams and simple mason tools beside carved stones, strictly no human faces visible. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+--- تفصيل المشاهد المتسلسلة ---
+
+[المشهد 01] تأمل النجوم والقمر (ليل صحراوي صافٍ)
+التعليق الصوتي: «العقلُ الحيّ لا يكتفي بما وجد عليه آباءه… بل يبحث عن الذي لا يغيب أبدًا.»
+الوصف البصري: سماء صحراوية صافية متلألئة بالنجوم وهلال خافت يغيب خلف تلال صخرية داكنة دون إظهار وجه.
+Prompt (EN): Wide night desert horizon under crystal-clear starry sky as a faint crescent moon sets behind dark sandstone ridges, solitary distant silhouette seen strictly from behind, zero faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+[المشهد 02] بردًا وسلامًا (توهّج عنبري هادئ)
+التعليق الصوتي: «إذا أذن الله بالنجاة… انقلب اللهيبُ المُحرق إلى روضةٍ من بردٍ وسلام.»
+الوصف البصري: جمرات دافئة هادئة تتحول حولها الريح إلى ضوء عنبري ساكن وبراعم خضراء صغيرة تنبت عند حافة الرماد.
+Prompt (EN): Soft glowing amber embers fading peacefully into gentle warm golden mist while tender green desert sprouts emerge untouched beside cool stone, serene miracle mood, no faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.
+
+[المشهد 03] رفع القواعد من البيت (أصيل ذهبي في الوادي)
+التعليق الصوتي: «في وادٍ لا زرع فيه ولا ماء… ارتفع البيت الحرام من حجرٍ متواضع ودعوةٍ تسع العالمين.»
+الوصف البصري: البناء الحجري البسيط في وادي الصحراء الصخري تحت أشعة شمس الأصيل وأدوات البناء الحجرية بجانبه.
+Prompt (EN): Ancient simple cubic stone sanctuary in a quiet sunlit desert valley surrounded by rugged sandstone hills at golden hour, warm volumetric sunbeams and mason tools, zero faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic sandstone, linen, wood and water textures, muted ochre and amber earthy palette, deeply reverent mood, no faces or facial features of prophets visible, 9:16 vertical framing, no cartoonish exaggeration.

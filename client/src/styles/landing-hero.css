@@ -1,0 +1,582 @@
+/* MIHWAR landing hero v2 — flow layout (no absolutely-positioned cards),
+   5-path picker + bottom features bar. Scoped to .mihwar-landing-v2 so it
+   only affects the home page hero. Loaded from pages/Home.tsx. */
+
+/* Use the Arabic web fonts already loaded by client/index.html. */
+/* Hero background: glowing Earth photo + dark gradient overlay for legibility */
+.mihwar-landing-hero.mihwar-landing-v2 {
+  min-height: 0;
+  background-color: #020B16;
+  background-image:
+    linear-gradient(180deg, rgba(2,11,22,0.30) 0%, rgba(2,11,22,0.14) 38%, rgba(2,11,22,0.40) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 28%, rgba(2,11,22,0.18), rgba(2,11,22,0) 100%),
+    url("/images/mihwar-hero-earth.jpg");
+  background-image:
+    linear-gradient(180deg, rgba(2,11,22,0.30) 0%, rgba(2,11,22,0.14) 38%, rgba(2,11,22,0.40) 100%),
+    radial-gradient(ellipse 60% 40% at 50% 28%, rgba(2,11,22,0.18), rgba(2,11,22,0) 100%),
+    image-set(url("/images/mihwar-hero-earth.webp") type("image/webp"), url("/images/mihwar-hero-earth.jpg") type("image/jpeg"));
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+/* the old CSS-drawn earth/orbits are replaced by the photo */
+.mihwar-landing-v2 .mihwar-hero-grid,
+.mihwar-landing-v2 .mihwar-orbital,
+.mihwar-landing-v2 .mihwar-earth-horizon {
+  display: none;
+}
+
+.mihwar-landing-v2.mihwar-landing-hero::before {
+  display: none;
+}
+
+.mihwar-landing-v2 .mihwar-hero-content {
+  min-height: 0;
+  padding: 80px 32px 72px;
+}
+
+.mihwar-landing-v2 .mihwar-hero-title {
+  max-width: 1100px;
+  margin: 22px 0 10px;
+  font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  font-size: clamp(44px, 7.4vw, 112px);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: 0; /* negative tracking breaks Arabic letter joins */
+  color: #FBFDFF;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.25), 0 10px 34px rgba(0,8,20,0.7), 0 0 60px rgba(24,200,232,0.18);
+}
+
+.mihwar-landing-v2 .mihwar-hero-lead {
+  max-width: 920px;
+  font-family: "IBM Plex Sans Arabic", "Cairo", sans-serif;
+  font-weight: 500;
+  font-size: clamp(15px, 2.1vw, 26px);
+  line-height: 1.8;
+  color: rgba(240,247,252,0.93);
+  text-shadow: 0 3px 18px rgba(0,8,20,0.8);
+}
+
+/* ---------- Path picker ---------- */
+.mihwar-paths {
+  width: min(1120px, 100%);
+  margin-top: 44px;
+}
+
+.mihwar-paths-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  color: #B8C9DA;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.mihwar-paths-head::before,
+.mihwar-paths-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(24,200,232,0.34), transparent);
+}
+
+.mihwar-paths-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mihwar-path {
+  position: relative;
+  min-width: 0;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px 16px;
+  overflow: hidden;
+  border: 1px solid rgba(24,200,232,0.28);
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.01) 38%),
+    linear-gradient(160deg, rgba(14,58,98,0.86), rgba(7,28,48,0.92));
+  color: #F5F8FC;
+  text-align: center;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.1),
+    0 18px 40px rgba(2,12,22,0.36);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.mihwar-path::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #12B6B8, transparent);
+}
+
+.mihwar-path[data-tone="green"]::before {
+  background: linear-gradient(90deg, transparent, #547A65, #12B6B8, transparent);
+}
+
+.mihwar-path[data-tone="gold"]::before {
+  background: linear-gradient(90deg, transparent, #C5A56A, transparent);
+}
+
+.mihwar-path:hover,
+.mihwar-path:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(24,200,232,0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.14),
+    0 22px 46px rgba(2,12,22,0.44);
+}
+
+.mihwar-path:focus-visible {
+  outline: 2px solid #18C8E8;
+  outline-offset: 3px;
+}
+
+.mihwar-path .mihwar-glass-icon {
+  width: 58px;
+  height: 58px;
+  flex: none;
+  border-radius: 17px;
+}
+
+.mihwar-path-status {
+  min-height: 22px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.mihwar-path-status:empty {
+  visibility: hidden;
+}
+
+.mihwar-path-status[data-state="ok"] {
+  color: #A7F3D0;
+  border-color: rgba(52,211,153,0.4);
+  background: rgba(16,185,129,0.14);
+}
+
+.mihwar-path-status[data-state="soon"],
+.mihwar-path-status[data-state="growing"] {
+  color: #F2DFA6;
+  border-color: rgba(230,195,106,0.4);
+  background: rgba(230,195,106,0.1);
+}
+
+.mihwar-path-status[data-state="preview"] {
+  color: #8FECF6;
+  border-color: rgba(24,200,232,0.4);
+  background: rgba(24,200,232,0.1);
+}
+
+.mihwar-path-title {
+  margin: 4px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #F5F8FC;
+}
+
+.mihwar-path-desc {
+  margin: 0;
+  color: #AEC3CC;
+  font-size: 11.5px;
+  line-height: 1.7;
+}
+
+.mihwar-path-go {
+  margin-top: auto;
+  padding-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #8FECF6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* ---------- Bottom features bar ---------- */
+.mihwar-features {
+  width: min(1120px, 100%);
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;                       /* the gap shows the divider colour */
+  overflow: hidden;
+  border: 1px solid rgba(24,200,232,0.22);
+  border-radius: 18px;
+  background: rgba(24,200,232,0.18);
+  box-shadow: 0 18px 44px rgba(2,12,22,0.34);
+}
+
+.mihwar-feature {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 14px;
+  background: rgba(6,26,51,0.92);
+  text-align: start;
+}
+
+.mihwar-feature .mihwar-glass-icon {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: 12px;
+}
+
+.mihwar-feature strong {
+  display: block;
+  color: #F5F8FC;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.mihwar-feature span.mihwar-feature-text {
+  display: block;
+  margin-top: 2px;
+  color: #AEC3CC;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 1000px) {
+  .mihwar-landing-v2 .mihwar-hero-content {
+    padding: 56px 24px 64px;
+  }
+
+  .mihwar-paths-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .mihwar-path {
+    grid-column: span 2;
+    min-height: 196px;
+  }
+
+  .mihwar-path:nth-child(4) { grid-column: 2 / span 2; }
+  .mihwar-path:nth-child(5) { grid-column: 4 / span 2; }
+
+  .mihwar-features {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 600px) {
+  .mihwar-landing-v2 .mihwar-hero-content {
+    padding: 40px 14px 56px;
+  }
+
+  .mihwar-paths {
+    margin-top: 32px;
+  }
+
+  .mihwar-paths-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mihwar-path,
+  .mihwar-path:nth-child(4),
+  .mihwar-path:nth-child(5) {
+    grid-column: auto;
+    min-height: 186px;
+    padding: 20px 10px 14px;
+  }
+
+  .mihwar-path:nth-child(5) {
+    grid-column: 1 / -1;
+    min-height: 168px;
+  }
+
+  .mihwar-path .mihwar-glass-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .mihwar-path-title { font-size: 14px; }
+  .mihwar-path-desc { font-size: 10.5px; }
+
+  .mihwar-features {
+    grid-template-columns: 1fr;
+    margin-top: 28px;
+  }
+}
+
+/* ---------- AI Engineering Office page ---------- */
+.ai-office-page {
+  color: #F5F8FC;
+  background: linear-gradient(180deg, #071B2D 0%, #09243A 60%, #061722 100%);
+}
+
+.ai-office-hero,
+.ai-office-section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 28px 40px;
+}
+
+.ai-office-hero h1 {
+  margin: 14px 0 12px;
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.2;
+  color: #F5F8FC;
+}
+
+.ai-office-hero p {
+  max-width: 720px;
+  color: #C5D5DF;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.ai-office-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ai-office-badge {
+  padding: 4px 12px;
+  border: 1px solid rgba(24,200,232,0.34);
+  border-radius: 999px;
+  background: rgba(24,200,232,0.1);
+  color: #8FECF6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-office-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ai-office-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid rgba(24,200,232,0.4);
+  border-radius: 12px;
+  background: linear-gradient(135deg, #2F8582, #16445A);
+  color: #F7FFFF;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(12,75,83,0.34);
+}
+
+.ai-office-link {
+  color: #A7F3D0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ai-office-section h2 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  color: #F5F8FC;
+}
+
+.ai-office-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ai-office-card {
+  padding: 18px;
+  border: 1px solid rgba(24,200,232,0.2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(9,40,73,0.82), rgba(7,27,45,0.72));
+  box-shadow: 0 16px 36px rgba(2,12,22,0.24);
+}
+
+.ai-office-card h3 {
+  margin: 10px 0 6px;
+  font-size: 15px;
+  color: #F5F8FC;
+}
+
+.ai-office-card p {
+  margin: 0;
+  color: #AEC3CC;
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.ai-office-note {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid rgba(230,195,106,0.32);
+  border-radius: 14px;
+  background: rgba(230,195,106,0.07);
+  color: #E9DDB6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.ai-office-founder {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  color: #A7F3D0;
+  font-size: 13px;
+}
+
+.ai-office-founder img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(45,212,191,0.4);
+}
+
+.ai-office-founder strong {
+  display: block;
+  color: #F5F8FC;
+}
+
+.ai-office-offer,
+.ai-office-process,
+.ai-office-final-cta {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 40px 28px 72px;
+}
+
+.ai-office-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr);
+  gap: 26px;
+  align-items: stretch;
+}
+
+.ai-office-offer-copy,
+.ai-office-offer-panel,
+.ai-office-process-card {
+  border: 1px solid rgba(24,200,232,0.2);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(9,40,73,0.88), rgba(7,27,45,0.74));
+  box-shadow: 0 16px 36px rgba(2,12,22,0.24);
+}
+
+.ai-office-offer-copy { padding: 28px; }
+.ai-office-offer-copy h2,
+.ai-office-process h2,
+.ai-office-final-cta h2 { margin: 8px 0 12px; color: #F5F8FC; font-size: clamp(24px, 3vw, 34px); line-height: 1.35; }
+.ai-office-offer-copy p { max-width: 680px; margin: 0; color: #C5D5DF; line-height: 1.9; }
+.ai-office-outcomes { display: grid; gap: 10px; margin: 22px 0 24px; padding: 0; list-style: none; }
+.ai-office-outcomes li { display: flex; align-items: flex-start; gap: 9px; color: #D8E9E7; font-size: 13px; line-height: 1.7; }
+.ai-office-outcomes svg { flex: none; margin-top: 3px; color: #6EE7B7; }
+.ai-office-offer-panel { padding: 26px; display: flex; flex-direction: column; justify-content: center; }
+.ai-office-panel-label { color: #8FECF6; font-size: 10px; font-weight: 900; letter-spacing: .16em; }
+.ai-office-offer-panel strong { margin-top: 8px; color: #F5F8FC; font-size: 14px; line-height: 1.75; }
+.ai-office-panel-divider { height: 1px; margin: 20px 0; background: rgba(148,163,184,.18); }
+.ai-office-process { padding-top: 12px; }
+.ai-office-process-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+.ai-office-process-card { position: relative; padding: 20px; }
+.ai-office-process-number { position: absolute; top: 16px; inset-inline-end: 18px; color: rgba(143,236,246,.65); font-size: 11px; font-weight: 900; letter-spacing: .14em; }
+.ai-office-process-card h3 { margin: 12px 0 7px; color: #F5F8FC; font-size: 16px; }
+.ai-office-process-card p { margin: 0; color: #AEC3CC; font-size: 12.5px; line-height: 1.75; }
+.ai-office-final-cta { display: flex; align-items: center; justify-content: space-between; gap: 22px; margin-bottom: 56px; padding-top: 34px; padding-bottom: 34px; border: 1px solid rgba(24,200,232,0.24); border-radius: 18px; background: linear-gradient(110deg, rgba(18,72,80,.76), rgba(9,40,73,.8)); }
+.ai-office-final-cta h2 { max-width: 650px; margin-bottom: 0; }
+
+@media (max-width: 800px) {
+  .ai-office-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-office-offer { grid-template-columns: 1fr; }
+  .ai-office-process-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .ai-office-hero,
+  .ai-office-section,
+  .ai-office-offer,
+  .ai-office-process,
+  .ai-office-final-cta { padding: 48px 16px 28px; }
+  .ai-office-grid { grid-template-columns: 1fr; }
+  .ai-office-final-cta { display: block; margin-inline: 16px; padding: 24px; }
+  .ai-office-final-cta .ai-office-primary { margin-top: 20px; }
+}
+
+
+/* ---------- Learning cycle ("رحلة الفهم") ---------- */
+.mihwar-cycle-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mihwar-cycle-step {
+  position: relative;
+  min-height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 18px 12px;
+  border: 1px solid rgba(24,200,232,0.2);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(9,40,73,0.82), rgba(7,27,45,0.72));
+  color: #F5F8FC;
+  text-align: center;
+  box-shadow: 0 14px 30px rgba(2,12,22,0.24);
+}
+
+.mihwar-cycle-step strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.mihwar-cycle-num {
+  position: absolute;
+  top: 10px;
+  inset-inline-start: 12px;
+  color: rgba(197,165,106,0.8);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.mihwar-cycle-note {
+  margin: 16px 0 0;
+  color: #AEC3CC;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .mihwar-cycle-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mihwar-cycle-step {
+    min-height: 104px;
+  }
+}

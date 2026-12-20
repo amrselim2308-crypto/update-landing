@@ -1,0 +1,80 @@
+/* Experimental planetary home — isolated to the preview branch. */
+.mihwar-planetary-home { background:#050f22; color:#f0f8ff; }
+.mihwar-planetary-hero { position:relative; isolation:isolate; overflow:hidden; min-height:860px; padding:76px 24px 42px; background:radial-gradient(ellipse at 50% 45%,#155268 0%,#0b2b44 40%,#050f22 78%); }
+.mihwar-cosmos-stars { position:absolute; inset:0; z-index:-3; opacity:.85; background-image:radial-gradient(1.5px 1.5px at 8% 16%,#e8ffff 98%,transparent),radial-gradient(2px 2px at 23% 71%,#9ef2e8 98%,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 91% 64%,#c7e2ff 98%,transparent),radial-gradient(2px 2px at 61% 83%,#ffe9b3 98%,transparent),radial-gradient(1px 1px at 42% 31%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 15% 48%,#fff 98%,transparent); background-size:350px 290px; }
+.mihwar-cosmos-nebula { position:absolute; z-index:-2; width:560px; height:560px; border-radius:50%; filter:blur(95px); opacity:.26; pointer-events:none; }
+.mihwar-cosmos-nebula-a { top:8%; left:6%; background:#2dd4bf; }
+.mihwar-cosmos-nebula-b { right:6%; bottom:4%; background:#4f75e8; }
+.mihwar-planetary-intro { position:relative; z-index:3; max-width:780px; margin:0 auto; text-align:center; }
+.mihwar-planetary-kicker { display:inline-flex; align-items:center; gap:9px; padding:8px 15px; border:1px solid rgba(111,236,220,.25); border-radius:999px; background:rgba(9,44,54,.5); color:#83e9dc; font-size:10px; font-weight:800; letter-spacing:.16em; }
+.mihwar-planetary-kicker span { width:7px; height:7px; border-radius:50%; background:#5eead4; box-shadow:0 0 13px #5eead4; }
+.mihwar-planetary-intro h1 { margin:20px 0 8px; color:#f5fbff; font-size:clamp(34px,5vw,60px); line-height:1.2; font-weight:900; letter-spacing:-.045em; }
+.mihwar-planetary-intro p { margin:0; color:#a9c3d1; font-size:clamp(14px,1.8vw,18px); }
+.mihwar-universe-stage { position:relative; width:min(1120px,100%); height:590px; margin:14px auto 0; }
+.mihwar-orbit { position:absolute; top:50%; left:50%; border:1px solid rgba(111,229,220,.19); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; }
+.mihwar-orbit-outer { width:720px; height:410px; box-shadow:0 0 55px rgba(45,212,191,.06),inset 0 0 40px rgba(45,212,191,.025); }
+.mihwar-orbit-inner { width:530px; height:300px; border-color:rgba(145,193,255,.17); transform:translate(-50%,-50%) rotate(-24deg); }
+.mihwar-orbit-tilt { width:790px; height:245px; border-color:rgba(218,190,125,.16); transform:translate(-50%,-50%) rotate(31deg); }
+.mihwar-planet-core { position:absolute; z-index:1; top:50%; left:50%; width:310px; aspect-ratio:1; overflow:hidden; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle at 34% 25%,#a6f4e6 0%,#45b3bd 20%,#1b6b84 46%,#0d3e5b 72%,#061f33 100%); box-shadow:0 0 0 10px rgba(120,240,228,.06),0 0 0 24px rgba(120,240,228,.035),0 0 85px rgba(94,234,212,.42),inset -24px -18px 45px rgba(0,12,24,.45),inset 14px 10px 32px rgba(225,255,250,.42); }
+.mihwar-planet-surface { position:absolute; inset:-5%; border-radius:50%; opacity:.95; background-image:url("/images/mihwar-hero-earth.webp"); background-size:cover; background-position:center 46%; mix-blend-mode:screen; filter:saturate(.95) contrast(1.06) brightness(1.08); }
+.mihwar-planet-atmosphere { position:absolute; inset:-2%; z-index:2; border-radius:50%; border:2px solid rgba(185,255,244,.75); box-shadow:0 0 28px rgba(110,245,225,.5),inset 0 0 38px rgba(110,245,225,.3); pointer-events:none; }
+.mihwar-planet-glint { position:absolute; z-index:3; inset:0; border-radius:50%; background:linear-gradient(120deg,rgba(220,255,250,.25),transparent 28% 65%,rgba(0,0,0,.44)); }
+.mihwar-planet-wordmark { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-shadow:0 2px 18px rgba(0,0,0,.8); }
+.mihwar-planet-wordmark strong { color:white; font-size:40px; font-weight:900; }
+.mihwar-planet-wordmark span { color:#d0f8f1; font-size:8px; letter-spacing:.23em; }
+.mihwar-planet-caption { position:absolute; z-index:2; top:calc(50% + 178px); left:50%; display:flex; align-items:center; gap:10px; transform:translateX(-50%); color:#a7c7d1; font-size:11px; white-space:nowrap; letter-spacing:.04em; }
+.mihwar-planet-caption i { width:28px; height:1px; background:linear-gradient(90deg,transparent,#69e1d2,transparent); }
+.mihwar-world-node { position:absolute; z-index:5; display:flex; align-items:center; gap:12px; width:250px; min-height:88px; padding:13px 15px; border:1px solid rgba(167,232,235,.26); border-radius:19px; color:#f3fbff; text-decoration:none; background:linear-gradient(135deg,rgba(17,58,78,.84),rgba(9,28,48,.84)); box-shadow:0 15px 38px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.12); backdrop-filter:blur(16px); transition:transform .24s,border-color .24s,box-shadow .24s; }
+.mihwar-world-node:hover { transform:translateY(-6px) scale(1.025); border-color:rgba(112,239,223,.7); box-shadow:0 18px 45px rgba(0,0,0,.4),0 0 28px rgba(45,212,191,.15); }
+.mihwar-world-number { position:absolute; top:8px; left:12px; color:rgba(195,228,235,.48); font-size:9px; letter-spacing:.12em; }
+.mihwar-world-icon { display:grid; flex:none; place-items:center; width:47px; height:47px; border-radius:15px; color:#a7f3e9; background:rgba(45,212,191,.12); border:1px solid rgba(94,234,212,.18); }
+.mihwar-world-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; }
+.mihwar-world-copy strong { color:#f2fbff; font-size:14px; font-weight:850; }
+.mihwar-world-copy em { color:#b7d4df; font-size:11px; font-style:normal; }
+.mihwar-world-copy small { color:#6fa6b4; font-size:9px; }
+.mihwar-world-arrow { flex:none; color:#79ded2; opacity:.85; }
+.mihwar-world-school { top:8%; right:4%; }
+.mihwar-world-university { top:8%; left:4%; }
+.mihwar-world-engineering { top:57%; right:0; }
+.mihwar-world-life { top:57%; left:0; }
+.mihwar-world-discovery { top:79%; left:50%; transform:translateX(-50%); }
+.mihwar-world-discovery:hover { transform:translate(-50%,-6px) scale(1.025); }
+.mihwar-planetary-bottom { position:relative; z-index:4; display:flex; flex-direction:column; align-items:center; gap:12px; margin:0 auto; }
+.mihwar-planetary-search { display:flex; align-items:center; gap:12px; width:min(620px,100%); padding:7px 8px 7px 17px; border:1px solid rgba(154,205,213,.2); border-radius:16px; background:rgba(8,24,39,.82); box-shadow:0 12px 35px rgba(0,0,0,.25); }
+.mihwar-planetary-search>svg { flex:none; color:#72dfd2; }
+.mihwar-planetary-search input { flex:1; min-width:0; border:0; outline:0; color:#f2fbff; background:transparent; font:inherit; font-size:12px; }
+.mihwar-planetary-search input::placeholder { color:#7895a5; }
+.mihwar-planetary-search button { display:flex; align-items:center; gap:7px; flex:none; border:0; border-radius:11px; padding:11px 15px; color:#052329; background:linear-gradient(135deg,#8ce8dc,#48bdb4); font:inherit; font-size:12px; font-weight:850; cursor:pointer; }
+.mihwar-planetary-hint { color:#7195a5; font-size:10px; }
+@media(max-width:900px) and (min-width:701px) {
+  .mihwar-universe-stage { height:570px; }
+  .mihwar-planet-core { width:255px; }
+  .mihwar-orbit-outer { width:590px; height:360px; }
+  .mihwar-orbit-inner { width:450px; height:260px; }
+  .mihwar-orbit-tilt { width:620px; height:220px; }
+  .mihwar-world-node { width:220px; }
+  .mihwar-world-school,.mihwar-world-university { top:4%; }
+  .mihwar-world-engineering,.mihwar-world-life { top:58%; }
+}
+@media(max-width:700px) {
+  .mihwar-planetary-hero { min-height:0; padding:52px 16px 34px; }
+  .mihwar-planetary-intro h1 { font-size:36px; }
+  .mihwar-planetary-intro p { max-width:330px; margin:0 auto; line-height:1.8; }
+  .mihwar-universe-stage { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; height:auto; margin:22px auto 20px; }
+  .mihwar-orbit,.mihwar-planet-caption { display:none; }
+  .mihwar-planet-core { position:relative; grid-column:1/-1; top:auto; left:auto; width:min(230px,62vw); margin:0 auto 12px; transform:none; }
+  .mihwar-world-node,.mihwar-world-school,.mihwar-world-university,.mihwar-world-engineering,.mihwar-world-life,.mihwar-world-discovery { position:relative; inset:auto; width:auto; min-height:104px; padding:13px 11px; gap:9px; transform:none; }
+  .mihwar-world-node:hover,.mihwar-world-discovery:hover { transform:translateY(-3px); }
+  .mihwar-world-icon { width:39px; height:39px; border-radius:12px; }
+  .mihwar-world-copy strong { font-size:12px; }
+  .mihwar-world-copy em { font-size:10px; }
+  .mihwar-world-copy small { font-size:8px; }
+  .mihwar-world-arrow { display:none; }
+  .mihwar-planetary-bottom { margin-top:12px; }
+  .mihwar-planetary-search { gap:8px; padding-inline:11px 6px; }
+  .mihwar-planetary-search input { font-size:11px; }
+  .mihwar-planetary-search button { padding:10px 11px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .mihwar-world-node { transition:none; }
+}

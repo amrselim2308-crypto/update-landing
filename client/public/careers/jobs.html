@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>وظائف المهندسين | مِحور</title>
+<meta name="description" content="قائمة وظائف هندسية في الري واللاندسكيب والزراعة بالخليج، مع روابط الإعلانات الأصلية. من مِحور.">
+<link rel="canonical" href="https://mihwar-edu.com/careers/jobs.html">
+<meta property="og:title" content="وظائف المهندسين | مِحور">
+<meta property="og:description" content="وظائف الري واللاندسكيب والزراعة بالخليج مع روابط الإعلانات الأصلية.">
+<meta property="og:url" content="https://mihwar-edu.com/careers/jobs.html">
+<style>
+:root{--teal:#084F5A;--teal2:#0B6E7A;--cream:#FAF7F0;--gold:#C9A227;--ink:#16343a;--mute:#5a7378;--line:#d9d2c2;--warn:#9a5b00}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+header{background:var(--teal);color:#fff;padding:28px 18px 22px}
+header .in,main,footer .in{max-width:980px;margin:0 auto}
+h1{font-size:26px;font-weight:700}
+header p{color:#d6e7e9;margin-top:6px;font-size:15px}
+.upd{display:inline-block;margin-top:10px;font-size:13px;background:rgba(255,255,255,.14);padding:4px 12px;border-radius:20px}
+main{padding:18px}
+.notice{background:#fff7e0;border:1px solid var(--gold);border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:16px}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
+select,input[type=search]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:15px;background:#fff;color:var(--ink);font-family:inherit}
+.toggle{display:flex;align-items:center;gap:8px;font-size:14px;margin:8px 0 14px;color:var(--mute)}
+.count{font-size:14px;color:var(--mute);margin-bottom:10px}
+.grid{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.card h2{font-size:18px;color:var(--teal);margin-bottom:2px}
+.co{font-weight:600}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.b{font-size:12.5px;padding:3px 10px;border-radius:20px;background:#e8f1f2;color:var(--teal)}
+.b.old{background:#fdecd2;color:var(--warn)}
+.row{font-size:14px;color:var(--mute)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:14px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--teal);color:#fff}
+.btn.s{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.empty{padding:30px;text-align:center;color:var(--mute);background:#fff;border:1px dashed var(--line);border-radius:14px}
+footer{padding:18px;color:var(--mute);font-size:13px;border-top:1px solid var(--line);margin-top:18px}
+footer a{color:var(--teal2)}
+</style>
+</head>
+<body>
+<header><div class="in">
+<h1>وظائف المهندسين</h1>
+<p>الري واللاندسكيب والزراعة في الخليج، مع رابط الإعلان الأصلي لكل وظيفة.</p>
+<span class="upd" id="upd">جارٍ التحميل…</span>
+</div></header>
+<main>
+<div class="notice">الروابط تؤدي إلى الإعلانات الأصلية. تأكد أن الوظيفة ما زالت متاحة قبل التقديم. مِحور لا تضمن التوظيف ولا تمثّل أصحاب الإعلانات.</div>
+<div class="filters">
+<select id="fCountry" aria-label="الدولة"><option value="">كل الدول</option></select>
+<select id="fField" aria-label="المجال"><option value="">كل المجالات</option></select>
+<select id="fLevel" aria-label="المستوى"><option value="">كل المستويات</option></select>
+<input type="search" id="q" placeholder="ابحث بالمسمى أو الشركة" aria-label="بحث">
+</div>
+<label class="toggle"><input type="checkbox" id="hideOld"> أخفِ الإعلانات الأقدم من 45 يوماً</label>
+<div class="count" id="count"></div>
+<div class="grid" id="list"></div>
+</main>
+<footer><div class="in">
+وجدت إعلاناً منتهياً أو خاطئاً؟ <a href="https://wa.me/201035075006" target="_blank" rel="noopener noreferrer">أبلغنا على واتساب</a>.
+&nbsp;•&nbsp; جهّز نفسك للتقديم: <a href="/academy">الأكاديمية</a> · <a href="/offers/packs">الحزم التطبيقية</a> · <a href="/academy/agri-diploma">دبلومة الزراعة</a>
+</div></footer>
+<script>
+(function(){
+var C={"UAE":"الإمارات","Kuwait":"الكويت","Saudi Arabia":"السعودية"};
+var F={"Irrigation / Landscape":"ري ولاندسكيب","Landscape":"لاندسكيب","Landscape / Horticulture":"لاندسكيب وبستنة","Landscape / Supervision":"لاندسكيب وإشراف","Agriculture":"زراعة","Irrigation":"ري","Irrigation / Agriculture":"ري وزراعة"};
+var L={"Engineer":"مهندس","Senior":"خبرة عالية","Mid career":"متوسط الخبرة","Technician":"فني"};
+var jobs=[],OLD=45;
+var $=function(i){return document.getElementById(i)};
+function ar(m,k){return m[k]||k}
+function age(p){if(!p)return null;var d=Date.parse(p+'T00:00:00Z');if(isNaN(d))return null;return Math.max(0,Math.floor((Date.now()-d)/864e5))}
+function fill(sel,vals,map){vals.filter(function(v,i,a){return v&&a.indexOf(v)===i}).sort().forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=ar(map,v);sel.appendChild(o)})}
+function safe(u){return /^https?:\/\//i.test(u||'')?u:null}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function render(){
+ var fc=$('fCountry').value,ff=$('fField').value,fl=$('fLevel').value,q=$('q').value.trim().toLowerCase(),ho=$('hideOld').checked;
+ var list=$('list');list.textContent='';var shown=0,closed=0;
+ jobs.forEach(function(j){
+  if(j.status==='Probably closed'){closed++;return}
+  var a=age(j.posted);
+  if(fc&&j.country!==fc)return;if(ff&&j.field!==ff)return;if(fl&&j.level!==fl)return;
+  if(q&&((j.title||'')+' '+(j.company||'')).toLowerCase().indexOf(q)<0)return;
+  if(ho&&a!==null&&a>OLD)return;
+  var c=el('article','card');
+  c.appendChild(el('h2',null,j.title));
+  c.appendChild(el('div','co',j.company+(j.city?' • '+j.city:'')));
+  var m=el('div','meta');
+  m.appendChild(el('span','b',ar(C,j.country)));m.appendChild(el('span','b',ar(F,j.field)));m.appendChild(el('span','b',ar(L,j.level)));
+  if(j.exp)m.appendChild(el('span','b','الخبرة: '+j.exp));
+  if(a!==null)m.appendChild(el('span','b'+(a>OLD?' old':''),a>OLD?'إعلان قديم · منذ '+a+' يوماً':'منذ '+a+' يوماً'));else m.appendChild(el('span','b','تاريخ النشر غير مذكور'));
+  c.appendChild(m);
+  if(j.salary)c.appendChild(el('div','row','الراتب كما ورد في الإعلان: '+j.salary));
+  var ac=el('div','actions'),u=safe(j.link);
+  if(u){var b=el('a','btn p','فتح الإعلان الأصلي');b.href=u;b.target='_blank';b.rel='noopener noreferrer nofollow';ac.appendChild(b)}
+  var g=el('a','btn s','جهّز نفسك');g.href=(j.field.indexOf('Agri')>-1?'/academy/agri-diploma':'/academy');ac.appendChild(g);
+  c.appendChild(ac);list.appendChild(c);shown++;
+ });
+ if(!shown)list.appendChild(el('div','empty','لا توجد وظائف تطابق اختيارك الآن.'));
+ $('count').textContent='يعرض '+shown+' وظيفة'+(closed?' • أُخفي '+closed+' إعلان يُرجَّح أنه مغلق':'');
+}
+fetch('jobs.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+ jobs=d.jobs||[];$('upd').textContent='آخر تحديث: '+(d.updated||'—');
+ fill($('fCountry'),jobs.map(function(j){return j.country}),C);
+ fill($('fField'),jobs.map(function(j){return j.field}),F);
+ fill($('fLevel'),jobs.map(function(j){return j.level}),L);
+ ['fCountry','fField','fLevel','hideOld'].forEach(function(i){$(i).addEventListener('change',render)});
+ $('q').addEventListener('input',render);render();
+}).catch(function(){$('upd').textContent='تعذّر تحميل القائمة';$('list').appendChild(el('div','empty','تعذّر تحميل الوظائف الآن. حاول لاحقاً.'))});
+})();
+</script>
+</body>
+</html>

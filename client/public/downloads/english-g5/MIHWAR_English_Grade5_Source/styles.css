@@ -1,0 +1,458 @@
+
+@font-face {
+  font-family: 'MihwarLatin';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSans.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarLatin';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarLatinSerif';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarLatinSerif';
+  src: url('file:///usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarArabic';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'MihwarArabicDisplay';
+  src: url('file:///usr/share/fonts/truetype/noto/NotoKufiArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 15mm 14mm 17mm 14mm;
+  @top-left {
+    content: "MIHWAR ENGLISH MASTERBOOK · Grade 5 Connect 5 (2026–2027)";
+    font-family: 'MihwarLatin', sans-serif;
+    font-size: 7.5pt;
+    color: #48737A;
+  }
+  @top-right {
+    content: "English Without Fear · مِحور التعليمية";
+    font-family: 'MihwarArabic', 'MihwarLatin', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0B6E7A;
+  }
+  @bottom-center {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: 'MihwarLatin', sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #084F5A;
+  }
+}
+
+@page :first {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  direction: ltr;
+  font-family: 'MihwarLatin', 'MihwarArabic', sans-serif;
+  color: #12363E;
+  background: #FFFFFF;
+  margin: 0;
+  padding: 0;
+  font-size: 9.8pt;
+  line-height: 1.62;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'MihwarLatin', 'MihwarArabicDisplay', sans-serif;
+  margin: 0 0 6pt 0;
+  color: #084F5A;
+}
+
+.ar {
+  direction: rtl;
+  text-align: right;
+  font-family: 'MihwarArabic', 'MihwarLatin', sans-serif;
+  line-height: 1.75;
+}
+
+.ar-inline {
+  direction: rtl;
+  font-family: 'MihwarArabic', 'MihwarLatin', sans-serif;
+}
+
+.en {
+  direction: ltr;
+  text-align: left;
+  font-family: 'MihwarLatin', 'MihwarArabic', sans-serif;
+}
+
+.ipa {
+  font-family: 'MihwarLatin', sans-serif;
+  color: #0B6E7A;
+  font-size: 9pt;
+}
+
+.page-break {
+  page-break-before: always;
+}
+
+.avoid-break {
+  page-break-inside: avoid;
+}
+
+/* Cover Page */
+.cover-page {
+  display: block;
+  width: 210mm;
+  height: 296.5mm;
+  background: linear-gradient(155deg, #063841 0%, #0B6E7A 48%, #0E8792 100%);
+  color: #FFFFFF;
+  padding: 16mm 18mm 14mm 18mm;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-badge {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1.5pt solid #F59E0B;
+  color: #FDE68A;
+  padding: 5pt 14pt;
+  border-radius: 6pt;
+  font-size: 9.5pt;
+  font-weight: 700;
+  margin-bottom: 12pt;
+}
+
+.cover-title {
+  color: #FFFFFF;
+  font-size: 27pt;
+  font-weight: 700;
+  line-height: 1.24;
+  margin: 4pt 0 8pt 0;
+}
+
+.cover-subtitle {
+  color: #D5F3F5;
+  font-size: 12.5pt;
+  margin: 0 0 12pt 0;
+  line-height: 1.55;
+}
+
+.cover-edition-pill {
+  display: inline-block;
+  background: #F59E0B;
+  color: #1F1604;
+  font-weight: 700;
+  font-size: 11pt;
+  padding: 5pt 16pt;
+  border-radius: 6pt;
+  margin-bottom: 14pt;
+}
+
+.cover-art-frame {
+  width: 100%;
+  height: 98mm;
+  border-radius: 12pt;
+  overflow: hidden;
+  border: 2pt solid rgba(255, 255, 255, 0.35);
+  background: #084F5A;
+  margin-bottom: 14pt;
+}
+
+.cover-art-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-pillars {
+  display: table;
+  width: 100%;
+  border-spacing: 8pt 0;
+  margin: 0 -8pt 12pt -8pt;
+}
+
+.cover-pillar-cell {
+  display: table-cell;
+  width: 33.33%;
+  background: rgba(255, 255, 255, 0.11);
+  border: 1pt solid rgba(255, 255, 255, 0.24);
+  border-radius: 8pt;
+  padding: 9pt 10pt;
+  vertical-align: top;
+}
+
+.cover-pillar-cell h4 {
+  color: #FDE68A;
+  font-size: 9.5pt;
+  margin: 0 0 4pt 0;
+}
+
+.cover-pillar-cell p {
+  color: #EAF9FA;
+  font-size: 8.5pt;
+  margin: 0;
+  line-height: 1.48;
+}
+
+.cover-footer {
+  margin-top: 8pt;
+  padding-top: 8pt;
+  border-top: 1pt solid rgba(255, 255, 255, 0.25);
+  font-size: 8.8pt;
+  color: #CBEFF2;
+}
+
+/* Section Headers */
+.section-banner {
+  background: #084F5A;
+  color: #FFFFFF;
+  padding: 10pt 14pt;
+  border-radius: 9pt;
+  border-left: 5pt solid #F59E0B;
+  margin-bottom: 12pt;
+}
+
+.section-banner .kicker {
+  color: #FDE68A;
+  font-size: 8.2pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4pt;
+}
+
+.section-banner h2 {
+  color: #FFFFFF;
+  font-size: 15.5pt;
+  margin: 2pt 0 2pt 0;
+}
+
+.section-banner .sub {
+  color: #D2F1F3;
+  font-size: 9.2pt;
+  margin: 0;
+}
+
+/* Unit Layout */
+.unit-hero-table {
+  display: table;
+  width: 100%;
+  margin-bottom: 10pt;
+}
+
+.unit-hero-img {
+  display: table-cell;
+  width: 42%;
+  vertical-align: top;
+  padding-right: 10pt;
+}
+
+.unit-hero-img img {
+  width: 100%;
+  height: 44mm;
+  object-fit: cover;
+  border-radius: 8pt;
+  border: 1pt solid #CFE4E6;
+}
+
+.unit-hero-starter {
+  display: table-cell;
+  width: 58%;
+  vertical-align: top;
+}
+
+.box {
+  border-radius: 8pt;
+  padding: 9pt 11pt;
+  margin-bottom: 9pt;
+  border: 1pt solid #CFE4E6;
+  background: #FAFDFE;
+}
+
+.box-starter {
+  background: #F0FAFB;
+  border-left: 4pt solid #0B6E7A;
+}
+
+.box-discover {
+  background: #FFFBEB;
+  border: 1pt solid #FDE68A;
+  border-left: 4pt solid #D97706;
+}
+
+.box-grammar {
+  background: #F4FAFA;
+  border: 1pt solid #A7DADC;
+  border-left: 4pt solid #084F5A;
+}
+
+.box-trap {
+  background: #FFF5F5;
+  border: 1pt solid #FECACA;
+  border-left: 4pt solid #DC2626;
+}
+
+.box-emerald {
+  background: #ECFDF5;
+  border: 1pt solid #A7F3D0;
+  border-left: 4pt solid #059669;
+}
+
+.stage-badge {
+  display: inline-block;
+  background: #084F5A;
+  color: #FFFFFF;
+  font-size: 7.8pt;
+  font-weight: 700;
+  padding: 2pt 8pt;
+  border-radius: 4pt;
+  margin-bottom: 5pt;
+}
+
+.stage-badge.amber {
+  background: #D97706;
+}
+
+.stage-badge.emerald {
+  background: #047857;
+}
+
+.stage-badge.crimson {
+  background: #B91C1C;
+}
+
+.dialogue-line {
+  padding: 4pt 7pt;
+  margin-bottom: 4pt;
+  background: #FFFFFF;
+  border-radius: 5pt;
+  border: 0.7pt solid #DCEBEB;
+  font-size: 9pt;
+}
+
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10pt;
+  font-size: 8.8pt;
+}
+
+.vocab-table th {
+  background: #084F5A;
+  color: #FFFFFF;
+  text-align: left;
+  padding: 5.5pt 7pt;
+  font-size: 8.5pt;
+}
+
+.vocab-table td {
+  border: 0.7pt solid #D2E5E7;
+  padding: 5.5pt 7pt;
+  vertical-align: top;
+}
+
+.vocab-table tr:nth-child(even) td {
+  background: #F7FBFB;
+}
+
+.two-col-table {
+  display: table;
+  width: 100%;
+  border-spacing: 8pt 0;
+  margin: 0 -8pt 9pt -8pt;
+}
+
+.two-col-cell {
+  display: table-cell;
+  width: 50%;
+  vertical-align: top;
+}
+
+.quiz-card {
+  border: 0.9pt solid #CFE4E6;
+  border-radius: 7pt;
+  padding: 8pt 10pt;
+  margin-bottom: 7pt;
+  background: #FFFFFF;
+}
+
+.quiz-options {
+  display: table;
+  width: 100%;
+  border-spacing: 6pt 4pt;
+  margin: 4pt -6pt 0 -6pt;
+}
+
+.quiz-opt-row {
+  display: table-row;
+}
+
+.quiz-opt-cell {
+  display: table-cell;
+  width: 50%;
+  background: #F6FAFA;
+  border: 0.7pt solid #DCEBEB;
+  border-radius: 4pt;
+  padding: 4pt 7pt;
+  font-size: 8.8pt;
+}
+
+.passage-card {
+  background: #FAF7F0;
+  border: 1pt solid #DEC8A3;
+  border-radius: 8pt;
+  padding: 10pt 12pt;
+  margin-bottom: 9pt;
+}
+
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.8pt;
+}
+
+.matrix-table th {
+  background: #084F5A;
+  color: #FFFFFF;
+  padding: 5pt;
+  text-align: left;
+}
+
+.vocab-table tr, .matrix-table tr {
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.matrix-table td {
+  border: 0.6pt solid #CFE4E6;
+  padding: 4.5pt 5pt;
+  vertical-align: top;
+}

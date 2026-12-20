@@ -1,0 +1,28 @@
+============================================================
+09. سيدنا يونس عليه السلام — في ظلمات البحر: تسبيحٌ يفتح أبواب النجاة
+«لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ»
+التصنيف: صاحب الحوت · الإنابة والرجاء
+============================================================
+
+--- النص الصوتي الكامل المتصل (للفيديو الواحد) ---
+في ظلمات البحر، وتحت أمواجٍ لا يرى آخرها، أدرك أن النجاة تبدأ من كلمة صدقٍ بين يدي الله.
+«لَا إِلَهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ»… تسبيحٌ خرج من قلبٍ منيب، فاستجاب الله له ونجّاه من الغم.
+ثم أُلقي على الشاطئ سقيمًا، فأنبت الله عليه شجرةً من يقطين، ليبدأ من جديد بقلبٍ أكثر تواضعًا ورحمة.
+
+--- الوصف البصري للمشهد الجامع ---
+عمق بحرٍ أزرق داكن تتسلل إليه خيوط نور ذهبية من السطح، ثم يرتفع المشهد تدريجيًا نحو شاطئ رملي هادئ وشجرة يقطين وارفة الظلال بجوار أمواج الفجر الرقيقة دون أي وجوه بشرية.
+
+--- البرومبت الجامع (3D CGI · EN) ---
+Cinematic vertical 3D CGI ocean scene transitioning from deep serene blue underwater darkness with golden sun rays filtering down to a peaceful dawn shoreline where a broad-leaf gourd vine casts a cool gentle shade beside soft waves, strictly no human faces or figures. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, soft volumetric atmosphere, realistic water, sand and leaf textures, muted deep blue, ochre and amber palette, deeply reverent mood, 9:16 vertical framing, no cartoonish exaggeration.
+
+--- تفصيل المشاهد المتسلسلة ---
+
+[المشهد 01] ظلمات البحر وتسبيح القلب (عمق أزرق ساكن)
+التعليق الصوتي: «حين تنقطع الأسباب كلها… يبقى باب الله مفتوحًا، وتبقى كلمة التوحيد نورًا.»
+الوصف البصري: أعماق بحرية زرقاء هادئة تتسلل إليها خيوط ضوء ذهبية من سطح بعيد، دون تصوير الحوت بصورة مخيفة.
+Prompt (EN): Deep tranquil blue underwater environment with soft golden sun rays descending through clear water, gentle suspended particles and calm flowing currents, no people or faces, no frightening creature depiction. Calm realistic 3D CGI animation inspired by Dragonkeeper, soft volumetric atmosphere, realistic water textures, reverent mood, 9:16 vertical framing, no cartoonish exaggeration.
+
+[المشهد 02] شاطئ النجاة وشجرة اليقطين (فجر نديّ)
+التعليق الصوتي: «نجّاه الله من الغم، وأنبت عليه من رحمته ظلًا وثمرًا… لتبدأ صفحة جديدة.»
+الوصف البصري: شاطئ هادئ عند الفجر تتدلى فوق رمله أوراق يقطين خضراء عريضة، وأمواج صغيرة تلامس الساحل.
+Prompt (EN): Peaceful dawn shoreline with broad fresh green gourd leaves and a flourishing vine casting cool shade over golden sand, small gentle waves touching the shore, no human figures or faces. Calm realistic 3D CGI animation inspired by Dragonkeeper, warm natural golden-hour lighting, realistic water, sand and leaf textures, deeply reverent mood, 9:16 vertical framing, no cartoonish exaggeration.

@@ -1,80 +1,508 @@
-/* Experimental planetary home — isolated to the preview branch. */
-.mihwar-planetary-home { background:#050f22; color:#f0f8ff; }
-.mihwar-planetary-hero { position:relative; isolation:isolate; overflow:hidden; min-height:860px; padding:76px 24px 42px; background:radial-gradient(ellipse at 50% 45%,#155268 0%,#0b2b44 40%,#050f22 78%); }
-.mihwar-cosmos-stars { position:absolute; inset:0; z-index:-3; opacity:.85; background-image:radial-gradient(1.5px 1.5px at 8% 16%,#e8ffff 98%,transparent),radial-gradient(2px 2px at 23% 71%,#9ef2e8 98%,transparent),radial-gradient(1.5px 1.5px at 78% 22%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 91% 64%,#c7e2ff 98%,transparent),radial-gradient(2px 2px at 61% 83%,#ffe9b3 98%,transparent),radial-gradient(1px 1px at 42% 31%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 15% 48%,#fff 98%,transparent); background-size:350px 290px; }
-.mihwar-cosmos-nebula { position:absolute; z-index:-2; width:560px; height:560px; border-radius:50%; filter:blur(95px); opacity:.26; pointer-events:none; }
-.mihwar-cosmos-nebula-a { top:8%; left:6%; background:#2dd4bf; }
-.mihwar-cosmos-nebula-b { right:6%; bottom:4%; background:#4f75e8; }
-.mihwar-planetary-intro { position:relative; z-index:3; max-width:780px; margin:0 auto; text-align:center; }
-.mihwar-planetary-kicker { display:inline-flex; align-items:center; gap:9px; padding:8px 15px; border:1px solid rgba(111,236,220,.25); border-radius:999px; background:rgba(9,44,54,.5); color:#83e9dc; font-size:10px; font-weight:800; letter-spacing:.16em; }
-.mihwar-planetary-kicker span { width:7px; height:7px; border-radius:50%; background:#5eead4; box-shadow:0 0 13px #5eead4; }
-.mihwar-planetary-intro h1 { margin:20px 0 8px; color:#f5fbff; font-size:clamp(34px,5vw,60px); line-height:1.2; font-weight:900; letter-spacing:-.045em; }
-.mihwar-planetary-intro p { margin:0; color:#a9c3d1; font-size:clamp(14px,1.8vw,18px); }
-.mihwar-universe-stage { position:relative; width:min(1120px,100%); height:590px; margin:14px auto 0; }
-.mihwar-orbit { position:absolute; top:50%; left:50%; border:1px solid rgba(111,229,220,.19); border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; }
-.mihwar-orbit-outer { width:720px; height:410px; box-shadow:0 0 55px rgba(45,212,191,.06),inset 0 0 40px rgba(45,212,191,.025); }
-.mihwar-orbit-inner { width:530px; height:300px; border-color:rgba(145,193,255,.17); transform:translate(-50%,-50%) rotate(-24deg); }
-.mihwar-orbit-tilt { width:790px; height:245px; border-color:rgba(218,190,125,.16); transform:translate(-50%,-50%) rotate(31deg); }
-.mihwar-planet-core { position:absolute; z-index:1; top:50%; left:50%; width:310px; aspect-ratio:1; overflow:hidden; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle at 34% 25%,#a6f4e6 0%,#45b3bd 20%,#1b6b84 46%,#0d3e5b 72%,#061f33 100%); box-shadow:0 0 0 10px rgba(120,240,228,.06),0 0 0 24px rgba(120,240,228,.035),0 0 85px rgba(94,234,212,.42),inset -24px -18px 45px rgba(0,12,24,.45),inset 14px 10px 32px rgba(225,255,250,.42); }
-.mihwar-planet-surface { position:absolute; inset:-5%; border-radius:50%; opacity:.95; background-image:url("/images/mihwar-hero-earth.webp"); background-size:cover; background-position:center 46%; mix-blend-mode:screen; filter:saturate(.95) contrast(1.06) brightness(1.08); }
-.mihwar-planet-atmosphere { position:absolute; inset:-2%; z-index:2; border-radius:50%; border:2px solid rgba(185,255,244,.75); box-shadow:0 0 28px rgba(110,245,225,.5),inset 0 0 38px rgba(110,245,225,.3); pointer-events:none; }
-.mihwar-planet-glint { position:absolute; z-index:3; inset:0; border-radius:50%; background:linear-gradient(120deg,rgba(220,255,250,.25),transparent 28% 65%,rgba(0,0,0,.44)); }
-.mihwar-planet-wordmark { position:absolute; z-index:4; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-shadow:0 2px 18px rgba(0,0,0,.8); }
-.mihwar-planet-wordmark strong { color:white; font-size:40px; font-weight:900; }
-.mihwar-planet-wordmark span { color:#d0f8f1; font-size:8px; letter-spacing:.23em; }
-.mihwar-planet-caption { position:absolute; z-index:2; top:calc(50% + 178px); left:50%; display:flex; align-items:center; gap:10px; transform:translateX(-50%); color:#a7c7d1; font-size:11px; white-space:nowrap; letter-spacing:.04em; }
-.mihwar-planet-caption i { width:28px; height:1px; background:linear-gradient(90deg,transparent,#69e1d2,transparent); }
-.mihwar-world-node { position:absolute; z-index:5; display:flex; align-items:center; gap:12px; width:250px; min-height:88px; padding:13px 15px; border:1px solid rgba(167,232,235,.26); border-radius:19px; color:#f3fbff; text-decoration:none; background:linear-gradient(135deg,rgba(17,58,78,.84),rgba(9,28,48,.84)); box-shadow:0 15px 38px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.12); backdrop-filter:blur(16px); transition:transform .24s,border-color .24s,box-shadow .24s; }
-.mihwar-world-node:hover { transform:translateY(-6px) scale(1.025); border-color:rgba(112,239,223,.7); box-shadow:0 18px 45px rgba(0,0,0,.4),0 0 28px rgba(45,212,191,.15); }
-.mihwar-world-number { position:absolute; top:8px; left:12px; color:rgba(195,228,235,.48); font-size:9px; letter-spacing:.12em; }
-.mihwar-world-icon { display:grid; flex:none; place-items:center; width:47px; height:47px; border-radius:15px; color:#a7f3e9; background:rgba(45,212,191,.12); border:1px solid rgba(94,234,212,.18); }
-.mihwar-world-copy { display:flex; flex:1; min-width:0; flex-direction:column; gap:2px; }
-.mihwar-world-copy strong { color:#f2fbff; font-size:14px; font-weight:850; }
-.mihwar-world-copy em { color:#b7d4df; font-size:11px; font-style:normal; }
-.mihwar-world-copy small { color:#6fa6b4; font-size:9px; }
-.mihwar-world-arrow { flex:none; color:#79ded2; opacity:.85; }
-.mihwar-world-school { top:8%; right:4%; }
-.mihwar-world-university { top:8%; left:4%; }
-.mihwar-world-engineering { top:57%; right:0; }
-.mihwar-world-life { top:57%; left:0; }
-.mihwar-world-discovery { top:79%; left:50%; transform:translateX(-50%); }
-.mihwar-world-discovery:hover { transform:translate(-50%,-6px) scale(1.025); }
-.mihwar-planetary-bottom { position:relative; z-index:4; display:flex; flex-direction:column; align-items:center; gap:12px; margin:0 auto; }
-.mihwar-planetary-search { display:flex; align-items:center; gap:12px; width:min(620px,100%); padding:7px 8px 7px 17px; border:1px solid rgba(154,205,213,.2); border-radius:16px; background:rgba(8,24,39,.82); box-shadow:0 12px 35px rgba(0,0,0,.25); }
-.mihwar-planetary-search>svg { flex:none; color:#72dfd2; }
-.mihwar-planetary-search input { flex:1; min-width:0; border:0; outline:0; color:#f2fbff; background:transparent; font:inherit; font-size:12px; }
-.mihwar-planetary-search input::placeholder { color:#7895a5; }
-.mihwar-planetary-search button { display:flex; align-items:center; gap:7px; flex:none; border:0; border-radius:11px; padding:11px 15px; color:#052329; background:linear-gradient(135deg,#8ce8dc,#48bdb4); font:inherit; font-size:12px; font-weight:850; cursor:pointer; }
-.mihwar-planetary-hint { color:#7195a5; font-size:10px; }
-@media(max-width:900px) and (min-width:701px) {
-  .mihwar-universe-stage { height:570px; }
-  .mihwar-planet-core { width:255px; }
-  .mihwar-orbit-outer { width:590px; height:360px; }
-  .mihwar-orbit-inner { width:450px; height:260px; }
-  .mihwar-orbit-tilt { width:620px; height:220px; }
-  .mihwar-world-node { width:220px; }
-  .mihwar-world-school,.mihwar-world-university { top:4%; }
-  .mihwar-world-engineering,.mihwar-world-life { top:58%; }
+/* Balanced Earth-horizon hero and real-metrics strip for Home.tsx */
+.mihwar-planetary-home {
+  background: #050f22;
+  color: #f0f8ff;
 }
-@media(max-width:700px) {
-  .mihwar-planetary-hero { min-height:0; padding:52px 16px 34px; }
-  .mihwar-planetary-intro h1 { font-size:36px; }
-  .mihwar-planetary-intro p { max-width:330px; margin:0 auto; line-height:1.8; }
-  .mihwar-universe-stage { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; height:auto; margin:22px auto 20px; }
-  .mihwar-orbit,.mihwar-planet-caption { display:none; }
-  .mihwar-planet-core { position:relative; grid-column:1/-1; top:auto; left:auto; width:min(230px,62vw); margin:0 auto 12px; transform:none; }
-  .mihwar-world-node,.mihwar-world-school,.mihwar-world-university,.mihwar-world-engineering,.mihwar-world-life,.mihwar-world-discovery { position:relative; inset:auto; width:auto; min-height:104px; padding:13px 11px; gap:9px; transform:none; }
-  .mihwar-world-node:hover,.mihwar-world-discovery:hover { transform:translateY(-3px); }
-  .mihwar-world-icon { width:39px; height:39px; border-radius:12px; }
-  .mihwar-world-copy strong { font-size:12px; }
-  .mihwar-world-copy em { font-size:10px; }
-  .mihwar-world-copy small { font-size:8px; }
-  .mihwar-world-arrow { display:none; }
-  .mihwar-planetary-bottom { margin-top:12px; }
-  .mihwar-planetary-search { gap:8px; padding-inline:11px 6px; }
-  .mihwar-planetary-search input { font-size:11px; }
-  .mihwar-planetary-search button { padding:10px 11px; }
+
+.mihwar-horizon-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(610px, calc(100vh - 108px), 780px);
+  background: linear-gradient(180deg, #050d1e 0%, #07192e 64%, #040b18 100%);
+  display: flex;
+  flex-direction: column;
 }
-@media(prefers-reduced-motion:reduce) {
-  .mihwar-world-node { transition:none; }
+
+.mihwar-horizon-img {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 42% 38%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.mihwar-horizon-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      270deg,
+      rgba(4, 12, 26, 0.92) 0%,
+      rgba(5, 16, 33, 0.78) 38%,
+      rgba(5, 16, 33, 0.34) 68%,
+      rgba(4, 12, 26, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 12, 26, 0.42) 0%,
+      transparent 18%,
+      transparent 54%,
+      rgba(4, 11, 24, 0.84) 84%,
+      #040b18 100%
+    );
+}
+
+.mihwar-planetary-home[dir="ltr"] .mihwar-horizon-scrim {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(4, 12, 26, 0.92) 0%,
+      rgba(5, 16, 33, 0.78) 38%,
+      rgba(5, 16, 33, 0.34) 68%,
+      rgba(4, 12, 26, 0.16) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 12, 26, 0.42) 0%,
+      transparent 18%,
+      transparent 54%,
+      rgba(4, 11, 24, 0.84) 84%,
+      #040b18 100%
+    );
+}
+
+.mihwar-horizon-shell {
+  position: relative;
+  z-index: 2;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 52px 28px 30px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 38px;
+}
+
+.mihwar-horizon-copy {
+  max-width: 660px;
+  margin-block: auto;
+  padding-top: 12px;
+  text-align: start;
+}
+
+.mihwar-horizon-kicker {
+  display: block;
+  margin-bottom: 14px;
+  color: #7ee4d6;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.mihwar-horizon-copy h1 {
+  margin: 0;
+  color: #f6fbff;
+  font-size: clamp(32px, 4.4vw, 54px);
+  line-height: 1.22;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 6, 18, 0.6);
+}
+
+.mihwar-horizon-subtitle {
+  margin: 15px 0 0;
+  max-width: 560px;
+  color: #c9dae8;
+  font-size: clamp(14px, 1.35vw, 17px);
+  line-height: 1.8;
+  text-shadow: 0 1px 12px rgba(0, 6, 18, 0.55);
+}
+
+.mihwar-horizon-search-wrap {
+  position: relative;
+  z-index: 20;
+  max-width: 580px;
+  margin-top: 24px;
+}
+
+.mihwar-planetary-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 6px 8px 6px 14px;
+  border: 1px solid rgba(154, 212, 222, 0.28);
+  border-radius: 15px;
+  background: rgba(6, 20, 36, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.2s;
+}
+
+.mihwar-planetary-home[dir="ltr"] .mihwar-planetary-search {
+  padding: 6px 14px 6px 8px;
+}
+
+.mihwar-planetary-search:focus-within {
+  border-color: rgba(94, 234, 212, 0.62);
+}
+
+.mihwar-planetary-search > svg {
+  flex: none;
+  color: #72dfd2;
+}
+
+.mihwar-planetary-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #f2fbff;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+}
+
+.mihwar-planetary-search input::placeholder {
+  color: #8aa6b8;
+}
+
+.mihwar-planetary-search button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 15px;
+  color: #052329;
+  background: linear-gradient(135deg, #8ce8dc, #45bdb4);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 850;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.mihwar-planetary-search button:hover {
+  filter: brightness(1.06);
+}
+
+.mihwar-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  inset-inline: 0;
+  overflow: hidden;
+  border: 1px solid rgba(122, 200, 184, 0.38);
+  border-radius: 15px;
+  background: rgba(7, 25, 38, 0.96);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+}
+
+.mihwar-horizon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* 4-column translucent dark-glass pillar row anchored at hero base */
+.mihwar-horizon-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+}
+
+.mihwar-pillar-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 138px;
+  padding: 18px 18px 16px;
+  border: 1px solid rgba(162, 218, 226, 0.22);
+  border-radius: 18px;
+  color: #f3fbff;
+  text-decoration: none;
+  background: linear-gradient(
+    160deg,
+    rgba(13, 35, 58, 0.72),
+    rgba(7, 19, 36, 0.68)
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.mihwar-pillar-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(94, 234, 212, 0.6);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 0 24px rgba(45, 212, 191, 0.12);
+}
+
+.mihwar-pillar-amber {
+  border-color: rgba(251, 191, 36, 0.42);
+  background: linear-gradient(
+    160deg,
+    rgba(46, 32, 8, 0.74),
+    rgba(10, 22, 38, 0.72)
+  );
+}
+
+.mihwar-pillar-amber:hover {
+  border-color: rgba(252, 211, 77, 0.78);
+  box-shadow:
+    0 18px 42px rgba(0, 0, 0, 0.38),
+    0 0 28px rgba(251, 191, 36, 0.18);
+}
+
+.mihwar-pillar-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mihwar-pillar-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  color: #8eece0;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(94, 234, 212, 0.24);
+}
+
+.mihwar-pillar-amber .mihwar-pillar-icon {
+  color: #fcd34d;
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.36);
+}
+
+.mihwar-pillar-arrow {
+  color: rgba(186, 226, 232, 0.6);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.mihwar-pillar-card:hover .mihwar-pillar-arrow {
+  color: #8eece0;
+  transform: translateX(-3px);
+}
+
+.mihwar-planetary-home[dir="ltr"] .mihwar-pillar-card:hover .mihwar-pillar-arrow {
+  transform: translateX(3px);
+}
+
+.mihwar-pillar-amber:hover .mihwar-pillar-arrow {
+  color: #fcd34d;
+}
+
+.mihwar-pillar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+}
+
+.mihwar-pillar-copy strong {
+  color: #f6fbff;
+  font-size: 15px;
+  font-weight: 850;
+  line-height: 1.35;
+}
+
+.mihwar-pillar-copy small {
+  color: #b7cede;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Quiet unboxed real-numbers strip directly below the hero */
+.mihwar-real-stats {
+  background: #040b18;
+  border-top: 1px solid rgba(148, 212, 220, 0.12);
+  border-bottom: 1px solid rgba(148, 212, 220, 0.14);
+}
+
+.mihwar-real-stats-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 6px 28px;
+}
+
+.mihwar-real-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 20px 14px;
+  text-align: center;
+  text-decoration: none;
+  color: #f0f8ff;
+  border-inline-start: 1px solid rgba(148, 212, 220, 0.12);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mihwar-real-stat:first-child {
+  border-inline-start: 0;
+}
+
+.mihwar-real-stat:hover {
+  background: rgba(94, 234, 212, 0.05);
+}
+
+.mihwar-real-stat strong {
+  font-size: clamp(24px, 2.5vw, 32px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: #f5fbff;
+  font-variant-numeric: tabular-nums;
+}
+
+.mihwar-real-stat span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ec0d1;
+  line-height: 1.45;
+}
+
+.mihwar-real-stat:hover strong {
+  color: #7ee4d6;
+}
+
+@media (max-width: 1024px) {
+  .mihwar-horizon-pillars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mihwar-real-stats-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px 16px;
+  }
+
+  .mihwar-real-stat:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .mihwar-real-stat:nth-child(n + 3) {
+    border-top: 1px solid rgba(148, 212, 220, 0.12);
+  }
+}
+
+@media (max-width: 640px) {
+  .mihwar-horizon-hero {
+    min-height: 0;
+  }
+
+  .mihwar-horizon-img {
+    object-position: 50% 24%;
+  }
+
+  .mihwar-horizon-scrim,
+  .mihwar-planetary-home[dir="ltr"] .mihwar-horizon-scrim {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(4, 12, 26, 0.72) 0%,
+        rgba(5, 16, 33, 0.56) 36%,
+        rgba(4, 11, 24, 0.88) 72%,
+        #040b18 100%
+      );
+  }
+
+  .mihwar-horizon-shell {
+    padding: 36px 16px 24px;
+    gap: 26px;
+  }
+
+  .mihwar-horizon-copy {
+    padding-top: 0;
+  }
+
+  .mihwar-horizon-copy h1 {
+    font-size: 30px;
+    line-height: 1.28;
+  }
+
+  .mihwar-horizon-subtitle {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .mihwar-planetary-search {
+    gap: 8px;
+    padding-inline: 10px 6px;
+  }
+
+  .mihwar-planetary-search input {
+    font-size: 12px;
+  }
+
+  .mihwar-planetary-search button {
+    padding: 9px 12px;
+  }
+
+  .mihwar-horizon-pillars {
+    gap: 10px;
+  }
+
+  .mihwar-pillar-card {
+    min-height: 124px;
+    padding: 14px 12px;
+    gap: 8px;
+    border-radius: 15px;
+  }
+
+  .mihwar-pillar-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+
+  .mihwar-pillar-copy strong {
+    font-size: 13px;
+  }
+
+  .mihwar-pillar-copy small {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .mihwar-real-stat {
+    padding: 16px 10px;
+  }
+
+  .mihwar-real-stat span {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mihwar-pillar-card,
+  .mihwar-pillar-arrow,
+  .mihwar-real-stat,
+  .mihwar-planetary-search,
+  .mihwar-planetary-search button {
+    transition: none;
+  }
 }

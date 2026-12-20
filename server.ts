@@ -110,6 +110,10 @@ async function startServer() {
     });
   }
 
+  app.use("/api/library/files", (_req, res) => {
+    res.status(401).json({ error: "هذا الملف متاح للمشتركين فقط. سجّل الدخول أولًا." });
+  });
+
   app.use(
     "/api/trpc",
     trpcExpress.createExpressMiddleware({

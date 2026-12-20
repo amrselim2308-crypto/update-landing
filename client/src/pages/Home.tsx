@@ -71,12 +71,18 @@ const secondarySections = [
   ]},
 ] as const;
 
-const learningWorlds = [
-  { href: "/curricula", number: "01", title: "التعليم المدرسي", subtitle: "اختر المرحلة والصف", description: "ابتدائي · إعدادي · ثانوي", icon: BookOpenCheck, tone: "school" },
-  { href: "/university", number: "02", title: "التعليم الجامعي", subtitle: "الكليات والمقررات الجامعية", description: "كليات · مواد · مراجعات", icon: University, tone: "university" },
-  { href: "/engineering-hub", number: "03", title: "الهندسة والتكنولوجيا", subtitle: "مكتبات هندسية وتطبيقات عملية", description: "مكتب فني · AI · برمجة", icon: Cpu, tone: "engineering" },
-  { href: "/curricula/mihwar?tab=agritech", number: "04", title: "الزراعة والبيئة", subtitle: "الأجريتك والأنظمة الحديثة", description: "زراعة مائية · ري · لاندسكيب", icon: Sprout, tone: "life" },
-  { href: "/discover", number: "05", title: "المسابقات والاستكشاف", subtitle: "مبادرات وأسئلة تفاعلية", description: "مسابقات · تجارب · معرفة", icon: Compass, tone: "discovery" },
+const horizonPillars = [
+  { href: "/curricula", title: "التعليم والمعرفة", description: "مناهج مصر والسعودية والإمارات، كتب وملفات مجانية", icon: GraduationCap, tone: "teal", external: false },
+  { href: "/engineering-hub", title: "الخدمات المهنية", description: "حاسبات تفاعلية، هندسة ومياه، ومكتب ذكي", icon: Wrench, tone: "teal", external: false },
+  { href: "/mihwar-content/agri-labs/index.html", title: "الزراعة والابتكار", description: "مختبرات الري والصوب والأجريتك التفاعلية", icon: Sprout, tone: "teal", external: true },
+  { href: "/careers", title: "الوظائف وسوق العمل", description: "فرص مجمّعة في الزراعة والهندسة والتعليم", icon: Star, tone: "amber", external: false },
+] as const;
+
+const realStats = [
+  { href: "/library/prophets-stories", value: "12", label: "قصة أنبياء بالصوت والنص" },
+  { href: "/curricula/university-library", value: "8", label: "كليات جامعية ومقرراتها" },
+  { href: "/curricula/primary/5", value: "6", label: "مواد تفاعلية للصف الخامس" },
+  { href: "/resources", value: "11", label: "تخصصًا في الحاسبات والجدولة" },
 ] as const;
 
 const institutionPaths = [
@@ -127,69 +133,121 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
   return <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}>
     <main className="mihwar-modern-home mihwar-commercial-home mihwar-planetary-home" dir={ar ? "rtl" : "ltr"}>
-      <section className="mihwar-planetary-hero" aria-labelledby="mihwar-planetary-title">
-        <div className="mihwar-cosmos-stars" aria-hidden="true"/>
-        <div className="mihwar-cosmos-nebula mihwar-cosmos-nebula-a" aria-hidden="true"/>
-        <div className="mihwar-cosmos-nebula mihwar-cosmos-nebula-b" aria-hidden="true"/>
-        <div className="mihwar-planetary-intro">
-          <span className="mihwar-planetary-kicker"><span/> MIHWAR · UNDERSTANDING IN MOTION</span>
-          <h1 id="mihwar-planetary-title">نفهم لندرك.. وندرك لنصبح أكثر وعيًا.</h1>
-          <p>مِحور مؤسسة تعليمية معرفية تنظّم العلم في مسارات تساعدك على الفهم، والربط، والتطبيق، وبناء وعي أعمق.</p>
-        </div>
+      <section className="mihwar-horizon-hero" aria-labelledby="mihwar-horizon-title">
+        <img
+          className="mihwar-horizon-img"
+          src="/images/mihwar_horizon_hero.jpg"
+          alt="منظر لأفق الأرض عند الفجر فوق مصر والبحر المتوسط والشرق الأوسط"
+          referrerPolicy="no-referrer"
+        />
+        <div className="mihwar-horizon-scrim" aria-hidden="true" />
 
-        <div className="mihwar-universe-stage" aria-label="عوالم مِحور التعليمية">
-          <div className="mihwar-orbit mihwar-orbit-outer" aria-hidden="true"/>
-          <div className="mihwar-orbit mihwar-orbit-inner" aria-hidden="true"/>
-          <div className="mihwar-orbit mihwar-orbit-tilt" aria-hidden="true"/>
-          <div className="mihwar-planet-core" aria-hidden="true">
-            <div className="mihwar-planet-atmosphere"/>
-            <div className="mihwar-planet-surface"/>
-            <div className="mihwar-planet-glint"/>
-            <div className="mihwar-planet-wordmark"><strong>مِحور</strong><span>KNOWLEDGE IN MOTION</span></div>
-          </div>
-          <div className="mihwar-planet-caption" aria-hidden="true"><span>من فضول صغير</span><i/><span>لعالم أكبر</span></div>
-          {learningWorlds.map(({ href, number, title, subtitle, description, icon: Icon, tone }) => <Link href={href} key={number} className={`mihwar-world-node mihwar-world-${tone}`}>
-            <span className="mihwar-world-number">{number}</span>
-            <span className="mihwar-world-icon"><Icon size={23} strokeWidth={1.7}/></span>
-            <span className="mihwar-world-copy"><strong>{title}</strong><em>{subtitle}</em><small>{description}</small></span>
-            <ArrowLeft className="mihwar-world-arrow" size={16}/>
-          </Link>)}
-        </div>
+        <div className="mihwar-horizon-shell">
+          <div className="mihwar-horizon-copy">
+            <span className="mihwar-horizon-kicker">مِحور · MIHWAR · منظومة المعرفة والتطبيق</span>
+            <h1 id="mihwar-horizon-title">نفهم لندرك.. وندرك لنصبح أكثر وعيًا.</h1>
+            <p className="mihwar-horizon-subtitle">
+              مِحور منصة معرفية عملية تنظّم المناهج المفتوحة، الخدمات الهندسية، مختبرات الزراعة الذكية، وبوابة الوظائف في مسارات واضحة ومباشرة.
+            </p>
 
-        <div className="mihwar-planetary-bottom relative">
-          <form className="mihwar-planetary-search" onSubmit={submitSearch}>
-            <Search size={18} aria-hidden="true"/>
-            <input value={query} onChange={event => setQuery(event.target.value)} placeholder="عايز إيه النهارده؟ ابحث عن منهج، كتاب، دبلومة، وظيفة، أو ذكاء اصطناعي..." aria-label="البحث في منصة محور"/>
-            <button type="submit">ابحث <ArrowLeft size={15}/></button>
-          </form>
-          {searchMatches.length > 0 && (
-            <div className="mx-auto mt-2 w-full max-w-2xl overflow-hidden rounded-2xl border border-[#7AC8B8]/40 bg-[#0A2528]/95 shadow-2xl backdrop-blur-md">
-              {searchMatches.map(item => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-right transition last:border-b-0 hover:bg-[#123F43]"
-                >
-                  <div>
-                    <div className="text-sm font-bold text-white">{item.title}</div>
-                    <div className="text-xs text-[#9FE3D5]">{item.subtitle}</div>
-                  </div>
-                  <ArrowLeft size={15} className="shrink-0 text-[#7AC8B8]" />
-                </Link>
-              ))}
+            <div className="mihwar-horizon-search-wrap">
+              <form className="mihwar-planetary-search" onSubmit={submitSearch}>
+                <Search size={18} aria-hidden="true" />
+                <input
+                  value={query}
+                  onChange={event => setQuery(event.target.value)}
+                  placeholder="عايز إيه النهارده؟ ابحث عن منهج، كتاب، حاسبة، وظيفة..."
+                  aria-label="البحث في منصة محور"
+                />
+                <button type="submit">
+                  ابحث <ArrowLeft size={15} />
+                </button>
+              </form>
+              {searchMatches.length > 0 && (
+                <div className="mihwar-search-dropdown">
+                  {searchMatches.map(item => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 text-right transition last:border-b-0 hover:bg-[#123F43]"
+                    >
+                      <div>
+                        <div className="text-sm font-bold text-white">{item.title}</div>
+                        <div className="text-xs text-[#9FE3D5]">{item.subtitle}</div>
+                      </div>
+                      <ArrowLeft size={15} className="shrink-0 text-[#7AC8B8]" />
+                    </Link>
+                  ))}
+                </div>
+              )}
             </div>
-          )}
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Link href="/free" className="inline-flex items-center gap-2 rounded-full border border-[#5EEAD4] bg-[#0F766E] px-5 py-2.5 text-xs font-black text-white shadow-[0_0_24px_rgba(45,212,191,0.35)] transition hover:bg-[#115E59]"><Sparkles size={15}/> المكتبة المفتوحة مجانًا <ArrowLeft size={14}/></Link>
-            <Link href="/careers" className="group relative inline-flex items-center gap-2 rounded-full border border-amber-300 bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 px-5 py-2.5 text-xs font-black text-[#2C1F00] shadow-[0_0_28px_rgba(251,191,36,0.6)] transition hover:scale-105 hover:shadow-[0_0_40px_rgba(251,191,36,0.85)]">
-              <span className="absolute -inset-0.5 -z-10 rounded-full bg-amber-300/50 blur-sm animate-pulse" aria-hidden="true"/>
-              <Star size={15} className="fill-[#2C1F00] text-[#2C1F00]"/>
-              <span>بوابة الوظائف · كنز الفرص</span>
-              <ArrowLeft size={14}/>
-            </Link>
-            <Link href="/paths" className="inline-flex items-center gap-2 rounded-full border border-[#7AC8B8] bg-[#123F43]/80 px-4 py-2 text-xs font-black text-[#D9FFF4] transition hover:bg-[#1A5959]">خريطة المسارات <ArrowLeft size={14}/></Link>
-            <PWAInstallButton />
+
+            <div className="mihwar-horizon-actions">
+              <Link
+                href="/free"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#5EEAD4]/80 bg-[#0F766E] px-5 py-2.5 text-sm font-black text-white shadow-[0_6px_22px_rgba(15,118,110,0.45)] transition hover:bg-[#115E59]"
+              >
+                <Sparkles size={15} />
+                <span>المكتبة المفتوحة مجانًا</span>
+                <ArrowLeft size={15} />
+              </Link>
+              <Link
+                href="/careers"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-amber-300/90 bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 px-4 py-2.5 text-sm font-black text-[#2C1F00] shadow-[0_6px_22px_rgba(245,158,11,0.38)] transition hover:brightness-105"
+              >
+                <Star size={15} className="fill-[#2C1F00] text-[#2C1F00]" />
+                <span>بوابة الوظائف</span>
+              </Link>
+              <Link
+                href="/paths"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-[#E6F7F5] backdrop-blur-sm transition hover:border-[#7EE4D6]/60 hover:bg-white/15"
+              >
+                <span>خريطة المسارات</span>
+                <ArrowLeft size={14} />
+              </Link>
+              <PWAInstallButton />
+            </div>
           </div>
+
+          <nav className="mihwar-horizon-pillars" aria-label="أعمدة منصة مِحور الرئيسية">
+            {horizonPillars.map(({ href, title, description, icon: Icon, tone, external }) => {
+              const cardClass = `mihwar-pillar-card ${tone === "amber" ? "mihwar-pillar-amber" : ""}`;
+              const cardBody = (
+                <>
+                  <div className="mihwar-pillar-top">
+                    <span className="mihwar-pillar-icon" aria-hidden="true">
+                      <Icon size={21} strokeWidth={1.8} />
+                    </span>
+                    <ArrowLeft className="mihwar-pillar-arrow" size={16} aria-hidden="true" />
+                  </div>
+                  <div className="mihwar-pillar-copy">
+                    <strong>{title}</strong>
+                    <small>{description}</small>
+                  </div>
+                </>
+              );
+              return external ? (
+                <a key={href} href={href} className={cardClass}>
+                  {cardBody}
+                </a>
+              ) : (
+                <Link key={href} href={href} className={cardClass}>
+                  {cardBody}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </section>
+
+      <section className="mihwar-real-stats" aria-label="أرقام فعلية داخل منصة مِحور">
+        <div className="mihwar-real-stats-inner">
+          {realStats.map(({ href, value, label }) => (
+            <Link key={href} href={href} className="mihwar-real-stat">
+              <strong>{value}</strong>
+              <span>{label}</span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -219,9 +277,8 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
             />
             <div className="absolute inset-0 bg-gradient-to-l from-[#1F1704]/92 via-[#2A1E05]/78 to-[#122624]/82" />
             <div className="relative flex items-center gap-4">
-              <span className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-500 text-[#2C1F00] shadow-[0_0_32px_rgba(251,191,36,0.85)]">
-                <span className="absolute -inset-1 rounded-2xl bg-amber-300/45 blur-md animate-pulse" aria-hidden="true"/>
-                <Star size={30} className="relative fill-[#2C1F00] text-[#2C1F00]"/>
+              <span className="relative grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-yellow-200 via-amber-400 to-amber-500 text-[#2C1F00] shadow-[0_0_28px_rgba(251,191,36,0.45)]">
+                <Star size={30} className="fill-[#2C1F00] text-[#2C1F00]"/>
               </span>
               <div>
                 <span className="inline-flex items-center gap-1.5 text-xs font-black tracking-wide text-amber-300">

@@ -30,8 +30,7 @@ export interface BookUnit {
   sections: BookSection[];
 }
 
-export const PDF_ORIGINAL_URL =
-  '/assets/aistudio/________________________________________-v4_261127_094213_1b2a7e3e.pdf';
+export const PDF_ORIGINAL_URL = '/books/ala-hafat-al-badihi.pdf';
 
 export const PRINT_BOOK_PDF_URL = '/books/ala-hafat-albadihi-print.pdf';
 

@@ -68,7 +68,7 @@ function gradesFor(country: CountryKey, stage: StageKey): GradeCard[] {
     cards[1] = { title: "الصف الثاني الابتدائي", note: "دروس ومراجعات · معاينات مجانية", href: "/curricula/primary/2" };
     cards[2] = { title: "الصف الثالث الابتدائي", note: "منصة تفاعلية كاملة · دروس وامتحانات ومعاينات مجانية", href: "/curricula/grade-3" };
     cards[3] = { title: "الصف الرابع الابتدائي", note: "منصة تفاعلية كاملة · دروس وامتحانات ومعاينات مجانية", href: "/curricula/grade-4" };
-    cards[4] = { title: "الصف الخامس الابتدائي", note: "6 مواد تفاعلية كاملة · عربي، إنجليزي، رياضيات، علوم، دراسات، ICT", href: "/curricula/primary/5" };
+    cards[4] = { title: "الصف الخامس الابتدائي", note: "6 مواد تفاعلية كاملة + مواد إضافية ومعاينات مجانية", href: "/curricula/primary/5", subjects: gradeFiveSubjects };
     cards[5] = { title: "الصف السادس الابتدائي", note: "دروس ومراجعات · معاينات مجانية", href: "/curricula/primary/6" };
     return cards;
   }
@@ -120,7 +120,7 @@ export default function CurriculaHubPage({ lang, setLang, user, onLogin }: Share
             <p className="mt-3 max-w-3xl text-sm leading-7 text-white/85">{t(lang, "Each step opens the matching study path and keeps its materials together.", "كل اختيار يوصلك للمسار الدراسي المطابق، ومحتوى الصف يظل داخل صفحته فقط.")}</p>
           </header>
 
-          <Link href="/school-stories" className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl border border-[#D5E7D9] bg-[#173F37] p-5 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-7">
+          <Link href="/library/prophets-stories" className="group relative mb-6 flex flex-col gap-4 overflow-hidden rounded-3xl border border-[#D5E7D9] bg-[#173F37] p-5 text-white shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl sm:flex-row sm:items-center sm:justify-between sm:p-7">
             <img
               src="/prophets-stories/images/musa/musa-complete-story-master-scene.jpg"
               alt="واحة قصص الأنبياء"
@@ -135,8 +135,8 @@ export default function CurriculaHubPage({ lang, setLang, user, onLogin }: Share
               />
               <div>
                 <span className="text-xs font-bold tracking-wide text-[#D8F1DF]">MIHWAR · حكايات تُشاهَد وتُعاش</span>
-                <h2 className="mt-1 text-2xl font-black sm:text-3xl">واحة قصص الأنبياء والحواديت</h2>
-                <p className="mt-2 text-sm leading-7 text-white/90">شاهد القصة واقرأ أحداثها ومشاهدها داخل الموقع — من غير تنزيل ملفات.</p>
+                <h2 className="mt-1 text-2xl font-black sm:text-3xl">واحة قصص الأنبياء والحواديت (12 قصة)</h2>
+                <p className="mt-2 text-sm leading-7 text-white/90">12 قصة مصوّرة بصوت الراوي ونص عربي نظيف — من غير تنزيل ملفات أو أي نصوص تقنية.</p>
               </div>
             </div>
             <span className="relative inline-flex w-fit items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-black text-[#175548] shadow-sm group-hover:bg-[#E8F5EC]">ادخل الواحة <ChevronLeft size={18}/></span>

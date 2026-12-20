@@ -322,8 +322,8 @@ export function FloatingAIChat({ lang }: FloatingAIChatProps) {
 
                 <div className="flex items-center justify-between mt-1.5 px-1 text-[9px] text-[#a0b0a8]">
                   <span>{t(lang, "AI study guide", "مساعد دراسي إرشادي")}</span>
-                  <Link href="/study" className="text-[#38bdf8] hover:underline font-bold">
-                    {t(lang, "Open Full Assistant", "فتح الشاشة الكاملة")} ↗
+                  <Link href="/teachers" className="text-[#38bdf8] hover:underline font-bold">
+                    {t(lang, "Find a Teacher", "معلمو مِحور")} ↗
                   </Link>
                 </div>
               </div>

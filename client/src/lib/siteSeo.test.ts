@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getPageSeo, isKnownAppRoute, SITE_IDENTITY_JSON_LD, SITE_NAME } from "@shared/siteSeo";
+import { FOUNDER_PERSON_JSON_LD, getPageSeo, isKnownAppRoute, SITE_IDENTITY_JSON_LD, SITE_NAME, VERIFIED_PERSONAL_LINKEDIN, VERIFIED_SOCIAL_LINKS } from "@shared/siteSeo";
 
 describe("Mihwar site SEO metadata", () => {
   it("defines the bilingual site name and homepage identity", () => {
@@ -13,6 +13,27 @@ describe("Mihwar site SEO metadata", () => {
     expect(home.noindex).toBe(false);
     expect(schema["@graph"][0]?.name).toBe(SITE_NAME);
     expect(schema["@graph"][1]?.name).toBe(SITE_NAME);
+    expect(schema["@graph"][1]?.founder).toEqual({ "@id": "https://mihwar-edu.com/founder-vision#person" });
+  });
+
+  it("defines executive founder SEO, portrait metadata, and Person/ProfilePage JSON-LD", () => {
+    const ar = getPageSeo("/founder-vision", "", "ar");
+    const en = getPageSeo("/founder-vision", "", "en");
+    const schema = JSON.parse(FOUNDER_PERSON_JSON_LD) as { "@graph": Array<Record<string, unknown>> };
+    const person = schema["@graph"].find(node => node["@type"] === "Person");
+    const profilePage = schema["@graph"].find(node => node["@type"] === "ProfilePage");
+
+    expect(ar.canonical).toBe("https://mihwar-edu.com/founder-vision");
+    expect(ar.ogType).toBe("profile");
+    expect(ar.image).toBe("https://mihwar-edu.com/images/eng_amr_selim.jpg");
+    expect(ar.title).toContain("عمرو عبدالشافي سليم");
+    expect(en.title).toContain("Amr Abdelshafy Selim");
+    expect(ar.noindex).toBe(false);
+    expect(person?.name).toBe("Amr Abdelshafy Selim");
+    expect(person?.alternateName).toContain("عمرو عبدالشافي سليم");
+    expect(person?.sameAs).toEqual([VERIFIED_PERSONAL_LINKEDIN, ...VERIFIED_SOCIAL_LINKS]);
+    expect(Array.isArray(person?.hasCredential)).toBe(true);
+    expect(profilePage?.mainEntity).toEqual({ "@id": "https://mihwar-edu.com/founder-vision#person" });
   });
 
   it("uses self-canonical URLs and page-specific copy for public routes", () => {

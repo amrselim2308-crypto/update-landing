@@ -84,7 +84,7 @@ const groups: DirectoryGroup[] = [
       { ar: "مجموعة الكتب", en: "Books suite", href: "/books-suite" },
       { ar: "المكتبة الأدبية", en: "Literary library", href: "/literary-library" },
       { ar: "قصص الأنبياء", en: "Prophets’ stories", href: "/library/prophets-stories" },
-      { ar: "فهرس الموارد المستوردة", en: "Imported resources catalogue", href: "/catalog/imported" },
+      { ar: "دليل المقررات والموارد التخصصية", en: "Specialist courses & resources", href: "/catalog/imported" },
       { ar: "موارد وأدوات مِحور المتخصصة — المجموعات الأربع الجديدة", en: "Mihwar specialist resources — four new collections", href: "/resources" },
       { ar: "مختبرات الزراعة الحديثة AgriTech", en: "AgriTech modern agriculture labs", href: "/mihwar-content/agri-labs/index.html" },
       { ar: "الطب البديل والتاريخي (مستكشف تفاعلي)", en: "Alternative & historical medicine explorer", href: "/mihwar-content/resource-packs/alternative-historical-medicine/Mehwar_Alternative_Explorer.html" },

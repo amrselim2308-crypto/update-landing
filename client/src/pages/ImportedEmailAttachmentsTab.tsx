@@ -46,9 +46,9 @@ export default function ImportedEmailAttachmentsTab() {
     <header className="rounded-2xl border border-[#DCE8E2] bg-white p-5 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-black text-[#26877E]">دفعة مرفقات البريد</p>
-          <h2 className="mt-1 text-2xl font-black">مواد جديدة مرتبة حسب نوعها</h2>
-          <p className="mt-2 max-w-3xl text-sm leading-7 text-[#617A72]">قُسّمت الملفات إلى قصص وسير، وموضوعات إيمانية، وموارد التركيز والمرحلة الابتدائية، وحزم مهنية. المرفقات المستوردة محفوظة للمراجعة ولا يتوفر تنزيل عام لها حاليًا؛ ستظهر هنا طريقة الإتاحة بعد اعتماد الملفات أو ربطها بمنتجات محمية.</p>
+          <p className="text-xs font-black text-[#26877E]">مكتبة الملفات والحزم</p>
+          <h2 className="mt-1 text-2xl font-black">موارد تعليمية مرتبة حسب نوعها</h2>
+          <p className="mt-2 max-w-3xl text-sm leading-7 text-[#617A72]">قُسّمت الملفات إلى قصص وسير، وموضوعات إيمانية، وموارد التركيز والمرحلة الابتدائية، وحزم مهنية. بعض الملفات قيد المراجعة حاليًا ولا يتوفر لها تنزيل عام بعد؛ ستظهر طريقة الإتاحة أو ربطها بحزمة محمية فور اعتمادها.</p>
         </div>
         <div className="grid min-w-[230px] grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-[#EAF5F0] p-3"><strong className="block text-xl font-black text-[#17675F]">{publicCount}</strong><span className="text-[10px] font-bold text-[#526F66]">تنزيل مباشر</span></div>

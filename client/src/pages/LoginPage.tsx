@@ -123,7 +123,12 @@ export default function LoginPage({ lang, setLang }: LoginPageProps) {
         setMode("login");
         setPassword("");
       } else {
-        window.location.assign(next);
+        if (next !== "/") {
+          window.location.assign(next);
+        } else {
+          const role = result?.user?.role;
+          window.location.assign(role === "admin" ? "/admin" : role === "teacher" ? "/teacher" : "/parent");
+        }
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : "حدث خطأ غير متوقع.");

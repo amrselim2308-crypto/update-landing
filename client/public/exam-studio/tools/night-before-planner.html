@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مولّد خطة ليلة الامتحان | استوديو مِحور</title>
+  <link rel="stylesheet" href="../assets/studio.css" />
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-header-inner">
+      <a class="studio-brand" href="../index.html">مِحور · استوديو المراجعات</a>
+      <nav class="studio-nav">
+        <a href="../index.html">كل الصفوف</a>
+        <a href="../primary/grade-5.html">خامسة ابتدائي</a>
+        <a href="../preparatory/prep-3.html">تالتة إعدادي</a>
+      </nav>
+      <button class="btn btn-primary btn-sm" type="button" onclick="window.print()">طباعة الجدول A4</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="kicker">أداة تنظيم ذكية · تعمل أوفلاين</span>
+      <h1>مولّد خطة ليلة الامتحان بنظام البومودورو الذكي</h1>
+      <p>بدل المذاكرة العشوائية، اكتب عدد الساعات المتاحة اليوم وحدّد مستواك في كل مادة، وسيبني لك الجدول خطة متوازنة تعطي وقتًا أكبر للمادة الأضعف مع استراحات قصيرة.</p>
+    </section>
+
+    <div class="grid-2 no-print" style="margin-bottom:20px;">
+      <section class="card">
+        <h3>إعدادات اليوم</h3>
+        <label style="font-size:13px;font-weight:700;">اسم الطالب (اختياري)
+          <input id="student-name" type="text" placeholder="مثال: يوسف أحمد" style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:10px;" />
+        </label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <label style="font-size:13px;font-weight:700;">ساعات المذاكرة المتاحة
+            <input id="hours-avail" type="number" min="1" max="10" value="4" style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:10px;" />
+          </label>
+          <label style="font-size:13px;font-weight:700;">ساعة البداية
+            <input id="start-time" type="time" value="16:00" style="width:100%;margin-top:6px;padding:9px 12px;border:1px solid var(--border-strong);border-radius:10px;" />
+          </label>
+        </div>
+        <button id="gen-btn" class="btn btn-primary" type="button">ولّد خطة المذاكرة الآن</button>
+      </section>
+
+      <section class="card">
+        <h3>مستواك الحالي في كل مادة</h3>
+        <div id="subjects-config" style="display:grid;gap:8px;"></div>
+      </section>
+    </div>
+
+    <section class="card" id="plan-output"></section>
+  </main>
+
+  <script>
+    (function () {
+      var subs = [
+        { name: "اللغة العربية", level: "mid" },
+        { name: "الرياضيات", level: "weak" },
+        { name: "اللغة الإنجليزية", level: "mid" },
+        { name: "العلوم", level: "weak" },
+        { name: "الدراسات الاجتماعية", level: "strong" },
+        { name: "تكنولوجيا المعلومات / الحاسب", level: "strong" }
+      ];
+
+      function renderSubs() {
+        var box = document.getElementById("subjects-config");
+        box.innerHTML = "";
+        subs.forEach(function (s, i) {
+          var row = document.createElement("div");
+          row.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--border);padding-bottom:6px;";
+          row.innerHTML = '<span style="font-size:13px;font-weight:700;">' + s.name + '</span>';
+          var sel = document.createElement("select");
+          sel.style.cssText = "padding:6px 10px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;font-size:12px;font-weight:700;";
+          [["weak", "يحتاج تركيزًا كبيرًا"], ["mid", "متوسط"], ["strong", "قوي (مراجعة سريعة)"]].forEach(function (o) {
+            var opt = document.createElement("option");
+            opt.value = o[0];
+            opt.textContent = o[1];
+            if (s.level === o[0]) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", function () { subs[i].level = sel.value; });
+          row.appendChild(sel);
+          box.appendChild(row);
+        });
+      }
+
+      function addMinutes(timeStr, add) {
+        var parts = timeStr.split(":").map(Number);
+        var total = parts[0] * 60 + parts[1] + add;
+        var h = Math.floor(total / 60) % 24;
+        var m = total % 60;
+        var suffix = h >= 12 ? "م" : "ص";
+        var h12 = h % 12 === 0 ? 12 : h % 12;
+        return h12 + ":" + String(m).padStart(2, "0") + " " + suffix;
+      }
+
+      function generate() {
+        var hours = Math.max(1, Math.min(10, Number(document.getElementById("hours-avail").value) || 4));
+        var start = document.getElementById("start-time").value || "16:00";
+        var name = document.getElementById("student-name").value.trim();
+        var totalBlocks = Math.floor((hours * 60) / 35); // 25 min focus + 10 min rest
+        var weight = { weak: 3, mid: 2, strong: 1 };
+        var pool = [];
+        subs.forEach(function (s) {
+          for (var w = 0; w < weight[s.level]; w++) pool.push(s);
+        });
+
+        var tasks = [
+          "كبسولة الفهم + استخراج مفتاح الحل",
+          "بطاقات التقليب 3D (استرجاع نشط)",
+          "صائد الفخاخ وتجنب الأخطاء الشائعة",
+          "حل 5 أسئلة في محاكي اللجنة"
+        ];
+
+        var out = document.getElementById("plan-output");
+        var html = '<div class="card-meta">خطة مخصصة' + (name ? " · " + name : "") + '</div>';
+        html += '<h2 style="margin:4px 0 12px;">جدول اليوم: ' + totalBlocks + ' جلسات تركيز (25 دقيقة مذاكرة + 10 دقائق راحة)</h2>';
+        html += '<div style="display:grid;gap:8px;">';
+        var cursor = 0;
+        for (var i = 0; i < totalBlocks; i++) {
+          var sub = pool[i % pool.length];
+          var task = tasks[i % tasks.length];
+          var from = addMinutes(start, cursor);
+          var to = addMinutes(start, cursor + 25);
+          cursor += 35;
+          html += '<label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:#fafcfb;">' +
+            '<span style="display:flex;align-items:center;gap:10px;"><input type="checkbox" /> <strong>' + sub.name + '</strong> <span style="color:var(--ink-muted);font-size:13px;">— ' + task + '</span></span>' +
+            '<span class="tabular" style="font-size:12px;font-weight:800;color:var(--accent);white-space:nowrap;">' + from + ' - ' + to + '</span>' +
+          '</label>';
+        }
+        html += '</div><div class="callout-key" style="margin-top:12px;"><strong>قاعدة ذهبية:</strong> أغلق أي إشعارات خلال الـ 25 دقيقة، واشرب ماءً وقم بحركة خفيفة خلال الـ 10 دقائق راحة.</div>';
+        out.innerHTML = html;
+      }
+
+      renderSubs();
+      generate();
+      document.getElementById("gen-btn").addEventListener("click", generate);
+    })();
+  </script>
+</body>
+</html>

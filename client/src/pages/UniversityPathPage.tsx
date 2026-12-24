@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, BookOpen, GraduationCap, Tag } from "lucide-react";
+import { ArrowLeft, BookOpen, Briefcase, FileText, GraduationCap, Tag } from "lucide-react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import type { SharedPageProps } from "./Home";
@@ -20,8 +20,10 @@ export default function UniversityPathPage({ lang, setLang, user, onLogin }: Sha
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <nav aria-label={ar ? "اختصارات" : "Quick links"} className="mb-8 flex flex-wrap gap-3">
-          <Link href="/offers" className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-5 py-3 text-sm font-extrabold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-200"><Tag size={17}/>{ar ? "العروض والكورسات" : "Offers & courses"}<ArrowLeft size={15}/></Link>
+          <Link href="/careers" className="inline-flex items-center gap-2 rounded-full bg-amber-100 px-5 py-3 text-sm font-extrabold text-amber-900 ring-1 ring-amber-200 transition hover:bg-amber-200"><Briefcase size={17}/>{ar ? "بوابة الوظائف" : "Jobs portal"}<ArrowLeft size={15}/></Link>
+          <Link href="/offers/com-04" className="inline-flex items-center gap-2 rounded-full border border-[#C9DCD7] bg-white px-5 py-3 text-sm font-extrabold text-[#175451] transition hover:bg-[#EFF8F4]"><FileText size={17}/>{ar ? "مشاريع التخرج والسيرة الذاتية" : "Graduation projects & CV"}<ArrowLeft size={15}/></Link>
           <Link href="/academy" className="inline-flex items-center gap-2 rounded-full border border-[#C9DCD7] bg-white px-5 py-3 text-sm font-extrabold text-[#175451] transition hover:bg-[#EFF8F4]"><BookOpen size={17}/>{ar ? "الأكاديمية التطبيقية" : "Applied academy"}<ArrowLeft size={15}/></Link>
+          <Link href="/offers" className="inline-flex items-center gap-2 rounded-full border border-[#C9DCD7] bg-white px-5 py-3 text-sm font-extrabold text-[#175451] transition hover:bg-[#EFF8F4]"><Tag size={17}/>{ar ? "العروض والكورسات" : "Offers & courses"}<ArrowLeft size={15}/></Link>
         </nav>
 
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
@@ -42,13 +44,24 @@ export default function UniversityPathPage({ lang, setLang, user, onLogin }: Sha
           </Link>)}
         </div>
 
-        <section className="mt-9 rounded-3xl border border-[#DCE8E2] bg-[#EDF5F1] p-5 sm:p-6">
-          <h2 className="text-lg font-black">{ar ? "مساحات جامعية أخرى" : "More university resources"}</h2>
+        <section className="mt-9 rounded-3xl border border-amber-200 bg-gradient-to-l from-amber-50 to-white p-5 sm:p-6" aria-labelledby="graduates-path-title">
+          <span className="text-xs font-black text-amber-700">{ar ? "للخريجين وسوق العمل" : "FOR GRADUATES & CAREERS"}</span>
+          <h2 id="graduates-path-title" className="mt-1 text-xl font-black text-[#173D3B]">{ar ? "من مشروع التخرج إلى أول وظيفة" : "From graduation project to your first role"}</h2>
+          <p className="mt-1 text-sm leading-7 text-[#5A6F67]">{ar ? "انتقل مباشرةً إلى فرص العمل المجمّعة، وحقيبة مشاريع التخرج وبناء السيرة الذاتية المتوافقة مع أنظمة الفرز (ATS) وأسئلة المقابلات." : "Jump directly to curated job listings, graduation project ideas, ATS CV guides, and interview prep."}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Link href="/careers" className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-black text-white transition hover:bg-amber-600"><Briefcase size={16}/>{ar ? "افتح بوابة الوظائف" : "Open jobs portal"}<ArrowLeft size={15}/></Link>
+            <Link href="/offers/com-04" className="inline-flex items-center gap-2 rounded-xl border border-amber-300 bg-white px-5 py-3 text-sm font-extrabold text-amber-900 transition hover:bg-amber-100"><FileText size={16}/>{ar ? "حقيبة التخرج وATS CV" : "Graduation & ATS CV pack"}<ArrowLeft size={15}/></Link>
+            <Link href="/curricula/university-library" className="inline-flex items-center gap-2 rounded-xl border border-[#C9DCD7] bg-white px-5 py-3 text-sm font-bold text-[#175451] transition hover:border-[#72BEB1]"><BookOpen size={16}/>{ar ? "مكتبة الكليات الثماني" : "8-faculty library"}</Link>
+          </div>
+        </section>
+
+        <section className="mt-6 rounded-3xl border border-[#DCE8E2] bg-[#EDF5F1] p-5 sm:p-6">
+          <h2 className="text-lg font-black">{ar ? "مساحات ومراجع جامعية إضافية" : "More university resources"}</h2>
           <p className="mt-1 text-sm leading-7 text-[#60736A]">{ar ? "هذه موارد إضافية مستقلة عن صفحات الكليات، حتى يظل مسار كل طالب واضحًا." : "These are separate resources; each faculty page stays focused on its own content."}</p>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link href="/curricula/mihwar?tab=university" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "مسارات ومقررات أكاديمية إضافية" : "Additional academic tracks"}</Link>
-            <Link href="/catalog/imported" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "فهرس الموارد المستوردة" : "Imported resources catalogue"}</Link>
-            <Link href="/catalog/imported?tab=attachments" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "المرفقات الجديدة" : "New email attachments"}</Link>
+            <Link href="/catalog/imported" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "دليل المقررات والموارد التخصصية" : "Specialist courses & resources"}</Link>
+            <Link href="/catalog/imported?tab=attachments" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "مكتبة الملفات والحزم" : "Files & resource packs"}</Link>
             <Link href="/catalog/imported?tab=agri" className="rounded-xl border border-[#C9DCD7] bg-white px-4 py-3 text-sm font-bold text-[#175451] hover:border-[#72BEB1]">{ar ? "الدبلومة الزراعية التطبيقية" : "Applied agriculture diploma"}</Link>
           </div>
         </section>

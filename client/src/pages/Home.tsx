@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowLeft, BookOpen, BookOpenCheck, Briefcase, Cpu, GraduationCap, Library, Sprout, UsersRound, Award, Brain, Globe, FlaskConical, Calculator, Search, University, Languages, Atom, Dna, Microscope, Mountain, Compass, HeartHandshake, Wrench, Landmark, Sparkles, Star } from "lucide-react";
+import { ArrowLeft, BookOpen, BookOpenCheck, Briefcase, Cpu, Download, GraduationCap, Library, Sprout, UsersRound, Award, Brain, Globe, FlaskConical, Calculator, Search, University, Languages, Atom, Dna, Microscope, Mountain, Compass, HeartHandshake, Wrench, Landmark, Sparkles, Star } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import { PWAInstallButton } from "@/features/mihwar-suite/components/PWAInstallButton";
@@ -66,7 +66,7 @@ const secondarySections = [
   { title: "المجتمع والأنشطة", items: [
     ["/discover", "المسابقات والاستكشاف", "اكتشف مساحات مِحور ومبادراته", Award],
     ["/marketplace/students", "سوق الطلاب", "أدوات الدراسة والتخصصات", GraduationCap],
-    ["/tools", "مساحة الأدوات العملية COM-07", "مركز الامتحانات وإدارة العملاء والميزانية وخط إنتاج المحتوى", Wrench],
+    ["/tools", "مركز المذاكرة وإدارة العملاء والميزانية", "أدوات تنظيم الدراسة والعمل الحر والمحتوى", Wrench],
     ["/contact", "تواصل مع مِحور", "الاستفسارات والشراكات", UsersRound],
   ]},
 ] as const;
@@ -86,7 +86,7 @@ const realStats = [
 ] as const;
 
 const institutionPaths = [
-  { href: "/curricula", number: "01", title: "طلاب وأولياء أمور", description: "مناهج مصر والسعودية والإمارات، كتب مجانية، قصص الأنبياء، ومراجعات منظمة مع إمكانية حجز معلم.", action: "ادخل مسار المدارس", icon: GraduationCap, tone: "teal" },
+  { href: "/curricula", number: "01", title: "طلاب وأولياء أمور", description: "مناهج مصر والسعودية والإمارات، كتب مجانية، قصص الأنبياء، ومراجعات منظمة مع استوديو الامتحانات التفاعلي.", action: "ادخل مسار المدارس", icon: GraduationCap, tone: "teal" },
   { href: "/university", number: "02", title: "جامعات وخريجون", description: "خريطة الكليات الثماني، المكتبة الأدبية المجانية، وموارد التخرج وبناء السيرة الذاتية.", action: "ادخل مسار الجامعات", icon: University, tone: "emerald" },
   { href: "/academy", number: "03", title: "مهنيون وهندسة وزراعة", description: "أكاديمية الفهم التطبيقي، المكتب الهندسي بالذكاء الاصطناعي، والأجريتك وسوق الأدوات.", action: "ادخل المسار التطبيقي", icon: Cpu, tone: "cyan" },
 ] as const;
@@ -95,11 +95,12 @@ const SMART_SEARCH_INDEX = [
   { href: "/curricula", title: "المناهج الدراسية (مدارس)", subtitle: "ابتدائي · إعدادي · ثانوي (مصر، السعودية، الإمارات)", keywords: ["منهج", "مناهج", "مدرسة", "مدارس", "ابتدائي", "اعدادي", "ثانوي", "عربي", "انجليزي", "رياضيات", "علوم", "فيزياء", "كيمياء", "أحياء"] },
   { href: "/university", title: "التعليم الجامعي والكليات", subtitle: "الكليات والمقررات والمراجعات الجامعية", keywords: ["جامعة", "جامعي", "كلية", "كليات", "مقرر", "محاضرات"] },
   { href: "/catalog/imported?tab=agri", title: "الدبلومة الزراعية التطبيقية", subtitle: "6 كورسات عملية · 24 وحدة · 72 درسًا", keywords: ["زراعة", "زراعي", "زراعية", "دبلومة", "ري", "بيوت محمية", "لاندسكيب", "اجريتك"] },
+  { href: "/technical-office-studio", title: "استوديو المكتب الفني والذكاء الاصطناعي", subtitle: "كتاب 30 فصلًا · R-C-I-K-O-V · BOQ · CRS · RFI", keywords: ["مكتب فني", "technical office", "boq", "crs", "rfi", "مواصفات", "شوب دروينج", "ai-to-01", "كتاب المكتب الفني"] },
   { href: "/ai-engineering-office", title: "المكتب الهندسي والذكاء الاصطناعي", subtitle: "استشارات هندسية، أدوات AI، وحلول رقمية", keywords: ["هندسة", "مهندس", "مكتب", "ذكاء", "اصطناعي", "ai", "برمجة", "تكنولوجيا"] },
   { href: "/books-suite", title: "المكتبة والكتب والمخطوطات", subtitle: "كتب ومراجع أصلية ومساحات قراءة", keywords: ["كتاب", "كتب", "مكتبة", "مراجع", "قراءة", "مخطوطات"] },
   { href: "/careers", title: "بوابة الوظائف وسوق العمل", subtitle: "فرص عمل محدثة وتأهيل الخريجين", keywords: ["وظيفة", "وظائف", "شغل", "عمل", "خريج", "خريجين", "توظيف"] },
   { href: "/offers", title: "العروض والباقات التجارية", subtitle: "أحدث العروض والخصومات والباقات الشاملة", keywords: ["عرض", "عروض", "باقة", "باقات", "سعر", "أسعار", "خصم", "اشتراك"] },
-  { href: "/teachers", title: "دليل المعلمين والخبراء", subtitle: "ابحث عن معلم أو متخصص في مادتك", keywords: ["معلم", "مدرس", "دكتور", "أستاذ", "شرح"] },
+  { href: "/teachers", title: "دليل المعلمين والخبراء (قريبًا)", subtitle: "قيد التجهيز — يمكنك التقديم للانضمام كمعلم الآن", keywords: ["معلم", "مدرس", "دكتور", "أستاذ", "شرح"] },
 ] as const;
 
 export default function HomePage({ lang, setLang, user, onLogin }: SharedPageProps) {
@@ -133,13 +134,21 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
   return <SiteShell lang={lang} setLang={setLang} user={user} onLogin={onLogin}>
     <main className="mihwar-modern-home mihwar-commercial-home mihwar-planetary-home" dir={ar ? "rtl" : "ltr"}>
-      <section className="mihwar-horizon-hero" aria-labelledby="mihwar-horizon-title">
-        <img
-          className="mihwar-horizon-img"
-          src="/images/mihwar_horizon_hero.jpg"
-          alt="منظر لأفق الأرض عند الفجر فوق مصر والبحر المتوسط والشرق الأوسط"
-          referrerPolicy="no-referrer"
-        />
+      <section className="mihwar-horizon-hero mihwar-brand-orbit-hero" aria-labelledby="mihwar-horizon-title">
+        <div className="mihwar-orbit-atmosphere" aria-hidden="true" />
+        <div className="mihwar-orbit-stage" aria-hidden="true">
+          <div className="mihwar-orbit-halo" />
+          <div className="mihwar-orbit-ring" />
+          <div className="mihwar-orbit-sphere">
+            <img
+              className="mihwar-orbit-earth-img"
+              src="/images/mihwar-earth-logo.webp"
+              alt="كرة مِحور الأرضية المضيئة وهي تدور"
+              referrerPolicy="no-referrer"
+            />
+          </div>
+          <div className="mihwar-orbit-rim" />
+        </div>
         <div className="mihwar-horizon-scrim" aria-hidden="true" />
 
         <div className="mihwar-horizon-shell">
@@ -184,6 +193,14 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
 
             <div className="mihwar-horizon-actions">
               <Link
+                href="/technical-office-studio"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#e6c36a]/90 bg-[#e6c36a] px-5 py-2.5 text-sm font-black text-[#121006] shadow-[0_6px_22px_rgba(230,195,106,0.34)] transition hover:bg-[#f0d386]"
+              >
+                <Cpu size={15} />
+                <span>دليل المكتب الفني والذكاء الاصطناعي</span>
+                <ArrowLeft size={15} />
+              </Link>
+              <Link
                 href="/free"
                 className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-[#5EEAD4]/80 bg-[#0F766E] px-5 py-2.5 text-sm font-black text-white shadow-[0_6px_22px_rgba(15,118,110,0.45)] transition hover:bg-[#115E59]"
               >
@@ -198,6 +215,14 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
                 <Star size={15} className="fill-[#2C1F00] text-[#2C1F00]" />
                 <span>بوابة الوظائف</span>
               </Link>
+              <a
+                href="/exam-studio/index.html"
+                className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border border-rose-200/90 bg-gradient-to-l from-rose-600 via-rose-500 to-orange-500 px-4 py-2.5 text-sm font-black text-white shadow-[0_0_24px_rgba(244,63,94,0.62)] transition hover:shadow-[0_0_34px_rgba(251,113,133,0.85)]"
+              >
+                <BookOpenCheck size={15} />
+                <span>مراجعات الامتحانات 2026</span>
+                <ArrowLeft size={14} />
+              </a>
               <Link
                 href="/paths"
                 className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/25 bg-white/10 px-4 py-2.5 text-sm font-bold text-[#E6F7F5] backdrop-blur-sm transition hover:border-[#7EE4D6]/60 hover:bg-white/15"
@@ -248,6 +273,82 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
               <span>{label}</span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="bg-[#040b18] px-4 py-5 sm:px-6" aria-label="أحدث إضافة في مِحور">
+        <div className="mx-auto mb-3 flex max-w-[1240px] flex-col gap-4 rounded-2xl border border-emerald-300/60 bg-gradient-to-l from-[#072924]/95 via-[#061D22]/95 to-[#171307]/95 px-5 py-4 text-white shadow-[0_0_32px_rgba(16,185,129,0.2)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3.5">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-[#e6c36a]/55 bg-[#0c352f] text-[#e6c36a]">
+              <Cpu size={23} />
+            </span>
+            <div>
+              <div className="text-xs font-bold text-[#e6c36a]">الإصدار الرئيسي · Mihwar Technical Office &amp; AI Studio</div>
+              <h2 className="text-base font-black text-white sm:text-lg">
+                نظام المكتب الفني بالذكاء الاصطناعي (30 فصلًا · R-C-I-K-O-V · BOQ وCRS وRFI)
+              </h2>
+            </div>
+          </div>
+          <Link
+            href="/technical-office-studio"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#e6c36a]/80 bg-[#e6c36a] px-4 py-2 text-xs font-black text-[#121006] transition hover:bg-[#f0d386]"
+          >
+            <span>معاينة الكتاب والأسعار</span>
+            <ArrowLeft size={14} />
+          </Link>
+        </div>
+        <div className="mx-auto flex max-w-[1240px] flex-col gap-4 rounded-2xl border border-rose-400/55 bg-gradient-to-l from-[#2A0E1B]/95 via-[#1C0F24]/95 to-[#0B172A]/95 px-5 py-4 text-white shadow-[0_0_32px_rgba(244,63,94,0.22)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3.5">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-rose-500 to-orange-400 text-white shadow-[0_0_20px_rgba(244,63,94,0.55)]">
+              <BookOpenCheck size={23} />
+            </span>
+            <div>
+              <div className="text-xs font-bold text-rose-300">جديد · استوديو مراجعات الامتحانات 2026</div>
+              <h2 className="text-base font-black text-white sm:text-lg">
+                ابتدائي وإعدادي (6 صفوف · 180 سؤالًا بالتفسير · بطاقات 3D · محاكي لجنة)
+              </h2>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2.5">
+            <a
+              href="/exam-studio/index.html"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-gradient-to-l from-rose-500 to-orange-500 px-4 py-2 text-xs font-black text-white shadow-[0_0_18px_rgba(244,63,94,0.45)] transition hover:brightness-110"
+            >
+              <span>افتح الاستوديو للمعاينة</span>
+              <ArrowLeft size={14} />
+            </a>
+            <a
+              href="/downloads/mihwar-exam-revisions-2026.zip"
+              download="mihwar-exam-revisions-2026.zip"
+              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-rose-300/60 bg-white/10 px-4 py-2 text-xs font-black text-rose-50 transition hover:bg-white/20"
+            >
+              <Download size={14} />
+              <span>تحميل مراجعات الامتحانات</span>
+            </a>
+          </div>
+        </div>
+        <div className="mx-auto mt-3 flex max-w-[1240px] flex-col gap-4 rounded-2xl border border-amber-300/60 bg-gradient-to-l from-[#0B2D30]/95 via-[#092126]/95 to-[#1A1608]/95 px-5 py-4 text-white shadow-[0_0_28px_rgba(230,195,106,0.2)] sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-3.5">
+            <img
+              src="/images/eng_amr_selim.jpg"
+              alt="عمرو عبدالشافي سليم — مؤسس مِحور"
+              referrerPolicy="no-referrer"
+              className="h-12 w-12 shrink-0 rounded-xl border border-amber-300/70 object-cover object-top"
+            />
+            <div>
+              <div className="text-xs font-bold text-amber-300">محدّث · الملف المهني والفكري للمؤسس</div>
+              <h2 className="text-base font-black text-white sm:text-lg">
+                عمرو عبدالشافي سليم — 18 مشروعًا هندسيًا · شهادات دولية · 52 إصدارًا PDF
+              </h2>
+            </div>
+          </div>
+          <Link
+            href="/founder-vision"
+            className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-amber-200/80 bg-gradient-to-l from-amber-400 via-yellow-300 to-amber-400 px-4 py-2 text-xs font-black text-[#1E1603] shadow-[0_0_18px_rgba(251,191,36,0.38)] transition hover:brightness-105"
+          >
+            <span>افتح صفحة المؤسس</span>
+            <ArrowLeft size={14} />
+          </Link>
         </div>
       </section>
 
@@ -306,11 +407,11 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
           </div>
         </div>
         <div className="grid gap-4 md:grid-cols-3">
-          <Link href="/offers/com-01" className="group rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-amber-900 dark:from-amber-950/40 dark:to-slate-900"><span className="text-xs font-black text-amber-700 dark:text-amber-300">COM-01 · للطلاب وأولياء الأمور</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">كبسولات الإنقاذ السريع للامتحانات</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">مراجعات للابتدائي والإعدادي والثانوي، وبنك أسئلة وعرض مراجعة لأولياء الأمور.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-700 dark:text-amber-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
-          <Link href="/offers/com-02" className="group rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-teal-900 dark:from-teal-950/40 dark:to-slate-900"><span className="text-xs font-black text-teal-700 dark:text-teal-300">COM-02 · للمهندسين والزراعة</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">حقيبة أدوات الهندسة وAgriTech</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">شيتات Excel للمكتب الفني والمزارع، ودليل 120 أمر ذكاء اصطناعي.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-700 dark:text-teal-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
-          <Link href="/offers/com-04" className="group rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-indigo-900 dark:from-indigo-950/40 dark:to-slate-900"><span className="text-xs font-black text-indigo-700 dark:text-indigo-300">COM-04 · للخريجين</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">حقيبة مشاريع التخرج والمسار الوظيفي</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">40 فكرة مشروع لثماني كليات، وATS CV، وأسئلة مقابلات وأدوات متابعة.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-indigo-700 dark:text-indigo-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
+          <Link href="/offers/com-01" className="group rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-amber-900 dark:from-amber-950/40 dark:to-slate-900"><span className="text-xs font-black text-amber-700 dark:text-amber-300">مسار مصر · للطلاب وأولياء الأمور</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">كبسولات الإنقاذ السريع للامتحانات</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">مراجعات للابتدائي والإعدادي والثانوي، وبنك أسئلة وعرض مراجعة لأولياء الأمور.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-amber-700 dark:text-amber-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
+          <Link href="/offers/com-08" className="group rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-teal-900 dark:from-teal-950/40 dark:to-slate-900"><span className="text-xs font-black text-teal-700 dark:text-teal-300">مصر والخليج · للمهندسين والزراعة</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">حقيبة الحاسبات الهندسية والتطبيقية</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">شيتات BOQ والخرسانة وفواقد الشبكات وأدوات المكتب الفني بإشراف عملي.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-teal-700 dark:text-teal-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
+          <Link href="/offers/com-04" className="group rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 to-white p-5 shadow-sm transition hover:-translate-y-1 hover:shadow-lg dark:border-indigo-900 dark:from-indigo-950/40 dark:to-slate-900"><span className="text-xs font-black text-indigo-700 dark:text-indigo-300">للطلاب والخريجين</span><h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">حقيبة مشاريع التخرج والمسار الوظيفي</h3><p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">40 فكرة مشروع لثماني كليات، وATS CV، وأسئلة مقابلات وأدوات متابعة.</p><span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-indigo-700 dark:text-indigo-300">تفاصيل الحزمة <ArrowLeft size={15}/></span></Link>
         </div>
-        <p className="mt-4 text-xs leading-6 text-slate-500 dark:text-slate-400">الأسعار والتفاصيل الكاملة لكل حزمة موضحة داخل صفحة العروض، مع إمكانية الطلب والاستفسار المباشر عبر واتساب.</p>
+        <p className="mt-4 text-xs leading-6 text-slate-500 dark:text-slate-400">الأسعار والتفاصيل الكاملة لكل حزمة موضحة داخل صفحة العروض، والطلب والتأكيد حاليًا عبر واتساب المباشر (الدفع الإلكتروني التلقائي قيد التجهيز).</p>
       </section>
 
       <section className="mihwar-commercial-paths" id="mihwar-learning-paths" aria-labelledby="mihwar-paths-title">
@@ -338,8 +439,8 @@ export default function HomePage({ lang, setLang, user, onLogin }: SharedPagePro
           </article>
           <article className="mihwar-commercial-card mihwar-commercial-teachers">
             <div className="mihwar-commercial-icon"><GraduationCap size={27}/></div><span className="mihwar-commercial-number">05 / TEACHERS</span>
-            <h3>بوابة المعلمين والدروس الخصوصية</h3><p>اكتشف معلمين معتمدين واطلب درسًا يناسب احتياجك، أو قدّم طلب انضمام لتكون ضمن مجتمع معلمي مِحور.</p>
-            <div className="mihwar-commercial-actions"><Link href="/teachers" className="mihwar-commercial-primary">ابحث عن معلم <ArrowLeft size={16}/></Link><Link href="/teacher/apply" className="mihwar-commercial-secondary">انضم كمعلم</Link></div>
+            <h3>بوابة المعلمين والدروس الخصوصية (قريبًا)</h3><p>دليل المعلمين قيد استقبال طلبات الاعتماد حاليًا. يمكنك الآن طلب ترشيح مباشر عبر واتساب، أو التقديم للانضمام كمعلم.</p>
+            <div className="mihwar-commercial-actions"><Link href="/teachers" className="mihwar-commercial-primary">دليل المعلمين (قريبًا) <ArrowLeft size={16}/></Link><Link href="/teacher/apply" className="mihwar-commercial-secondary">انضم كمعلم</Link></div>
           </article>
         </div>
       </section>

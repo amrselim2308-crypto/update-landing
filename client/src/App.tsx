@@ -4,7 +4,7 @@ import NotFound from "@/pages/NotFound";
 import LibraryFileLinks from "@/components/LibraryFileLinks";
 import { Redirect, Route, Switch, useLocation } from "wouter";
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { getPageSeo, SITE_IDENTITY_JSON_LD, SITE_NAME } from "@shared/siteSeo";
+import { getPageSeo, SITE_NAME } from "@shared/siteSeo";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { trpc } from "./lib/trpc";
@@ -69,6 +69,7 @@ const MethodologyPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEn
 const IntegratedCurriculumHubPage = lazy(() => import("./features/mihwar-suite/MihwarSuiteEntry").then(m => ({ default: m.IntegratedCurriculumHubPage })));
 const PublicInfoPage = lazy(() => import("./pages/PublicInfoPage"));
 const AIEngineeringOfficePage = lazy(() => import("./pages/AIEngineeringOffice"));
+const TechnicalOfficeStudioPage = lazy(() => import("./pages/TechnicalOfficeStudioPage"));
 
 function AppRouter() {
   const [location] = useLocation();
@@ -102,10 +103,13 @@ function AppRouter() {
 
     setMeta("name", "description", seo.description);
     setMeta("name", "robots", seo.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+    setMeta("property", "og:type", seo.ogType);
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("property", "og:title", seo.title);
     setMeta("property", "og:description", seo.description);
     setMeta("property", "og:image", seo.image);
+    setMeta("property", "og:image:alt", seo.imageAlt);
+    setMeta("name", "twitter:card", seo.ogType === "profile" ? "summary_large_image" : "summary");
     setMeta("name", "twitter:title", seo.title);
     setMeta("name", "twitter:description", seo.description);
     setMeta("name", "twitter:image", seo.image);
@@ -127,11 +131,11 @@ function AppRouter() {
     }
 
     const existingIdentity = document.getElementById("mihwar-site-identity") as HTMLScriptElement | null;
-    if (seo.isHomepage) {
+    if (seo.jsonLd) {
       const identity = existingIdentity ?? document.createElement("script");
       identity.id = "mihwar-site-identity";
       identity.type = "application/ld+json";
-      identity.textContent = SITE_IDENTITY_JSON_LD;
+      identity.textContent = seo.jsonLd;
       if (!existingIdentity) document.head.appendChild(identity);
     } else {
       existingIdentity?.remove();
@@ -179,7 +183,7 @@ function AppRouter() {
               <Route path="/verify-email">{() => <LoginPage lang={lang} setLang={setLang} />}</Route>
               <Route path="/contact">{() => <PublicInfoPage {...shared} kind="contact" />}</Route>
               <Route path="/privacy">{() => <PublicInfoPage {...shared} kind="privacy" />}</Route>
-              <Route path="/privacy-policy">{() => <PublicInfoPage {...shared} kind="privacy" />}</Route>
+              <Route path="/privacy-policy">{() => <Redirect to="/privacy" />}</Route>
               <Route path="/terms">{() => <PublicInfoPage {...shared} kind="terms" />}</Route>
               <Route path="/paths">{() => <PathwaysPage {...shared} />}</Route>
               <Route path="/">{() => <HomePage {...shared} />}</Route>
@@ -204,6 +208,7 @@ function AppRouter() {
               <Route path="/university">{() => <UniversityPathPage {...shared} />}</Route>
               <Route path="/catalog/imported">{() => <ImportedResourcesPage {...shared} />}</Route>
               <Route path="/ai-engineering-office">{() => <AIEngineeringOfficePage {...shared} />}</Route>
+              <Route path="/technical-office-studio">{() => <TechnicalOfficeStudioPage {...shared} />}</Route>
               <Route path="/books-suite">{() => <BooksSuitePage />}</Route>
               <Route path="/books-suite/agriculture">{() => <Book7AgriPage />}</Route>
               <Route path="/thanawiya">{() => <ThanawiyaSuitePage />}</Route>
@@ -211,7 +216,7 @@ function AppRouter() {
               <Route path="/prophets-stories">{() => <Redirect to="/library/prophets-stories" />}</Route>
               <Route path="/prophets-stories/">{() => <Redirect to="/library/prophets-stories" />}</Route>
               <Route path="/careers">{() => <CareersPage {...shared} />}</Route>
-              <Route path="/jobs">{() => <CareersPage {...shared} />}</Route>
+              <Route path="/jobs">{() => <Redirect to="/careers" />}</Route>
               <Route path="/curricula/grade-1">{() => <Redirect to="/curricula/primary/1" />}</Route>
               <Route path="/curricula/grade-2">{() => <Redirect to="/curricula/primary/2" />}</Route>
               <Route path="/curricula/grade-5">{() => <Redirect to="/curricula/primary/5" />}</Route>
@@ -233,8 +238,8 @@ function AppRouter() {
               <Route path="/curricula/grade-5/ict">{() => <Grade5IctPage />}</Route>
               <Route path="/curricula/uae/resources">{() => <CognitiveCurriculumResourcesPage {...shared} country="uae" />}</Route>
               <Route path="/curricula/saudi/resources">{() => <CognitiveCurriculumResourcesPage {...shared} country="saudi" />}</Route>
-              <Route path="/market/agritech">{() => <AgritechMarketPage />}</Route>
-              <Route path="/market/students">{() => <StudentsMarketPage />}</Route>
+              <Route path="/market/agritech">{() => <Redirect to="/marketplace/agritech" />}</Route>
+              <Route path="/market/students">{() => <Redirect to="/marketplace/students" />}</Route>
               <Route path="/curricula/egypt">{() => <Redirect to="/curricula?country=egypt" />}</Route>
               <Route path="/curricula/saudi">{() => <Redirect to="/curricula/saudi/resources" />}</Route>
               <Route path="/curricula/uae">{() => <Redirect to="/curricula/uae/resources" />}</Route>

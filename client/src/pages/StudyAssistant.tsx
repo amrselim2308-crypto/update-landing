@@ -318,7 +318,7 @@ export default function StudyAssistantPage({ lang, setLang, user, onLogin }: Sha
           <div className="flex items-center gap-3">
             <Link href="/teachers" className="inline-flex items-center gap-2 text-xs font-bold px-4 py-2.5 rounded-full bg-[#0d5b55]/70 border border-[#2dd4bf]/40 text-white hover:bg-[#14b8a6] hover:border-[#5eead4] transition-all shadow-md">
               <GraduationCap size={15} className="text-[#fef08a]" />
-              <span>{t(lang, "Find Human Teacher", "احجز معلماً خصوصياً")}</span>
+              <span>{t(lang, "Teachers (soon)", "المعلمون (قريبًا)")}</span>
               <Arrow size={14} />
             </Link>
             <button

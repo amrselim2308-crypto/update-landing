@@ -1,8 +1,18 @@
 import React from "react";
-import { ArrowLeft, BookOpen, GraduationCap, School, Tag } from "lucide-react";
+import { ArrowLeft, BookOpen, Download, ExternalLink, GraduationCap, School, Tag } from "lucide-react";
 import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import type { SharedPageProps } from "./Home";
+
+const studioLinks = [
+  { label: "تالتة ابتدائي", href: "/exam-studio/primary/grade-3.html" },
+  { label: "رابعة ابتدائي", href: "/exam-studio/primary/grade-4.html" },
+  { label: "خامسة ابتدائي (6 مواد)", href: "/exam-studio/primary/grade-5.html" },
+  { label: "أولى إعدادي", href: "/exam-studio/preparatory/prep-1.html" },
+  { label: "تانية إعدادي", href: "/exam-studio/preparatory/prep-2.html" },
+  { label: "تالتة إعدادي (الشهادة)", href: "/exam-studio/preparatory/prep-3.html" },
+  { label: "مولّد خطة ليلة الامتحان", href: "/exam-studio/tools/night-before-planner.html" },
+];
 
 const paths = [
   { title: "اختيار الصف الدراسي", subtitle: "ابتدائي · إعدادي · ثانوي", description: "اختر المرحلة ثم الصف لتصل إلى المواد المتاحة له فقط.", href: "/curricula", icon: School, color: "from-[#176B59] to-[#103F43]" },
@@ -26,6 +36,57 @@ export default function ReviewCenterPage({ lang, setLang, user, onLogin }: Share
         </div>
       </section>
       <div className="mx-auto max-w-6xl px-4 py-8">
+        <section className="mb-8 rounded-2xl border border-[#CFE2D8] bg-white p-6 shadow-sm sm:p-7" aria-labelledby="exam-studio-zip-title">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-2xl">
+              <div className="text-xs font-bold text-[#0D6E63]">
+                {ar ? "موسم امتحانات 2026 · جاهز للمعاينة والتحميل كملف ZIP" : "Exam Season 2026 · Ready to Preview & Download as ZIP"}
+              </div>
+              <h2 id="exam-studio-zip-title" className="mt-2 text-2xl font-black text-[#102422]">
+                {ar ? "استوديو مِحور للمراجعات الذكية (ابتدائي وإعدادي)" : "MIHWAR Smart Exam Revision Studio"}
+              </h2>
+              <p className="mt-2 text-sm leading-7 text-[#4B615D]">
+                {ar
+                  ? "6 صفوف كاملة (تالتة ورابعة وخامسة ابتدائي + أولى وتانية وتالتة إعدادي): 180 سؤالًا بالتفسير، 85 بطاقة تقليب 3D، 36 فخًا امتحانيًا، محاكي لجنة بمؤقت وتقرير نقاط الضعف، مولّد جدول ليلة الامتحان، وشيت Excel لولي الأمر — ملف واحد أوفلاين جاهز للرفع المباشر على GitHub Pages."
+                  : "6 complete grades with 180 explained questions, 85 3D flashcards, 36 exam traps, timed mock exam simulator, night-before planner, and parent CSV tracker — bundled in one GitHub-ready ZIP."}
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              <a
+                href="/downloads/mihwar-exam-revisions-2026.zip"
+                download="mihwar-exam-revisions-2026.zip"
+                className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#0D6E63] px-5 py-2.5 text-sm font-extrabold text-white transition hover:bg-[#0A574E]"
+              >
+                <Download size={16} />
+                <span>{ar ? "تحميل الحزمة كاملة (ZIP)" : "Download Full ZIP"}</span>
+              </a>
+              <a
+                href="/exam-studio/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-[#BFD0CA] bg-[#F6F8F7] px-5 py-2.5 text-sm font-extrabold text-[#102422] transition hover:border-[#0D6E63]"
+              >
+                <ExternalLink size={16} />
+                <span>{ar ? "معاينة الاستوديو الآن" : "Preview Studio"}</span>
+              </a>
+            </div>
+          </div>
+          <div className="mt-5 flex flex-wrap gap-2 border-t border-[#E5ECE8] pt-4">
+            {studioLinks.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-9 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#D9E3DF] bg-[#F6F8F7] px-3 py-1.5 text-xs font-bold text-[#183B35] transition hover:border-[#0D6E63] hover:text-[#0D6E63]"
+              >
+                <span>{item.label}</span>
+                <ArrowLeft size={13} />
+              </a>
+            ))}
+          </div>
+        </section>
+
         <nav aria-label={ar ? "اختصارات المسارات" : "Path shortcuts"} className="mb-7 flex flex-wrap gap-3">
           <Link href="/curricula" className="inline-flex items-center gap-2 rounded-full bg-[#176B59] px-5 py-3 text-sm font-extrabold text-white hover:bg-[#125548]"><School size={17}/>{ar ? "دليل الصفوف" : "School grades"}<ArrowLeft size={15}/></Link>
           <Link href="/university" className="inline-flex items-center gap-2 rounded-full border border-[#CFE2D8] bg-white px-5 py-3 text-sm font-extrabold text-[#175451] hover:bg-[#EFF8F4]"><GraduationCap size={17}/>{ar ? "مسارات الجامعة" : "University paths"}<ArrowLeft size={15}/></Link>

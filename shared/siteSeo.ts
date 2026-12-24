@@ -1,6 +1,79 @@
 export const SITE_NAME = "مِحور | Mihwar";
 export const SITE_ORIGIN = "https://mihwar-edu.com";
 const DEFAULT_IMAGE = `${SITE_ORIGIN}/images/mihwar-hero-earth.webp`;
+export const FOUNDER_IMAGE = `${SITE_ORIGIN}/images/eng_amr_selim.jpg`;
+export const FOUNDER_CANONICAL = `${SITE_ORIGIN}/founder-vision`;
+
+export const VERIFIED_PERSONAL_LINKEDIN = "https://www.linkedin.com/in/amrabdelshafi2308";
+
+export const VERIFIED_SOCIAL_LINKS = [
+  "https://www.facebook.com/profile.php?id=61596990059773",
+  "https://www.instagram.com/mihwar_edu/",
+  "https://www.linkedin.com/in/mihwar-edu-%D9%85%D9%90%D8%AD%D9%88%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-963518454",
+] as const;
+
+const FOUNDER_PERSON_ENTITY = {
+  "@type": "Person",
+  "@id": `${FOUNDER_CANONICAL}#person`,
+  name: "Amr Abdelshafy Selim",
+  alternateName: [
+    "عمرو عبدالشافي سليم",
+    "Amr Selim",
+    "Amr Ahmed Abdelshafy Selim",
+    "المهندس عمرو سليم",
+    "Eng. Amr Selim",
+    "Amr Selim Mihwar",
+  ],
+  jobTitle: "Senior Engineering Professional | Technical Director | Engineering & Project Management Consultant",
+  description:
+    "Senior Engineering Professional and Technical Director with over 11 years of experience across Egypt and the UAE in technical office management, infrastructure, utilities, landscape engineering, asset management, smart irrigation, greenhouse EPC, FIDIC contract administration, and founder of Mihwar.",
+  url: FOUNDER_CANONICAL,
+  image: {
+    "@type": "ImageObject",
+    url: FOUNDER_IMAGE,
+    caption: "Amr Abdelshafy Selim — Founder of Mihwar",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "Mansoura University",
+    sameAs: "https://www.mans.edu.eg/",
+  },
+  hasCredential: [
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Google Project Management Professional Certificate",
+      credentialCategory: "Professional Certificate",
+      url: "https://coursera.org/verify/professional-cert/0I0V3AHOPET1",
+    },
+    {
+      "@type": "EducationalOccupationalCredential",
+      name: "Agroforestry Specialization — University of Florida (UF/IFAS)",
+      credentialCategory: "Specialization Certificate",
+      url: "https://coursera.org/verify/specialization/ORIHOF5CXIV0",
+    },
+  ],
+  founderOf: {
+    "@id": `${SITE_ORIGIN}/#organization`,
+  },
+  knowsAbout: [
+    "Technical Office Management",
+    "Technical Direction & Engineering Management",
+    "Infrastructure & Utilities Engineering",
+    "Landscape Engineering & Urban Development",
+    "Agricultural Engineering",
+    "Greenhouse EPC Projects",
+    "Smart Irrigation Systems",
+    "Asset Management",
+    "Engineering Procurement & Commercial Management",
+    "Contract Administration & FIDIC",
+    "Operations & Maintenance Contracts",
+    "Project Planning, Coordination & Execution",
+    "Business Development & Technical Strategy",
+    "Applied Knowledge & Educational Publishing",
+  ],
+  knowsLanguage: ["ar", "en"],
+  sameAs: [VERIFIED_PERSONAL_LINKEDIN, ...VERIFIED_SOCIAL_LINKS],
+};
 
 export const SITE_IDENTITY_JSON_LD = JSON.stringify({
   "@context": "https://schema.org",
@@ -18,11 +91,61 @@ export const SITE_IDENTITY_JSON_LD = JSON.stringify({
       url: `${SITE_ORIGIN}/`,
       name: SITE_NAME,
       alternateName: ["مِحور", "محور", "Mihwar"],
+      founder: {
+        "@id": `${FOUNDER_CANONICAL}#person`,
+      },
       logo: {
         "@type": "ImageObject",
         url: `${SITE_ORIGIN}/images/mihwar-earth-logo.webp`,
         width: 1066,
         height: 1066,
+      },
+      sameAs: [...VERIFIED_SOCIAL_LINKS],
+    },
+  ],
+});
+
+export const FOUNDER_PERSON_JSON_LD = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      url: `${SITE_ORIGIN}/`,
+      name: SITE_NAME,
+      alternateName: ["مِحور", "محور", "Mihwar"],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_ORIGIN}/#organization`,
+      url: `${SITE_ORIGIN}/`,
+      name: SITE_NAME,
+      alternateName: ["مِحور", "محور", "Mihwar"],
+      founder: {
+        "@id": `${FOUNDER_CANONICAL}#person`,
+      },
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_ORIGIN}/images/mihwar-earth-logo.webp`,
+        width: 1066,
+        height: 1066,
+      },
+      sameAs: [...VERIFIED_SOCIAL_LINKS],
+    },
+    FOUNDER_PERSON_ENTITY,
+    {
+      "@type": "ProfilePage",
+      "@id": `${FOUNDER_CANONICAL}#profilepage`,
+      url: FOUNDER_CANONICAL,
+      name: "Amr Abdelshafy Selim | عمرو عبدالشافي سليم — Founder of Mihwar",
+      isPartOf: {
+        "@id": `${SITE_ORIGIN}/#website`,
+      },
+      about: {
+        "@id": `${FOUNDER_CANONICAL}#person`,
+      },
+      mainEntity: {
+        "@id": `${FOUNDER_CANONICAL}#person`,
       },
     },
   ],
@@ -126,11 +249,23 @@ const PUBLIC_ROUTES: Record<string, { titleAr: string; titleEn: string; descAr: 
     descAr: "مجموعات أدبية ومعرفية وكتب المؤسس.",
     descEn: "Literary collections and founder publications.",
   },
+  "/founder-vision": {
+    titleAr: "عمرو عبدالشافي سليم | مؤسس مِحور — Amr Abdelshafy Selim",
+    titleEn: "Amr Abdelshafy Selim | Founder of Mihwar — Technical Director",
+    descAr: "الملف المهني والفكري للمهندس عمرو عبدالشافي سليم (Amr Abdelshafy Selim)؛ أكثر من 11 عامًا في الإدارة الفنية والمشروعات الكبرى بمصر والخليج، ومؤسس منصة مِحور ومؤلفاتها.",
+    descEn: "Executive profile of Amr Abdelshafy Selim — Senior Engineering Professional, Technical Director with 11+ years across Egypt and the Gulf, author, and founder of Mihwar.",
+  },
   "/offers": {
     titleAr: "العروض الرقمية | مِحور",
     titleEn: "Digital Offers | Mihwar",
     descAr: "العروض والحزم التعليمية والمهنية من مِحور.",
     descEn: "Educational and professional digital offers from Mihwar.",
+  },
+  "/technical-office-studio": {
+    titleAr: "استوديو المكتب الفني والذكاء الاصطناعي | مِحور — AS-AI-TO-01",
+    titleEn: "Mihwar Technical Office & AI Studio | AS-AI-TO-01",
+    descAr: "دليل تشغيلي من 30 فصلًا لاستخدام الذكاء الاصطناعي بانضباط في المكتب الفني: المواصفات، BOQ، CRS، تنسيق المرافق، الـ RFI، والتحقق من الهلوسة.",
+    descEn: "A 30-chapter applied operating system for using AI with verification discipline across Specs, BOQs, CRS comments, utility coordination, and RFIs.",
   },
   "/offers/packs": {
     titleAr: "الحزم التطبيقية | مِحور",
@@ -194,6 +329,7 @@ const KNOWN_EXACT_ROUTES = new Set([
   "/founder-vision",
   "/catalog/imported",
   "/ai-engineering-office",
+  "/technical-office-studio",
   "/books-suite",
   "/books-suite/agriculture",
   "/thanawiya",
@@ -240,9 +376,14 @@ export type PageSeo = {
   description: string;
   canonical: string | null;
   image: string;
+  imageAlt: string;
+  ogType: "website" | "profile";
+  jsonLd: string | null;
   noindex: boolean;
   isHomepage: boolean;
 };
+
+const DEFAULT_IMAGE_ALT = "الكرة الأرضية — شعار مِحور | Mihwar";
 
 export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "ar"): PageSeo {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
@@ -255,6 +396,9 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
       description: PUBLIC_ROUTES["/"].descAr,
       canonical: null,
       image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
+      ogType: "website",
+      jsonLd: null,
       noindex: true,
       isHomepage: false,
     };
@@ -266,6 +410,9 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
       description: lang === "ar" ? PUBLIC_ROUTES["/teachers"].descAr : PUBLIC_ROUTES["/teachers"].descEn,
       canonical: null,
       image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
+      ogType: "website",
+      jsonLd: null,
       noindex: true,
       isHomepage: false,
     };
@@ -280,6 +427,9 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
         description: PUBLIC_ROUTES["/curricula/university-library"].descAr,
         canonical: null,
         image: DEFAULT_IMAGE,
+        imageAlt: DEFAULT_IMAGE_ALT,
+        ogType: "website",
+        jsonLd: null,
         noindex: true,
         isHomepage: false,
       };
@@ -293,6 +443,9 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
         : `References, lectures, and practice resources for ${college.en}.`,
       canonical: `${SITE_ORIGIN}${clean}?college=${collegeKey}`,
       image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
+      ogType: "website",
+      jsonLd: null,
       noindex: false,
       isHomepage: false,
     };
@@ -307,6 +460,27 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
       description: PUBLIC_ROUTES["/offers"].descAr,
       canonical: `${SITE_ORIGIN}${clean}`,
       image: DEFAULT_IMAGE,
+      imageAlt: DEFAULT_IMAGE_ALT,
+      ogType: "website",
+      jsonLd: null,
+      noindex: false,
+      isHomepage: false,
+    };
+  }
+
+  if (clean === "/founder-vision") {
+    const entry = PUBLIC_ROUTES["/founder-vision"];
+    return {
+      title: lang === "ar" ? entry.titleAr : entry.titleEn,
+      description: lang === "ar" ? entry.descAr : entry.descEn,
+      canonical: FOUNDER_CANONICAL,
+      image: FOUNDER_IMAGE,
+      imageAlt:
+        lang === "ar"
+          ? "المهندس عمرو عبدالشافي سليم — مؤسس مِحور"
+          : "Amr Abdelshafy Selim — Founder of Mihwar",
+      ogType: "profile",
+      jsonLd: FOUNDER_PERSON_JSON_LD,
       noindex: false,
       isHomepage: false,
     };
@@ -318,6 +492,9 @@ export function getPageSeo(pathname: string, search = "", lang: "ar" | "en" = "a
     description: lang === "ar" ? entry.descAr : entry.descEn,
     canonical: `${SITE_ORIGIN}${clean}`,
     image: DEFAULT_IMAGE,
+    imageAlt: DEFAULT_IMAGE_ALT,
+    ogType: "website",
+    jsonLd: isHomepage ? SITE_IDENTITY_JSON_LD : null,
     noindex: false,
     isHomepage,
   };

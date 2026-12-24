@@ -73,7 +73,9 @@ export function SiteShell({
       key: "community",
       title: t(lang, "People & institutions", "المجتمع والمؤسسات"),
       items: [
-        ["/teachers", t(lang, "Find a teacher", "ابحث عن معلم")],
+        ["/parent", t(lang, "Parent & student portal", "بوابة ولي الأمر والطالب")],
+        ["/teacher", t(lang, "Teacher portal", "بوابة المعلم")],
+        ["/teachers", t(lang, "Teacher directory (soon)", "دليل المعلمين (قريبًا)")],
         ["/teacher/apply", t(lang, "Teach with Mihwar", "انضم كمعلم")],
         ["/careers", t(lang, "Jobs & opportunities", "بوابة الوظائف")],
         ["/academy/b2b", t(lang, "For institutions", "للجهات والمؤسسات")],
@@ -97,7 +99,7 @@ export function SiteShell({
             <Link href="/paths" className="nav-book-btn" aria-label={t(lang, "View all Mihwar pathways", "اعرض خريطة مسارات مِحور")}><BookOpenCheck size={15} aria-hidden="true" /><span>{t(lang, "Pathway map", "خريطة المسارات")}</span></Link>
             <button className="language-button" onClick={() => setLang(lang === "ar" ? "en" : "ar")} aria-label={t(lang, "Switch language", "تغيير اللغة")}><Globe2 size={17} /><span>{lang === "ar" ? "EN" : "عربي"}</span></button>
             {user ? <>
-              <Link className="header-user" href={user.role === "admin" ? "/admin" : "/parent"}><span className="user-dot" />{user.name || t(lang, "My account", "حسابي")}</Link>
+              <Link className="header-user" href={user.role === "admin" ? "/admin" : user.role === "teacher" ? "/teacher" : "/parent"}><span className="user-dot" />{user.name || t(lang, "My account", "حسابي")}</Link>
               <button className="icon-button signout-button" onClick={() => logout.mutate()} aria-label={t(lang, "Sign out", "تسجيل الخروج")}><LogOut size={16} /></button>
             </> : <><Link className="nav-login-btn" href="/login"><LogIn size={15}/><span>{t(lang, "Sign in", "تسجيل الدخول")}</span></Link><Link className="nav-register-btn" href="/login?mode=register">{t(lang, "Create account", "إنشاء حساب")}</Link></>}
             <button className="menu-toggle" onClick={() => setMenuOpen(value => !value)} aria-label={t(lang, "Toggle menu", "فتح القائمة")}><Menu size={21} /></button>

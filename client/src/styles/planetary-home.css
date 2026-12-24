@@ -26,25 +26,166 @@
   pointer-events: none;
 }
 
+.mihwar-brand-orbit-hero {
+  background: linear-gradient(155deg, #062830 0%, #0d4f58 38%, #146a72 68%, #041b22 100%);
+}
+
+.mihwar-orbit-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 72% 62% at 24% 72%,
+      rgba(94, 234, 212, 0.34) 0%,
+      rgba(26, 138, 146, 0.28) 38%,
+      rgba(8, 56, 68, 0.14) 72%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 52% 48% at 14% 24%,
+      rgba(230, 195, 106, 0.26) 0%,
+      rgba(94, 234, 212, 0.18) 42%,
+      transparent 76%
+    ),
+    radial-gradient(
+      ellipse 68% 54% at 78% 22%,
+      rgba(126, 228, 214, 0.18) 0%,
+      rgba(15, 94, 104, 0.16) 46%,
+      transparent 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(16, 104, 114, 0.56) 0%,
+      rgba(22, 128, 134, 0.38) 42%,
+      rgba(5, 32, 40, 0.58) 88%,
+      #041318 100%
+    );
+}
+
+.mihwar-orbit-stage {
+  position: absolute;
+  left: -140px;
+  bottom: -360px;
+  width: clamp(680px, 68vw, 1020px);
+  aspect-ratio: 1 / 1;
+  z-index: -2;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mihwar-planetary-home[dir="ltr"] .mihwar-orbit-stage {
+  left: auto;
+  right: -140px;
+}
+
+.mihwar-orbit-halo {
+  position: absolute;
+  inset: -8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(94, 234, 212, 0.34) 44%,
+    rgba(230, 195, 106, 0.2) 55%,
+    rgba(20, 184, 166, 0.12) 64%,
+    transparent 74%
+  );
+  animation: mihwar-halo-glow 10s ease-in-out infinite alternate;
+}
+
+.mihwar-orbit-ring {
+  position: absolute;
+  inset: -3.5%;
+  border-radius: 50%;
+  border: 1px solid rgba(126, 228, 214, 0.32);
+  border-top-color: rgba(230, 195, 106, 0.65);
+  border-right-color: rgba(94, 234, 212, 0.12);
+  animation: mihwar-ring-spin 90s linear infinite reverse;
+}
+
+.mihwar-orbit-sphere {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 0 90px rgba(45, 212, 191, 0.34),
+    0 0 180px rgba(20, 184, 166, 0.22);
+}
+
+.mihwar-orbit-earth-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  filter: brightness(1.2) saturate(1.12) contrast(1.04);
+  animation: mihwar-earth-spin 42s linear infinite;
+  will-change: transform;
+}
+
+.mihwar-orbit-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 64% 26%,
+    rgba(255, 240, 198, 0.28) 0%,
+    rgba(126, 228, 214, 0.18) 28%,
+    transparent 58%
+  );
+  box-shadow:
+    inset 0 0 58px rgba(94, 234, 212, 0.38),
+    inset -26px 18px 64px rgba(230, 195, 106, 0.22);
+}
+
+@keyframes mihwar-earth-spin {
+  from {
+    transform: scale(1.24) rotate(0deg);
+  }
+  to {
+    transform: scale(1.24) rotate(360deg);
+  }
+}
+
+@keyframes mihwar-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mihwar-halo-glow {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
 .mihwar-horizon-scrim {
   position: absolute;
   inset: 0;
-  z-index: -2;
+  z-index: -1;
   pointer-events: none;
   background:
     linear-gradient(
       270deg,
-      rgba(4, 12, 26, 0.92) 0%,
-      rgba(5, 16, 33, 0.78) 38%,
-      rgba(5, 16, 33, 0.34) 68%,
-      rgba(4, 12, 26, 0.16) 100%
+      rgba(4, 24, 30, 0.78) 0%,
+      rgba(6, 36, 44, 0.46) 42%,
+      rgba(8, 48, 56, 0.12) 70%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
-      rgba(4, 12, 26, 0.42) 0%,
-      transparent 18%,
-      transparent 54%,
-      rgba(4, 11, 24, 0.84) 84%,
+      rgba(5, 32, 40, 0.24) 0%,
+      transparent 28%,
+      transparent 68%,
+      rgba(4, 17, 24, 0.68) 90%,
       #040b18 100%
     );
 }
@@ -53,17 +194,17 @@
   background:
     linear-gradient(
       90deg,
-      rgba(4, 12, 26, 0.92) 0%,
-      rgba(5, 16, 33, 0.78) 38%,
-      rgba(5, 16, 33, 0.34) 68%,
-      rgba(4, 12, 26, 0.16) 100%
+      rgba(4, 24, 30, 0.78) 0%,
+      rgba(6, 36, 44, 0.46) 42%,
+      rgba(8, 48, 56, 0.12) 70%,
+      transparent 100%
     ),
     linear-gradient(
       180deg,
-      rgba(4, 12, 26, 0.42) 0%,
-      transparent 18%,
-      transparent 54%,
-      rgba(4, 11, 24, 0.84) 84%,
+      rgba(5, 32, 40, 0.24) 0%,
+      transparent 28%,
+      transparent 68%,
+      rgba(4, 17, 24, 0.68) 90%,
       #040b18 100%
     );
 }
@@ -133,10 +274,10 @@
   padding: 6px 8px 6px 14px;
   border: 1px solid rgba(154, 212, 222, 0.28);
   border-radius: 15px;
-  background: rgba(6, 20, 36, 0.82);
+  background: rgba(8, 30, 58, 0.76);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 12px 32px rgba(4, 24, 52, 0.28);
   transition: border-color 0.2s;
 }
 
@@ -197,8 +338,7 @@
   overflow: hidden;
   border: 1px solid rgba(122, 200, 184, 0.38);
   border-radius: 15px;
-  background: rgba(7, 25, 38, 0.96);
-  backdrop-filter: blur(16px);
+  background: rgba(7, 25, 38, 0.97);
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
 }
 
@@ -232,11 +372,11 @@
   text-decoration: none;
   background: linear-gradient(
     160deg,
-    rgba(13, 35, 58, 0.72),
-    rgba(7, 19, 36, 0.68)
+    rgba(9, 36, 68, 0.74),
+    rgba(6, 22, 46, 0.72)
   );
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   box-shadow:
     0 14px 36px rgba(0, 0, 0, 0.28),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
@@ -418,14 +558,27 @@
     object-position: 50% 24%;
   }
 
+  .mihwar-orbit-stage {
+    left: 50%;
+    bottom: -240px;
+    width: 560px;
+    transform: translateX(-50%);
+  }
+
+  .mihwar-planetary-home[dir="ltr"] .mihwar-orbit-stage {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
   .mihwar-horizon-scrim,
   .mihwar-planetary-home[dir="ltr"] .mihwar-horizon-scrim {
     background:
       linear-gradient(
         180deg,
-        rgba(4, 12, 26, 0.72) 0%,
-        rgba(5, 16, 33, 0.56) 36%,
-        rgba(4, 11, 24, 0.88) 72%,
+        rgba(4, 24, 30, 0.54) 0%,
+        rgba(6, 38, 46, 0.36) 40%,
+        rgba(4, 17, 24, 0.78) 76%,
         #040b18 100%
       );
   }
@@ -498,6 +651,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .mihwar-orbit-earth-img,
+  .mihwar-orbit-ring,
+  .mihwar-orbit-halo {
+    animation: none;
+  }
+
   .mihwar-pillar-card,
   .mihwar-pillar-arrow,
   .mihwar-real-stat,

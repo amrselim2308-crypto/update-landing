@@ -1,46 +1,55 @@
+import { useState } from "react";
 import {
-  ArrowUpLeft,
+  Award,
+  ArrowLeft,
+  ArrowRight,
   BookOpen,
-  BriefcaseBusiness,
+  Check,
   Compass,
+  Copy,
   ExternalLink,
   Feather,
+  Globe,
   GraduationCap,
-  LibraryBig,
   Linkedin,
-  Network,
-  Ruler,
+  Mail,
+  MessageCircle,
+  ShieldCheck,
 } from "lucide-react";
+import { Link } from "wouter";
 import SiteShell from "@/components/SiteShell";
 import type { SharedPageProps } from "@/pages/Home";
+import {
+  CAREER_ARC,
+  CREDENTIALS,
+  CURRENT_MANDATES,
+  DISCIPLINE_PHASES,
+  ENGINEERING_TOOLS,
+  FOUNDER_IDENTITY,
+  FOUNDER_LIBRARY_STATS,
+  FOUNDER_PUBLICATIONS,
+  FUTURE_DIRECTIONS,
+  INDEPENDENT_PUBLICATIONS,
+  INSTITUTIONAL_EXPOSURE,
+  MA_QILA_FI_PARTS,
+  MIHWAR_ECOSYSTEM_LINKS,
+  PHILOSOPHY_PRINCIPLES,
+  PORTFOLIO_PROJECTS,
+  PORTFOLIO_SECTORS,
+  PRIOR_CAREER_PATH,
+  QURAN_REFLECTIONS_PARTS,
+  TENDER_PACKAGES,
+  UNIFIED_BIOS,
+  VERIFIED_CERTIFICATES,
+  WADHKUR_SERIES_PARTS,
+  WAMIN_ALNAS_PARTS,
+  type BilingualText,
+  type PortfolioSector,
+  type PublicationFilter,
+  type SeriesPublicationPart,
+} from "@/data/founderProfile";
 import "@/styles/founder-library.css";
 
-type FounderWork = {
-  title: string;
-  subtitle: string;
-  description: string;
-  cover: string;
-  bookId?: string;
-  publicHref: string;
-};
-
-const FOUNDER_PUBLICATIONS: FounderWork[] = [
-  { title: "ما يدخل الصدر", subtitle: "إصدار فكري تأملي", description: "رحلة تربط بين الميدان والبصيرة، وتسأل كيف تؤثر أصول الإنسان الداخلية في قراراته وعمله.", cover: "/images/founder-publications/ma-yadkhul-al-sadr.jpg", publicHref: "/books/founder-publications/ma-yadkhul-al-sadr.pdf" },
-  { title: "أقنعة في ميزان الطريق", subtitle: "إصدار فكري نقدي", description: "تأمل في الصور التي نرتديها في العمل والحياة، وما بين المظهر والجوهر حين يوضعان في ميزان صادق.", cover: "/images/founder-publications/aqnia-fi-mizan-altariq.jpg", bookId: "book2", publicHref: "/books/founder-publications/aqnia-fi-mizan-altariq.pdf" },
-  { title: "على حافة البديهي", subtitle: "مخطوطة في إعادة بناء اليقين", description: "أسئلة عن المفاهيم التي نبني عليها قراراتنا، وعن الفرق بين الفهم الحقيقي وما ورثناه من عادات وتصورات.", cover: "/images/founder-publications/ala-hafat-albadihi.jpg", bookId: "book1", publicHref: "/books/founder-publications/ala-hafat-albadihi.pdf" },
-  { title: "المعادلة والماسورة", subtitle: "هندسة الميدان", description: "تقاطع بين لغة الهندسة وتحديات التنفيذ الحقيقي؛ حيث تختبر الأرض النموذج النظري وتكشف حدوده.", cover: "/images/founder-publications/almuadala-walmasura.jpg", bookId: "book3", publicHref: "/books/founder-publications/almuadala-walmasura.pdf" },
-  { title: "ما يتبقى حين تهدأ العاصفة", subtitle: "فلسفة الصمود والتعافي", description: "ماذا يبقى من الإنسان والمؤسسة والفكرة بعد الأزمات؟ قراءة في الصمود وما تكشفه العاصفة لا ما تهدمه فقط.", cover: "/images/founder-publications/ma-yatabaqqa-hina-tahda-alasifa.jpg", bookId: "book5", publicHref: "/books/founder-publications/ma-yatabaqqa-hina-tahda-alasifa.pdf" },
-  { title: "خرائط القرار في زمن الضباب", subtitle: "دليل فكري وعملي", description: "خرائط ذهنية لصناعة القرار حين لا تكون المعلومات كاملة، وحين يصبح التمهل والتحقق جزءًا من الشجاعة.", cover: "/images/founder-publications/kharait-alqarar-fi-zaman-aldabab.jpg", bookId: "book4", publicHref: "/books/founder-publications/kharait-alqarar-fi-zaman-aldabab.pdf" },
-];
-
-const WADHKUR_SERIES_PARTS = [
-  ["آدم", "Adam", "adam"], ["إدريس", "Idris", "idris"], ["هود", "Hud", "hud"], ["صالح", "Salih", "salih"], ["لوط", "Lot", "lut"],
-  ["يعقوب", "Jacob", "yaqub"], ["إسماعيل", "Ishmael", "ismail"], ["موسى", "Moses", "musa"], ["يحيى", "John", "yahya"], ["عيسى", "Jesus", "isa"], ["نوح", "Noah", "nuh"], ["شعيب", "Shuaib", "shuayb"], ["أيوب", "Job", "ayyub"], ["يوسف", "Joseph", "yusuf"],
-  ["مريم", "Maryam", "maryam"],
-] as const;
-
-type SeriesPublicationPart = { title: string; english: string; slug: string };
-type BilingualText = { ar: string; en: string };
 type FounderShelfBook = {
   key?: string;
   title: string;
@@ -56,51 +65,26 @@ type FounderShelfBook = {
   coverTag?: BilingualText;
 };
 
-const WAMIN_ALNAS_PARTS: SeriesPublicationPart[] = [
-  { title: "زيد", english: "Zayd", slug: "wamin-alnas-zayd" },
-  { title: "لقمان", english: "Luqman", slug: "wamin-alnas-luqman" },
-  { title: "السامري", english: "Al-Samiri", slug: "wamin-alnas-al-samiri" },
-  { title: "أصحاب الكهف", english: "The People of the Cave", slug: "wamin-alnas-ashab-al-kahf" },
-  { title: "مؤمن آل فرعون", english: "The Believer from Pharaoh’s Family", slug: "wamin-alnas-mumin-al-firaun" },
-  { title: "قارون", english: "Qarun", slug: "wamin-alnas-qarun" },
-  { title: "آزر", english: "Azar", slug: "wamin-alnas-azar" },
-  { title: "فرعون وهامان", english: "Pharaoh and Haman", slug: "wamin-alnas-firaun-wa-haman" },
-  { title: "رجل أقصى المدينة", english: "The Man from the Farthest Part of the City", slug: "wamin-alnas-rajul-aqsa-al-madina" },
-  { title: "امرأة فرعون", english: "Pharaoh’s Wife", slug: "wamin-alnas-imraat-firaun" },
-  { title: "ذو القرنين", english: "Dhul-Qarnayn", slug: "wamin-alnas-dhul-qarnayn" },
-  { title: "أبو لهب", english: "Abu Lahab", slug: "wamin-alnas-abu-lahab" },
-  { title: "عُزير", english: "Uzayr", slug: "wamin-alnas-uzayr" },
-  { title: "طالوت وجالوت", english: "Talut and Jalut", slug: "wamin-alnas-talut-wa-jalut" },
-];
-
-const MA_QILA_FI_PARTS: SeriesPublicationPart[] = [
-  { title: "ما قيل في الزكاة", english: "What Was Said About Zakat", slug: "ma-qila-fi-zakat" },
-  { title: "ما قيل في التقوى", english: "What Was Said About Taqwa", slug: "ma-qila-fi-taqwa" },
-  { title: "ما قيل في الصيام", english: "What Was Said About Fasting", slug: "ma-qila-fi-siyam" },
-  { title: "ما قيل في الذكر والدعاء", english: "What Was Said About Remembrance and Supplication", slug: "ma-qila-fi-dhikr-wa-dua" },
-  { title: "ما قيل في العدل", english: "What Was Said About Justice", slug: "ma-qila-fi-adl" },
-  { title: "ما قيل في الحج", english: "What Was Said About Hajj", slug: "ma-qila-fi-hajj" },
-  { title: "ما قيل في البر والإحسان", english: "What Was Said About Righteousness and Excellence", slug: "ma-qila-fi-birr-wa-ihsan" },
-  { title: "ما قيل في الصلاة", english: "What Was Said About Prayer", slug: "ma-qila-fi-salah" },
-  { title: "ما قيل في الظلم", english: "What Was Said About Injustice", slug: "ma-qila-fi-zulm" },
-  { title: "ما قيل في الصبر والشكر", english: "What Was Said About Patience and Gratitude", slug: "ma-qila-fi-sabr-wa-shukr" },
-];
-
-const QURAN_REFLECTIONS_PARTS: SeriesPublicationPart[] = [
-  { title: "فَاقْصُصِ الْقَصَصَ", english: "So Relate the Stories", slug: "quran-reflections-faqsus-al-qasas" },
-  { title: "فَأَيْنَ تَذْهَبُونَ؟", english: "So Where Are You Going?", slug: "quran-reflections-fa-ayna-tadhhabun" },
-  { title: "وَتِلْكَ الْأَمْثَالُ", english: "And Those Parables", slug: "quran-reflections-wa-tilka-al-amthal" },
-];
-
 function seriesShelfBooks(parts: SeriesPublicationPart[]): FounderShelfBook[] {
-  return parts.map((part) => ({
+  return parts.map(part => ({
     key: part.slug,
     title: part.title,
     english: part.english,
     cover: `/images/founder-publications/${part.slug}.jpg`,
     href: `/books/founder-publications/${part.slug}.pdf`,
     newTab: true,
+    status: { ar: "منشور · PDF", en: "Published · PDF" },
   }));
+}
+
+function BookCoverArt({ title, tag }: { title: string; tag: string }) {
+  return (
+    <div className="founder-work-cover-ornate" aria-hidden="true">
+      <span className="founder-ornate-tag">{tag}</span>
+      <BookOpen size={22} strokeWidth={1.7} />
+      <strong>{title}</strong>
+    </div>
+  );
 }
 
 function FounderSeriesShelf({
@@ -127,301 +111,1012 @@ function FounderSeriesShelf({
   footerLink?: { href: string; label: BilingualText };
 }) {
   const countLabel = isArabic ? countUnit?.ar ?? (books.length >= 11 ? "ملفًا" : "ملفات") : countUnit?.en ?? "PDFs";
+  const publishedCount = books.filter(b => Boolean(b.href)).length;
 
   return (
-    <article className="founder-series-panel founder-added-series-panel" aria-labelledby={`${id}-heading`}>
+    <article className="founder-series-panel" aria-labelledby={`${id}-heading`}>
       <div className="founder-series-heading">
         <div>
           <span className="founder-series-kicker">{isArabic ? kicker.ar : kicker.en}</span>
           <h3 id={`${id}-heading`}>{isArabic ? heading.ar : heading.en}</h3>
           <p>{isArabic ? description.ar : description.en}</p>
         </div>
-        <span className="founder-series-count">{books.length} {countLabel}</span>
+        <div className="founder-series-meta tabular-nums">
+          <span>
+            {books.length} {countLabel}
+          </span>
+          {publishedCount > 0 && publishedCount < books.length && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>
+                {publishedCount} {isArabic ? "متاح للقراءة" : "published"}
+              </span>
+            </>
+          )}
+        </div>
       </div>
-      <nav className="founder-series-rail" dir={isArabic ? "rtl" : "ltr"} aria-label={isArabic ? `${countUnit?.ar ?? "ملفات"} ${label.ar}` : `${label.en} ${countUnit?.en ?? "PDFs"}`}>
+
+      <nav
+        className="founder-series-rail"
+        dir={isArabic ? "rtl" : "ltr"}
+        aria-label={isArabic ? `${countUnit?.ar ?? "ملفات"} ${label.ar}` : `${label.en} ${countUnit?.en ?? "PDFs"}`}
+      >
         {books.map((book, index) => {
           const title = isArabic ? book.title : book.english ?? book.title;
-          const itemLabel = book.href ? (isArabic ? `فتح ${book.title} من ${label.ar}` : `Open ${title} from ${label.en}`) : (isArabic ? `غلاف ${book.title} من ${label.ar}` : `Cover art for ${title} in ${label.en}`);
+          const itemLabel = book.href
+            ? isArabic
+              ? `فتح ${book.title} من ${label.ar}`
+              : `Open ${title} from ${label.en}`
+            : isArabic
+              ? `غلاف ${book.title} من ${label.ar}`
+              : `Cover art for ${title} in ${label.en}`;
+          const statusText = book.status ? (isArabic ? book.status.ar : book.status.en) : book.href ? (isArabic ? "منشور" : "Published") : isArabic ? "قيد التجهيز" : "Upcoming";
+
           const cardContent = (
             <>
               <div className="founder-series-rail-cover">
-                {book.cover ? <img src={book.cover} alt="" loading="lazy" /> : <BookCoverArt title={title} tag={book.coverTag ? (isArabic ? book.coverTag.ar : book.coverTag.en) : "MIHWAR"} />}
-                <span className="founder-series-rail-number">{String(index + 1).padStart(2, "0")}</span>
-                {book.status && <span className="founder-series-rail-status">{isArabic ? book.status.ar : book.status.en}</span>}
+                {book.cover ? (
+                  <img src={book.cover} alt={isArabic ? `غلاف ${book.title}` : `${title} cover`} loading="lazy" referrerPolicy="no-referrer" />
+                ) : (
+                  <BookCoverArt
+                    title={title}
+                    tag={book.coverTag ? (isArabic ? book.coverTag.ar : book.coverTag.en) : "MIHWAR"}
+                  />
+                )}
+                <span className="founder-series-rail-number tabular-nums">{String(index + 1).padStart(2, "0")}</span>
               </div>
               <div className="founder-series-rail-title">{title}</div>
+              <div className={`founder-series-rail-state ${book.href ? "is-live" : "is-pending"}`}>{statusText}</div>
             </>
           );
 
           return (
             <div className="founder-series-rail-item" key={book.key ?? `${id}-${book.title}`}>
               {book.href ? (
-                <a className="founder-series-rail-link" href={book.href} target={book.newTab ? "_blank" : undefined} rel={book.newTab ? "noopener noreferrer" : undefined} aria-label={itemLabel} title={book.description ?? book.subtitle}>
+                <a
+                  className="founder-series-rail-link"
+                  href={book.href}
+                  target={book.newTab ? "_blank" : undefined}
+                  rel={book.newTab ? "noopener noreferrer" : undefined}
+                  aria-label={itemLabel}
+                  title={isArabic ? book.description ?? book.subtitle : book.subtitle ?? book.title}
+                >
                   {cardContent}
                 </a>
               ) : (
-                <div className="founder-series-rail-link" role="group" aria-label={itemLabel} title={book.description ?? book.subtitle}>{cardContent}</div>
+                <div className="founder-series-rail-link" role="group" aria-label={itemLabel} title={book.description ?? book.subtitle}>
+                  {cardContent}
+                </div>
               )}
-              {book.readHref && <a className="founder-series-rail-action" href={book.readHref} aria-label={isArabic ? `${book.readLabel?.ar ?? "مساحة القراءة"} لـ${book.title}` : `${book.readLabel?.en ?? "Reading space"} for ${title}`}>{isArabic ? book.readLabel?.ar ?? "مساحة القراءة" : book.readLabel?.en ?? "Read"} <BookOpen size={11} /></a>}
+              {book.readHref && (
+                <Link
+                  className="founder-series-rail-action"
+                  href={book.readHref}
+                  aria-label={isArabic ? `${book.readLabel?.ar ?? "مساحة القراءة"} لـ${book.title}` : `${book.readLabel?.en ?? "Reading space"} for ${title}`}
+                >
+                  <span>{isArabic ? book.readLabel?.ar ?? "مساحة القراءة" : book.readLabel?.en ?? "Read"}</span>
+                  <BookOpen size={11} />
+                </Link>
+              )}
             </div>
           );
         })}
       </nav>
+
       {footerNote && <p className="founder-series-footnote">{isArabic ? footerNote.ar : footerNote.en}</p>}
-      {footerLink && <a href={footerLink.href} className="founder-series-footer-link">{isArabic ? footerLink.label.ar : footerLink.label.en} <ExternalLink size={14} /></a>}
+      {footerLink && (
+        <Link href={footerLink.href} className="founder-series-footer-link">
+          <span>{isArabic ? footerLink.label.ar : footerLink.label.en}</span>
+          <ExternalLink size={14} />
+        </Link>
+      )}
     </article>
   );
 }
 
-type IndependentPublication = {
-  title: string;
-  subtitle: string;
-  description: string;
-  cover: string;
-  href?: string;
-};
-
-const INDEPENDENT_PUBLICATIONS: IndependentPublication[] = [
-  {
-    title: "خريطة لمن بعدي",
-    subtitle: "وصايا إلى أحمد ويحيى",
-    description: "كتاب وصايا ورسائل شخصية للأبناء، يجمع مواقف ومعاني وقيمًا أراد المؤلف أن تبقى معهم.",
-    cover: "/images/founder-publications/khareeta-li-man-baadi.jpg",
-    href: "/books/founder-publications/khareeta-li-man-baadi.pdf",
-  },
-  {
-    title: "كتاب الحج والحاجة والحجة",
-    subtitle: "وقفات قرآنية في القصد والدليل واحتياج الإنسان",
-    description: "إصدار مستقل يضم وقفات وتأملات قرآنية حول الحج ومعانيه.",
-    cover: "/images/founder-publications/al-hajj-wal-hajah-wal-hujjah.jpg",
-    href: "/books/founder-publications/al-hajj-wal-hajah-wal-hujjah.pdf",
-  },
-  {
-    title: "المرأة التي لم تكن تعرف أنها تبني شيئًا",
-    subtitle: "إلى زوجتي… التي كان لها من حياتي نصيب أكبر مما تعرف",
-    description: "إصدار إهداء مستقل محفوظ ضمن مساحة القراءة.",
-    cover: "/images/founder-publications/almar-allati-lam-takun-taarif.jpg",
-    href: "/books/founder-publications/almar-allati-lam-takun-taarif.pdf",
-  },
-  {
-    title: "ما ألفينا عليه آباءنا",
-    subtitle: "حين تتحول الرواية والعادة إلى دين",
-    description: "تأملات في القرآن والحديث والمذهب وسلطة الموروث؛ إلى من يسأل بأدب ولا يجعل البشر معصومين من الخطأ.",
-    cover: "",
-  },
-  {
-    title: "الزراعة التي أعرفها",
-    subtitle: "كيف نزرع حيث لا تسمح الأرض والمناخ؟ حدود الممكن بالهندسة والحساب",
-    description: "إصدار أكاديمي ومهني في الهندسة الزراعية والبيئية، يربط قيود النبات والمناخ والماء والطاقة بالقياس والحساب والتصميم.",
-    cover: "/images/founder-publications/al-zaraa-allati-arafuha.jpg",
-    href: "/books/founder-publications/al-zaraa-allati-arafuha.pdf",
-  },
+const CHAPTERS: Array<{ id: string; ar: string; en: string }> = [
+  { id: "overview", ar: "الملف المهني", en: "Profile" },
+  { id: "portfolio", ar: "المشروعات", en: "Portfolio" },
+  { id: "tenders", ar: "العروض والمناقصات", en: "Tenders" },
+  { id: "experience", ar: "المسار الإقليمي", en: "Experience" },
+  { id: "credentials", ar: "الشهادات", en: "Credentials" },
+  { id: "journey", ar: "قصة محور", en: "Journey" },
+  { id: "founder-works", ar: "المؤلفات", en: "Library" },
+  { id: "connect", ar: "التواصل", en: "Connect" },
 ];
-
-const EXPERTISE = [
-  { Icon: Ruler, title: "اللاندسكيب والبنية التحتية", text: "الإدارة الفنية والتنسيق بين أعمال الموقع وشبكات المرافق." },
-  { Icon: Network, title: "المرافق والري الذكي", text: "شبكات المياه والصرف والري، وربط التخصصات ومتطلبات التنفيذ." },
-  { Icon: BriefcaseBusiness, title: "المكتب الفني وإدارة التنفيذ", text: "الرسومات التنفيذية، حصر الكميات، المواصفات، ومتابعة الحلول الفنية." },
-  { Icon: GraduationCap, title: "التعليم التطبيقي", text: "تحويل الخبرة العملية إلى معرفة واضحة قابلة للفهم والتطبيق." },
-];
-
-function BookCoverArt({ title, tag }: { title: string; tag: string }) {
-  return (
-    <div className="founder-work-cover-ornate" aria-hidden="true">
-      <span className="founder-ornate-tag">{tag}</span>
-      <BookOpen size={26} strokeWidth={1.7} />
-      <strong>{title}</strong>
-    </div>
-  );
-}
 
 export default function FounderVisionPage(props: SharedPageProps) {
   const isArabic = props.lang === "ar";
-  const Arrow = isArabic ? ArrowUpLeft : ExternalLink;
+  const DirArrow = isArabic ? ArrowLeft : ArrowRight;
+
+  const [bioLength, setBioLength] = useState<"short" | "full">("short");
+  const [copiedBio, setCopiedBio] = useState(false);
+  const [sectorFilter, setSectorFilter] = useState<PortfolioSector>("all");
+  const [pubFilter, setPubFilter] = useState<PublicationFilter>("intellectual");
+  const [portraitFailed, setPortraitFailed] = useState(false);
+
+  const activeBio = UNIFIED_BIOS[bioLength][isArabic ? "ar" : "en"];
+  const visibleProjects =
+    sectorFilter === "all"
+      ? PORTFOLIO_PROJECTS
+      : PORTFOLIO_PROJECTS.filter(project => project.sector === sectorFilter);
+
+  const handleCopyBio = async () => {
+    try {
+      await navigator.clipboard.writeText(activeBio);
+      setCopiedBio(true);
+      window.setTimeout(() => setCopiedBio(false), 2200);
+    } catch {
+      setCopiedBio(false);
+    }
+  };
+
+  const showIntellectual = pubFilter === "all" || pubFilter === "intellectual";
+  const showQuranic = pubFilter === "all" || pubFilter === "quranic";
+  const showIndependent = pubFilter === "all" || pubFilter === "independent";
 
   return (
     <SiteShell {...props}>
-      <main className="founder-page" dir={isArabic ? "rtl" : "ltr"}>
-        <section className="founder-profile-hero" aria-labelledby="founder-profile-title">
-          <div className="founder-profile-copy">
-            <div className="founder-page-eyebrow"><Feather size={15} /> MIHWAR · FOUNDER PROFILE</div>
-            <span className="founder-profile-kicker">{isArabic ? "المؤسس وصاحب الرؤية" : "FOUNDER & VISION"}</span>
-            <h1 id="founder-profile-title">{isArabic ? "م. عمرو سليم" : "Eng. Amr Selim"}</h1>
-            <h2>{isArabic ? "مؤسس مِحور | مهندس ومدير فني" : "Founder of Mihwar | Engineer & Technical Director"}</h2>
-            <p className="founder-profile-role">{isArabic ? "هندسة البنية التحتية واللاندسكيب · إدارة التنفيذ · تطوير التعليم التطبيقي" : "Infrastructure & landscape engineering · Project delivery · Applied learning development"}</p>
-            <p className="founder-profile-intro">
+      <main className="founder-monograph" dir={isArabic ? "rtl" : "ltr"}>
+        {/* 1. HERO — Executive Identity */}
+        <section className="founder-hero-section" id="profile" aria-labelledby="founder-profile-title">
+          <div className="founder-hero-grid">
+            <div className="founder-hero-copy">
+              <p className="founder-hero-kicker">
+                <span>{isArabic ? "الملف التنفيذي والفكري للمؤسس" : "Executive & Intellectual Founder Profile"}</span>
+                <span aria-hidden="true">·</span>
+                <span>{isArabic ? FOUNDER_IDENTITY.baseAr : FOUNDER_IDENTITY.baseEn}</span>
+              </p>
+
+              <h1 id="founder-profile-title">
+                {isArabic ? FOUNDER_IDENTITY.fullNameAr : FOUNDER_IDENTITY.fullNameEn}
+              </h1>
+
+              <p className="founder-hero-alt-name" lang={isArabic ? "en" : "ar"}>
+                {isArabic ? FOUNDER_IDENTITY.fullNameEn : FOUNDER_IDENTITY.fullNameAr}
+              </p>
+
+              <h2 className="founder-hero-title">
+                {isArabic ? FOUNDER_IDENTITY.titleAr : FOUNDER_IDENTITY.titleEn}
+              </h2>
+
+              <p className="founder-hero-lead">
+                {isArabic
+                  ? "أكثر من 11 عامًا من الخبرة في الإدارة الفنية والمشروعات الكبرى عبر مصر والإمارات — في تقاطع الهندسة الزراعية واللاندسكيب والبنية التحتية والمرافق وإدارة العقود (FIDIC) — ومؤسس منصة مِحور ومؤلفاتها الفكرية والقرآنية."
+                  : "Over 11 years leading technical direction and major project delivery across Egypt and the UAE—bridging agricultural engineering, landscape, infrastructure, utilities, and FIDIC contract administration—and founder and author behind Mihwar."}
+              </p>
+
+              <div className="founder-hero-actions">
+                <a href="#portfolio" className="founder-btn-primary">
+                  <span>{isArabic ? "استعرض المحفظة الهندسية" : "Explore Portfolio"}</span>
+                  <DirArrow size={15} />
+                </a>
+                <a href="#founder-works" className="founder-btn-secondary">
+                  <BookOpen size={16} />
+                  <span>{isArabic ? "مكتبة المؤلفات" : "Publications Library"}</span>
+                </a>
+                <a
+                  href={FOUNDER_IDENTITY.personalLinkedInHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="founder-btn-ghost"
+                >
+                  <Linkedin size={16} />
+                  <span>{isArabic ? "LinkedIn الشخصي" : "LinkedIn · Amr Selim"}</span>
+                </a>
+              </div>
+
+              <dl className="founder-hero-facts tabular-nums">
+                <div>
+                  <dt>{isArabic ? "الخبرة الإقليمية" : "Experience"}</dt>
+                  <dd>{isArabic ? "11+ عامًا" : "11+ Years"}</dd>
+                </div>
+                <div>
+                  <dt>{isArabic ? "مشروعات وبرامج" : "Portfolio"}</dt>
+                  <dd>{isArabic ? `${PORTFOLIO_PROJECTS.length} مشروعًا` : `${PORTFOLIO_PROJECTS.length} Projects`}</dd>
+                </div>
+                <div>
+                  <dt>{isArabic ? "إصدارات منشورة PDF" : "Published PDFs"}</dt>
+                  <dd>{FOUNDER_LIBRARY_STATS.publishedPdfs}</dd>
+                </div>
+                <div>
+                  <dt>{isArabic ? "نطاق العمل" : "Regions"}</dt>
+                  <dd>{isArabic ? "مصر · الإمارات" : "Egypt · UAE"}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <figure className="founder-portrait-column">
+              <div className="founder-portrait-frame">
+                {portraitFailed ? (
+                  <div className="founder-portrait-fallback" role="img" aria-label={isArabic ? FOUNDER_IDENTITY.portraitAltAr : FOUNDER_IDENTITY.portraitAltEn}>
+                    <span>AS</span>
+                    <small>{FOUNDER_IDENTITY.fullNameEn}</small>
+                  </div>
+                ) : (
+                  <img
+                    src={FOUNDER_IDENTITY.portraitSrc}
+                    alt={isArabic ? FOUNDER_IDENTITY.portraitAltAr : FOUNDER_IDENTITY.portraitAltEn}
+                    referrerPolicy="no-referrer"
+                    onError={() => setPortraitFailed(true)}
+                  />
+                )}
+              </div>
+              <figcaption className="founder-portrait-caption">
+                <span>{isArabic ? "المؤسس والمدير الفني" : "Founder & Technical Director"}</span>
+                <strong>{isArabic ? "مِحور — العلم للحياة" : "Mihwar — Knowledge for Life"}</strong>
+              </figcaption>
+            </figure>
+          </div>
+
+          <nav className="founder-chapter-rail" aria-label={isArabic ? "أقسام الملف المهني" : "Profile sections"}>
+            {CHAPTERS.map((chapter, idx) => (
+              <a key={chapter.id} href={`#${chapter.id}`}>
+                <span className="tabular-nums">{String(idx + 1).padStart(2, "0")}</span>
+                <span>{isArabic ? chapter.ar : chapter.en}</span>
+              </a>
+            ))}
+          </nav>
+        </section>
+
+        {/* 2. PROFESSIONAL PROFILE — Unified Personal Brand Bio */}
+        <section className="founder-section" id="overview" aria-labelledby="founder-overview-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "01 · النبذة المهنية" : "01 · Professional Profile"}</p>
+              <h2 id="founder-overview-title">
+                {isArabic ? "شخصية مهنية مستقلة متعددة المشروعات والتخصصات" : "Independent Multi-Company Engineering Leadership"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
               {isArabic
-                ? "أكثر من 12 عامًا من العمل في اللاندسكيب والبستنة والإدارة الفنية، مع خبرة ممتدة في البنية التحتية وشبكات المرافق والري الذكي والمكتب الفني وإدارة التنفيذ في مصر والخليج. لم تأتِ مِحور كفكرة تعليمية منفصلة عن الواقع؛ بل امتدادًا لهذه الخبرة، ومشروعًا لبناء معرفة منظمة تصل بين العلم والتطبيق، وتمنح المتعلم قدرة حقيقية على الفهم والتحليل واتخاذ القرار."
-                : "With 12+ years across landscape, horticulture and technical management, alongside infrastructure, utility networks, smart irrigation, technical office and project delivery in Egypt and the Gulf, Mihwar is an extension of real professional practice: a structured learning platform connecting scientific understanding with practical execution, analysis and sound decision-making."}
+                ? "لا تُختزل الخبرة في مسمى وظيفي واحد أو شركة واحدة؛ بل تمتد عبر تقديم الإدارة الفنية والدعم الهندسي والتجاري لعدة شركات ومشروعات وفقًا لطبيعة التكليف والمسؤولية."
+                : "Rather than being defined by a single employer, this profile reflects active technical direction and advisory across multiple contracting firms and major assignments in Egypt and the Gulf."}
             </p>
-            <div className="founder-profile-actions">
-              <a href="#founder-works" className="founder-page-primary"><BookOpen size={17} /> {isArabic ? "اقرأ المؤلفات مجانًا الآن" : "Read books free now"} <Arrow size={16} /></a>
-              <a href="https://wa.me/201035075006?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D9%85.%20%D8%B9%D9%85%D8%B1%D9%88%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%86%D8%B5%D8%A9%20%D9%85%D9%90%D8%AD%D9%88%D8%B1" target="_blank" rel="noopener noreferrer" className="founder-page-secondary">{isArabic ? "تواصل مباشر عبر واتساب" : "Direct WhatsApp"} <ExternalLink size={16} /></a>
-              <a href="https://www.linkedin.com/in/mihwar-edu-%D9%85%D9%90%D8%AD%D9%88%D8%B1-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9-963518454" target="_blank" rel="noopener noreferrer" className="founder-page-secondary"><Linkedin size={16} /> LinkedIn</a>
-            </div>
-            <div className="founder-profile-facts">
-              <div><strong>12+</strong><span>{isArabic ? "عامًا من الخبرة" : "Years of experience"}</span></div>
-              <div><strong>{isArabic ? "مصر · الخليج" : "Egypt · Gulf"}</strong><span>{isArabic ? "نطاق الخبرة المهنية" : "Professional experience"}</span></div>
-              <div><strong>{isArabic ? "هندسة · تعليم · تطبيق" : "Engineering · Learning · Practice"}</strong><span>{isArabic ? "رؤية واحدة تجمعها" : "One integrated vision"}</span></div>
-            </div>
           </div>
-          <div className="founder-profile-portrait-wrap">
-            <div className="founder-profile-portrait-frame">
-              <img src="/images/eng_amr_selim.jpg" alt={isArabic ? "المهندس عمرو سليم، مؤسس مِحور" : "Eng. Amr Selim, founder of Mihwar"} />
+
+          <div className="founder-bio-surface">
+            <div className="founder-bio-toolbar">
+              <div className="founder-segmented" role="tablist" aria-label={isArabic ? "طول السيرة المهنية" : "Biography length"}>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={bioLength === "short"}
+                  className={bioLength === "short" ? "is-active" : ""}
+                  onClick={() => setBioLength("short")}
+                >
+                  {isArabic ? "نبذة مختصرة" : "Short Bio"}
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={bioLength === "full"}
+                  className={bioLength === "full" ? "is-active" : ""}
+                  onClick={() => setBioLength("full")}
+                >
+                  {isArabic ? "نبذة تفصيلية" : "Full Bio"}
+                </button>
+              </div>
+              <button type="button" className="founder-copy-btn" onClick={handleCopyBio}>
+                {copiedBio ? <Check size={14} /> : <Copy size={14} />}
+                <span>{copiedBio ? (isArabic ? "تم النسخ" : "Copied") : isArabic ? "نسخ التعريف المعتمد" : "Copy Bio"}</span>
+              </button>
             </div>
-            <div className="founder-profile-portrait-caption">
-              <span>{isArabic ? "المؤسس" : "FOUNDER"}</span>
-              <strong>{isArabic ? "مِحور — العلم للحياة" : "MIHWAR — Knowledge for life"}</strong>
-            </div>
+            <p className="founder-bio-text">{activeBio}</p>
+            <p className="founder-bio-footnote">
+              {isArabic
+                ? "الاسم المعتمد موحد عربيًا وإنجليزيًا للمرجعية المهنية والإعلامية: عمرو عبدالشافي سليم · Amr Abdelshafy Selim"
+                : "Unified public identity for press, institutional records, and search indexing: Amr Abdelshafy Selim · عمرو عبدالشافي سليم"}
+            </p>
           </div>
         </section>
 
-        <section className="founder-page-works" id="founder-works" aria-labelledby="founder-works-title">
-          <div className="founder-page-section-heading">
-            <span>AUTHOR'S COLLECTIONS</span>
-            <h2 id="founder-works-title">{isArabic ? "المؤلفات والسلاسل" : "Books and collections"}</h2>
-            <p>{isArabic ? "لم تكن هذه الكتب مشروعًا خططت له، ولم أختر موضوعاتها مسبقًا؛ جاءتني أفكارها تباعًا بإلهامٍ خاص شعرت أنه من الله. ثم وجّهتني الهداية إلى قراءة القرآن بنفسي، والتأمل في معانيه وربطها بالحياة." : "I did not plan these books or choose their subjects in advance; their ideas came to me one by one as a special inspiration I felt was from God. That guidance led me to read the Qur’an for myself, reflect on its meanings, and connect them to life."}</p>
+        {/* 3. ENGINEERING LEADERSHIP — 12 Interconnected Disciplines */}
+        <section className="founder-section" id="expertise" aria-labelledby="founder-expertise-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "02 · القيادة الهندسية والفنية" : "02 · Engineering Leadership"}</p>
+              <h2 id="founder-expertise-title">
+                {isArabic ? "منظومة مترابطة من التصميم والتكلفة حتى التنفيذ والعقود والتشغيل" : "An Integrated Delivery System From Design to Operations"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "اثنا عشر مجال تخصص متداخلة لا تُدار كجزر منفصلة، بل كسلسلة قرار واحدة تربط المتطلبات الفنية بالميزانية والجدول الزمني والعقد واستدامة التشغيل."
+                : "Twelve interconnected disciplines governed as one decision chain—connecting design intent, technical compliance, cost control, site execution, contracts, and long-term operation."}
+            </p>
           </div>
 
-          <FounderSeriesShelf
-            id="ibrahim-book"
-            isArabic={isArabic}
-            kicker={{ ar: "كتاب جاء في وقته — لا ضمن خطة مسبقة", en: "A BOOK THAT CAME IN ITS OWN TIME" }}
-            heading={{ ar: "قبس من إبراهيم", en: "A Glimpse from Ibrahim" }}
-            description={{ ar: "جاءتني فكرة هذا الكتاب في وقتها، لا ضمن قائمة أعددتها سلفًا؛ وفيه تأمل في قصة إبراهيم وما تفتحه من أسئلة عن الإيمان والهداية.", en: "The idea for this book came in its own time, not from a list I had planned; it reflects on Ibrahim’s story and the questions it opens about faith and guidance." }}
-            label={{ ar: "قبس من إبراهيم", en: "A Glimpse from Ibrahim" }}
-            countUnit={{ ar: "كتاب", en: "book" }}
-            books={[{ title: "قبس من إبراهيم", english: "A Glimpse from Ibrahim", coverTag: { ar: "قبس من الرحلة", en: "FROM THE JOURNEY" } }]}
-            footerNote={{ ar: "واحد من كتب الرحلة — ولكل عنوان إلهامه الخاص.", en: "One book in the journey — each title with its own inspiration." }}
-          />
+          <div className="founder-phases-grid">
+            {DISCIPLINE_PHASES.map(phase => (
+              <article className="founder-phase-card" key={phase.code}>
+                <div className="founder-phase-top">
+                  <span className="founder-phase-num tabular-nums">{phase.code}</span>
+                  <h3>{isArabic ? phase.title.ar : phase.title.en}</h3>
+                </div>
+                <p>{isArabic ? phase.summary.ar : phase.summary.en}</p>
+                <ul className="founder-discipline-list">
+                  {phase.items.map(item => (
+                    <li key={item.en}>
+                      <strong>{isArabic ? item.ar : item.en}</strong>
+                      <span lang={isArabic ? "en" : "ar"}>{isArabic ? item.en : item.ar}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
 
-          <FounderSeriesShelf
-            id="founder-publications"
-            isArabic={isArabic}
-            kicker={{ ar: "المؤلفات الأصلية", en: "ORIGINAL PUBLICATIONS" }}
-            heading={{ ar: "كتب ومؤلفات المؤسس", en: "Founder publications" }}
-            description={{ ar: "رف مستقل للمؤلفات التي تشكلت ضمن هذه الرحلة الفكرية.", en: "A dedicated shelf for works shaped within this wider intellectual journey." }}
-            label={{ ar: "مؤلفات المؤسس", en: "FOUNDER PUBLICATIONS" }}
-            countUnit={{ ar: "كتب", en: "books" }}
-            books={FOUNDER_PUBLICATIONS.map((work) => ({ key: work.title, title: work.title, english: work.title, cover: work.cover, href: work.publicHref, newTab: true, readHref: work.bookId ? `/books-suite?book=${work.bookId}` : undefined, subtitle: work.subtitle, description: work.description }))}
-          />
-
-          <FounderSeriesShelf
-            id="wadhkur"
-            isArabic={isArabic}
-            kicker={{ ar: "سلسلة قرآنية", en: "QUR’ANIC SERIES" }}
-            heading={{ ar: "وَاذْكُر", en: "WADHKUR" }}
-            description={{ ar: "في «واذكر» أتتبع ذكر الأنبياء ومريم في القرآن، وأتأمل ما تحمل آياتهم من معاني الهداية والصبر والرجوع إلى الله.", en: "In Wadhkur, I reflect on the Qur’anic accounts of the prophets and Maryam, tracing themes of guidance, patience and returning to God." }}
-            label={{ ar: "سلسلة وَاذْكُر", en: "WADHKUR SERIES" }}
-            books={seriesShelfBooks(WADHKUR_SERIES_PARTS.map(([title, english, slug]) => ({ title, english, slug: `wadhkur-${slug}` })))}
-            footerNote={{ ar: "جميع ملفات الأجزاء الخمسة عشر متاحة الآن بصيغة PDF.", en: "All 15 volumes in this series are now available as PDFs." }}
-            footerLink={{ href: "/books-suite", label: { ar: "افتح مساحة السلسلة والقراءة", en: "Open the series reading space" } }}
-          />
-
-          <FounderSeriesShelf
-            id="wamin-alnas"
-            isArabic={isArabic}
-            kicker={{ ar: "سلسلة قرآنية", en: "QUR’ANIC SERIES" }}
-            heading={{ ar: "وَمِنَ النَّاس", en: "WAMIN AL-NAS" }}
-            description={{ ar: "في «ومن الناس» أتأمل نماذج وأشخاصًا ذكرهم القرآن، وأرى كيف تكشف مواقفهم اختيارات الإيمان وعواقبها.", en: "In Wamin Al-Nas, I reflect on people named in the Qur’an and what their choices reveal about faith and consequence." }}
-            label={{ ar: "سلسلة «ومن الناس»", en: "WAMIN AL-NAS SERIES" }}
-            books={seriesShelfBooks(WAMIN_ALNAS_PARTS)}
-          />
-
-          <FounderSeriesShelf
-            id="quran-reflections"
-            isArabic={isArabic}
-            kicker={{ ar: "كتب وتأملات قرآنية", en: "QUR’ANIC REFLECTIONS" }}
-            heading={{ ar: "تأملات قرآنية", en: "QUR’ANIC REFLECTIONS" }}
-            description={{ ar: "في «تأملات قرآنية» جاء كل كتاب بإلهامه الخاص؛ أعود إلى آيات القصص والاختيار والأمثال لأتدبر ما تفتحه لي من معانٍ.", en: "Each Qur’anic Reflections book came with its own inspiration; I return to the Qur’an’s stories, choices and parables to reflect on the meanings they open up." }}
-            label={{ ar: "تأملات قرآنية", en: "QUR’ANIC REFLECTIONS" }}
-            books={seriesShelfBooks(QURAN_REFLECTIONS_PARTS)}
-          />
-
-          <FounderSeriesShelf
-            id="ma-qila-fi"
-            isArabic={isArabic}
-            kicker={{ ar: "سلسلة قرآنية موضوعية", en: "TOPICAL QUR’ANIC SERIES" }}
-            heading={{ ar: "ما قيل في…", en: "MA QILA FI…" }}
-            description={{ ar: "في «ما قيل في…» أعود إلى آيات القرآن لأتأمل ما تهدينا إليه في موضوعات العبادة والأخلاق والحياة.", en: "In Ma Qila Fi, I return to the Qur’an’s verses to explore what they teach about worship, character and daily life." }}
-            label={{ ar: "سلسلة «ما قيل في…»", en: "MA QILA FI SERIES" }}
-            books={seriesShelfBooks(MA_QILA_FI_PARTS)}
-          />
-
-          <FounderSeriesShelf
-            id="independent-publications"
-            isArabic={isArabic}
-            kicker={{ ar: "رفوف أخرى من الرحلة", en: "MORE WORKS FROM THE JOURNEY" }}
-            heading={{ ar: "إصدارات وكتابات متنوعة", en: "Further writings and editions" }}
-            description={{ ar: "أعمال في مسارات مختلفة؛ لكل منها إلهامها وطريقها، وتلتقي هنا من دون أن تفقد موضوعاتها واستقلالها.", en: "Works across different fields, each with its own inspiration and path, brought together here without losing their individual subjects or identities." }}
-            label={{ ar: "إصدارات وكتابات متنوعة", en: "FURTHER WRITINGS AND EDITIONS" }}
-            countUnit={{ ar: "أعمال", en: "works" }}
-            books={INDEPENDENT_PUBLICATIONS.map((publication) => ({ key: publication.title, title: publication.title, english: publication.title, cover: publication.cover || undefined, href: publication.href, newTab: Boolean(publication.href), readHref: publication.href ? undefined : "/books-suite", readLabel: publication.href ? undefined : { ar: "قريبًا في مساحة القراءة", en: "Coming soon to reading space" }, subtitle: publication.subtitle, description: publication.description, status: publication.href ? undefined : { ar: "قريبًا", en: "SOON" }, coverTag: { ar: "إصدار مستقل", en: "MIHWAR" } }))}
-          />
+          <div className="founder-tools-line" aria-label={isArabic ? "الأدوات الهندسية المعتمدة" : "Core engineering tools"}>
+            <span className="founder-tools-label">{isArabic ? "الأدوات والبرامج:" : "Core Tools:"}</span>
+            <p dir="ltr">{ENGINEERING_TOOLS.join(" · ")}</p>
+          </div>
         </section>
 
-        <section className="founder-profile-section founder-profile-expertise" aria-labelledby="founder-expertise-title">
-          <div className="founder-page-section-heading">
-            <span>{isArabic ? "الخبرة المهنية" : "PROFESSIONAL BACKGROUND"}</span>
-            <h2 id="founder-expertise-title">{isArabic ? "خبرة تنفيذية تتحول إلى معرفة قابلة للتطبيق" : "Delivery experience translated into applicable knowledge"}</h2>
-            <p>{isArabic ? "مجالات عملية شكّلت زاوية النظر التي انطلقت منها مِحور." : "Practical disciplines that shaped the perspective behind Mihwar."}</p>
+        {/* 3. SELECTED ENGINEERING PORTFOLIO — 18 Projects Across 5 Sectors */}
+        <section className="founder-section" id="portfolio" aria-labelledby="founder-portfolio-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "03 · المحفظة الهندسية المختارة" : "03 · Selected Engineering Portfolio"}</p>
+              <h2 id="founder-portfolio-title">
+                {isArabic ? "18 مشروعًا وبرنامجًا موثقًا في 5 قطاعات متخصصة" : "18 Documented Projects & Programmes Across 5 Sectors"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "تمتد المحفظة بين شبكات المرافق والبنية التحتية، وإدارة أصول دبي الجنوب، والمكتب الفني والتطوير العمراني، ومشروعات البيوت المحمية والزراعة الذكية، والمنتجعات."
+                : "Spanning utility infrastructure, Dubai South asset management, urban technical-office delivery, greenhouse and agricultural engineering, and resort landscapes."}
+            </p>
           </div>
-          <div className="founder-profile-expertise-grid">
-            {EXPERTISE.map(({ Icon, title, text }) => (
-              <article className="founder-profile-expertise-card" key={title}>
-                <span className="founder-profile-icon"><Icon size={21} /></span>
-                <h3>{isArabic ? title : ({
-                  "اللاندسكيب والبنية التحتية": "Landscape & Infrastructure",
-                  "المرافق والري الذكي": "Utilities & Smart Irrigation",
-                  "المكتب الفني وإدارة التنفيذ": "Technical Office & Delivery",
-                  "التعليم التطبيقي": "Applied Learning",
-                } as Record<string, string>)[title]}</h3>
-                <p>{isArabic ? text : ({
-                  "الإدارة الفنية والتنسيق بين أعمال الموقع وشبكات المرافق.": "Technical management and coordination between site works and utility networks.",
-                  "شبكات المياه والصرف والري، وربط التخصصات ومتطلبات التنفيذ.": "Water, drainage and irrigation networks, discipline coordination and delivery requirements.",
-                  "الرسومات التنفيذية، حصر الكميات، المواصفات، ومتابعة الحلول الفنية.": "Shop drawings, quantity take-offs, specifications and technical solution follow-up.",
-                  "تحويل الخبرة العملية إلى معرفة واضحة قابلة للفهم والتطبيق.": "Turning practical experience into clear, understandable and applicable knowledge.",
-                } as Record<string, string>)[text]}</p>
+
+          <div className="founder-filter-bar" role="tablist" aria-label={isArabic ? "تصفية المشروعات حسب القطاع" : "Filter projects by sector"}>
+            {PORTFOLIO_SECTORS.map(sector => (
+              <button
+                key={sector.id}
+                type="button"
+                role="tab"
+                aria-selected={sectorFilter === sector.id}
+                className={sectorFilter === sector.id ? "is-active" : ""}
+                onClick={() => setSectorFilter(sector.id)}
+              >
+                {isArabic ? sector.ar : sector.en} <span className="tabular-nums">({sector.count})</span>
+              </button>
+            ))}
+          </div>
+
+          <div className="founder-portfolio-grid">
+            {visibleProjects.map(project => (
+              <article className="founder-project-card" key={project.number}>
+                <div className="founder-project-top">
+                  <span className="founder-project-num tabular-nums">{project.number}</span>
+                  <span className="founder-project-stage">{isArabic ? project.stage.ar : project.stage.en}</span>
+                </div>
+                <h3>{isArabic ? project.title.ar : project.title.en}</h3>
+                <p className="founder-project-location">{isArabic ? project.location.ar : project.location.en}</p>
+                <p className="founder-project-summary">{isArabic ? project.summary.ar : project.summary.en}</p>
+                {project.metric && (
+                  <p className="founder-project-metric tabular-nums" dir="ltr">
+                    {project.metric}
+                  </p>
+                )}
               </article>
             ))}
           </div>
         </section>
 
-        <section className="founder-profile-mandate" aria-labelledby="founder-mandate-title">
-          <div className="founder-page-section-heading">
-            <span>{isArabic ? "دور المؤسس" : "THE FOUNDER'S MANDATE"}</span>
-            <h2 id="founder-mandate-title">{isArabic ? "مِحور مشروع معرفة، لا مجرد واجهة تعليمية." : "Mihwar is a knowledge project, not just an educational interface."}</h2>
-            <p>{isArabic ? "دور المؤسس هو جمع الخبرة والمحتوى والمنهج والتقنية في منظومة واحدة، تحافظ على قيمة المعرفة وتوصلها إلى الناس بصورة واضحة وعملية." : "The founder's role is to bring expertise, content, methodology and technology into one coherent system—preserving the value of knowledge and making it clear, practical and accessible."}</p>
+        {/* 4. PROPOSAL & TENDER PACKAGES */}
+        <section className="founder-section" id="tenders" aria-labelledby="founder-tenders-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "04 · العروض الفنية والمناقصات" : "04 · Proposal & Tender Packages"}</p>
+              <h2 id="founder-tenders-title">
+                {isArabic ? "سجل حزم العروض الفنية والتجارية والمناقصات" : "Technical, Commercial & Tender Submission Ledger"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "نماذج من الأعمال الفنية والتسعيرية والعروض الهندسية المُعدة لجهات وشركات في الإمارات، وتشمل المخططات، وجداول الكميات (BOQ)، والبرامج الزمنية، وحسابات التبريد والري."
+                : "Selected technical and commercial proposal packages delivered in the UAE—covering schematic drawings, BOQs, Gantt schedules, cooling calculations, and final tender submissions."}
+            </p>
           </div>
-          <div className="founder-profile-mandate-grid">
-            <article><span>01</span><h3>{isArabic ? "خبرة من الواقع" : "Grounded expertise"}</h3><p>{isArabic ? "ربط ما يُشرح بما يحدث فعلًا في المشروعات والمواقع وبيئات العمل." : "Connecting learning to what actually happens in projects, sites and workplaces."}</p></article>
-            <article><span>02</span><h3>{isArabic ? "منهج يبني الفهم" : "A methodology for understanding"}</h3><p>{isArabic ? "الانتقال من المعلومة إلى السبب، ومن الشرح إلى التحليل، ومن المعرفة إلى القدرة على التطبيق." : "Moving from information to causes, from explanation to analysis, and from knowledge to practical capability."}</p></article>
-            <article><span>03</span><h3>{isArabic ? "منصة متكاملة" : "An integrated platform"}</h3><p>{isArabic ? "تنظيم التعليم والمكتبة والتطوير المهني والخدمات الفنية داخل تجربة واحدة قابلة للنمو." : "Bringing education, library resources, professional development and technical services into one evolving experience."}</p></article>
+
+          <div className="founder-tenders-wrap">
+            <table className="founder-tenders-table">
+              <thead>
+                <tr>
+                  <th scope="col">{isArabic ? "المشروع / الجهة" : "Project / Package"}</th>
+                  <th scope="col">{isArabic ? "المرجع" : "Ref"}</th>
+                  <th scope="col">{isArabic ? "النطاق الفني" : "Scope"}</th>
+                  <th scope="col">{isArabic ? "الحالة" : "Status"}</th>
+                  <th scope="col">{isArabic ? "القيمة" : "Value"}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TENDER_PACKAGES.map(pkg => (
+                  <tr key={`${pkg.name.en}-${pkg.reference}`}>
+                    <td data-label={isArabic ? "المشروع" : "Project"}>
+                      <strong>{isArabic ? pkg.name.ar : pkg.name.en}</strong>
+                    </td>
+                    <td data-label={isArabic ? "المرجع" : "Ref"} className="tabular-nums" dir="ltr">
+                      <span className="founder-tender-ref">{pkg.reference}</span>
+                    </td>
+                    <td data-label={isArabic ? "النطاق" : "Scope"}>{isArabic ? pkg.scope.ar : pkg.scope.en}</td>
+                    <td data-label={isArabic ? "الحالة" : "Status"}>{isArabic ? pkg.status.ar : pkg.status.en}</td>
+                    <td data-label={isArabic ? "القيمة" : "Value"} className="tabular-nums" dir="ltr">
+                      {pkg.value ?? "—"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="founder-privacy-note">
+            {isArabic
+              ? "ملاحظة شفافية: تُعرض القيم المالية المذكورة ضمن العروض المقدمة فقط دون نشر ملفات المناقصات الداخلية أو بيانات الاتصال الخاصة بالعملاء. كما لم يُنشر ملف البورتفوليو الخام PDF للتحميل العام لحين مراجعة بيانات الاتصال الخاصة وصلاحيات الصور."
+              : "Transparency note: Stated figures reflect submitted proposal scopes without exposing internal client files. The raw portfolio PDF is held from public download pending confirmation of personal contact details and third-party image permissions."}
+          </p>
+        </section>
+
+        {/* 5. REGIONAL EXPERIENCE, CAREER ARC & HISTORY */}
+        <section className="founder-section" id="experience" aria-labelledby="founder-experience-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "05 · الخبرة الإقليمية والمسار المهني" : "05 · Regional Experience & Career Record"}</p>
+              <h2 id="founder-experience-title">
+                {isArabic ? "المسؤوليات الحالية في الإمارات ومصر — وتدرّج المسار المهني" : "Current Multi-Company Mandates & Career Progression"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "يُعرض هذا السجل بشفافية كاملة للتمييز بين التكليفات الحالية، وتدرّج المسار المهني منذ 2014، والجهات التي جرى التنسيق معها ضمن مشروعات، والخبرات السابقة."
+                : "Presented with clear separation between active multi-company direction, the progression arc since 2014, project-level regulatory exposure, and historical employment."}
+            </p>
+          </div>
+
+          <div className="founder-mandate-columns">
+            {CURRENT_MANDATES.map(mandate => (
+              <article className="founder-mandate-card" key={mandate.region.en}>
+                <p className="founder-meta-line">
+                  <span>{isArabic ? "تكليف حالي" : "Current Mandate"}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{isArabic ? mandate.region.ar : mandate.region.en}</span>
+                </p>
+                <h3>{typeof mandate.entity === "string" ? mandate.entity : isArabic ? mandate.entity.ar : mandate.entity.en}</h3>
+                <p className="founder-mandate-role">{isArabic ? mandate.role.ar : mandate.role.en}</p>
+                <p className="founder-mandate-desc">{isArabic ? mandate.description.ar : mandate.description.en}</p>
+                {"examples" in mandate && (
+                  <p className="founder-mandate-examples">
+                    <strong>{isArabic ? "أمثلة مشروعات مرتبطة: " : "Selected project environments: "}</strong>
+                    {(isArabic ? mandate.examples.ar : mandate.examples.en).join(" · ")}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+
+          <div className="founder-career-arc" aria-label={isArabic ? "مراحل تدرج المسار المهني" : "Career progression arc"}>
+            <p className="founder-arc-heading">{isArabic ? "تطوّر المسار المهني (2014 — الآن)" : "Career Progression Arc (2014 — Present)"}</p>
+            <ol className="founder-arc-grid">
+              {CAREER_ARC.map(step => (
+                <li key={step.title.en}>
+                  <span className="founder-arc-stage tabular-nums">
+                    {typeof step.stage === "string" ? step.stage : isArabic ? step.stage.ar : step.stage.en}
+                  </span>
+                  <strong>{isArabic ? step.title.ar : step.title.en}</strong>
+                  <p>{isArabic ? step.text.ar : step.text.en}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          <div className="founder-institutional-block">
+            <div className="founder-institutional-head">
+              <h3>{isArabic ? "البيئات المؤسسية والتنظيمية والاستشارية" : "Institutional, Regulatory & Consultant Environments"}</h3>
+              <p>
+                {isArabic
+                  ? "خبرة ميدانية وتعاقدية في التعامل مع متطلبات الجهات الرسمية والاستشاريين الدوليين ضمن نطاق المشروعات — ولا يُقصد بذلك وجود تعيين رسمي لدى تلك الجهات أو اعتماد شخصي منها."
+                  : "Practical project coordination with government authorities and international engineering consultants—reflecting project-level exposure, not employment or personal endorsement by those entities."}
+              </p>
+            </div>
+            <ul className="founder-institutional-list">
+              {INSTITUTIONAL_EXPOSURE.map(item => (
+                <li key={item.en}>{isArabic ? item.ar : item.en}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="founder-history-grid">
+            <article className="founder-history-panel">
+              <div className="founder-history-head">
+                <GraduationCap size={18} />
+                <h3>{isArabic ? "المؤهل العلمي والاعتمادات المذكورة في السيرة الذاتية" : "Education & Credentials"}</h3>
+              </div>
+              <dl className="founder-credentials-dl">
+                <div>
+                  <dt>{isArabic ? "المؤهل الجامعي" : "Academic Degree"}</dt>
+                  <dd>B.Sc. in Agricultural Engineering — Mansoura University, 2014</dd>
+                </div>
+                <div>
+                  <dt>{isArabic ? "التراخيص والتأهيل المهني" : "Professional Licenses & Training"}</dt>
+                  <dd>
+                    <ul className="founder-plain-list">
+                      {CREDENTIALS.map(cred => (
+                        <li key={cred}>{cred}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+
+            <article className="founder-history-panel">
+              <div className="founder-history-head">
+                <Globe size={18} />
+                <h3>{isArabic ? "المسار الوظيفي السابق (خبرات تاريخية)" : "Prior Career Path (Historical Roles)"}</h3>
+              </div>
+              <ul className="founder-timeline-list">
+                {PRIOR_CAREER_PATH.map(job => (
+                  <li key={job.company}>
+                    <strong>{job.company}</strong>
+                    <span className="founder-timeline-meta">
+                      {isArabic ? job.location.ar : job.location.en}
+                      {job.role ? ` · ${isArabic ? job.role.ar : job.role.en}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </article>
           </div>
         </section>
 
-        <section className="founder-profile-vision" aria-labelledby="founder-vision-title">
-          <div className="founder-profile-vision-mark"><Compass size={25} /></div>
-          <div>
-            <span>{isArabic ? "لماذا مِحور؟" : "WHY MIHWAR?"}</span>
-            <h2 id="founder-vision-title">{isArabic ? "العلم للحياة، لا للدرجات فقط." : "Knowledge is for life, not grades alone."}</h2>
-            <p>{isArabic ? "مِحور تنطلق من أن المعرفة الحقيقية لا تقف عند حفظ المعلومة؛ بل تساعد الإنسان على أن يرى ويسأل ويفهم الأسباب والنتائج، ويربط ما يتعلمه بالعالم من حوله. نريد تعليمًا يبني الفهم والوعي والاستقلالية والمسؤولية." : "Mihwar starts from a simple belief: knowledge is more than memorising information. It helps people observe, ask, understand causes and consequences, and connect learning to the world around them. We want learning to build understanding, awareness, independence and responsibility."}</p>
-            <a href="/academy/methodology" className="founder-profile-vision-link">{isArabic ? "اكتشف منهجية مِحور" : "Explore Mihwar's methodology"} <Arrow size={15} /></a>
+        {/* 6. VERIFIED INTERNATIONAL CERTIFICATES & OFFICIAL RECOGNITION */}
+        <section className="founder-section" id="credentials" aria-labelledby="founder-credentials-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "06 · الشهادات الدولية والاعترافات" : "06 · Verified Credentials & Recognition"}</p>
+              <h2 id="founder-credentials-title">
+                {isArabic ? "شهادات مهنية دولية قابلة للتحقق المباشر" : "Independently Verifiable International Certificates"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "شهادات من Google وUniversity of Florida وMicrosoft وLinkedIn Learning بروابط تحقق رسمية، إضافة إلى اعتراف وزارة التربية والتعليم الإماراتية بالمؤهل الجامعي وتقدير بلدية منطقة الظفرة — مع حجب أرقام الهويات والمستندات الخاصة تمامًا."
+                : "Certificates from Google, the University of Florida, Microsoft, and LinkedIn Learning with live verification links, alongside UAE Ministry of Education recognition and municipal appreciation—with all private document numbers withheld."}
+            </p>
+          </div>
+
+          <div className="founder-certs-grid">
+            {VERIFIED_CERTIFICATES.map(cert => (
+              <article className="founder-cert-card" key={cert.title.en}>
+                <div className="founder-cert-top">
+                  <span className="founder-cert-issuer">{cert.issuer}</span>
+                  <span className="founder-cert-date tabular-nums">{cert.date}</span>
+                </div>
+                <h3>{isArabic ? cert.title.ar : cert.title.en}</h3>
+                <p>{isArabic ? cert.detail.ar : cert.detail.en}</p>
+                {cert.verifyUrl ? (
+                  <a
+                    href={cert.verifyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="founder-cert-verify"
+                  >
+                    <ShieldCheck size={14} />
+                    <span>{isArabic ? "تحقق من الشهادة عبر Coursera" : "Verify on Coursera"}</span>
+                    <ExternalLink size={12} />
+                  </a>
+                ) : (
+                  <span className="founder-cert-note">
+                    <Award size={14} />
+                    <span>{isArabic ? "موثّق داخليًا · أرقام المستندات محجوبة للخصوصية" : "On file · Private IDs withheld"}</span>
+                  </span>
+                )}
+              </article>
+            ))}
           </div>
         </section>
 
-        <section className="founder-profile-courses" aria-labelledby="founder-courses-title">
-          <div className="founder-page-section-heading"><span>{isArabic ? "من المعرفة إلى التطبيق" : "KNOWLEDGE IN PRACTICE"}</span><h2 id="founder-courses-title">{isArabic ? "برامج تطبيقية من قلب الخبرة الزراعية" : "Applied programs shaped by field experience"}</h2><p>{isArabic ? "أول إصدارين متخصصين يجري تنظيمهما ضمن مكتبة مِحور التعليمية، مع تجهيز المحتوى والملفات العملية وحماية المواد المدفوعة." : "The first two specialist programs being prepared for Mihwar's learning library, with practical resources organized and paid materials protected."}</p></div>
-          <div className="founder-profile-course-grid">
-            <article><span className="founder-course-code">MIHWAR · P01</span><h3>GREENHOUSE VPD</h3><p>{isArabic ? "إدارة عجز ضغط البخار داخل الصوب، وقراءة العلاقة بين الحرارة والرطوبة واستجابة النبات، مع أدوات حساب ومتابعة ميدانية." : "Managing vapour pressure deficit in greenhouses, interpreting temperature, humidity and crop response, with calculation and field-monitoring tools."}</p><small>{isArabic ? "دليل تطبيقي · حاسبة Excel · سجل ميداني" : "Practical guide · Excel calculator · Field log"}</small></article>
-            <article><span className="founder-course-code">MIHWAR · P02</span><h3>HYDROPONICS STARTER KIT</h3><p>{isArabic ? "مدخل تطبيقي للزراعة بدون تربة، وأنظمة الهيدروبونيك ومكوناتها وإدارة المحلول والتشغيل والمتابعة." : "A practical introduction to soilless cultivation, hydroponic systems, their components, nutrient-solution management and operation."}</p><small>{isArabic ? "دليل تأسيسي · أدوات Excel · رسومات علمية" : "Starter guide · Excel toolkit · Scientific diagrams"}</small></article>
+        {/* 7. THE JOURNEY BEHIND MIHWAR */}
+        <section className="founder-section founder-journey-section" id="journey" aria-labelledby="founder-journey-title">
+          <div className="founder-journey-grid">
+            <div className="founder-journey-copy">
+              <p className="founder-eyebrow">{isArabic ? "07 · رحلة وراء محور" : "07 · The Journey Behind Mihwar"}</p>
+              <h2 id="founder-journey-title">
+                {isArabic ? "من واقع مواقع العمل والمكاتب الفنية إلى بناء منظومة معرفة" : "From Project Sites & Technical Offices to a Knowledge Platform"}
+              </h2>
+              <p>
+                {isArabic
+                  ? "لم تتشكّل خبرة عمرو عبدالشافي سليم داخل إطار نظري معزول؛ بل عبر سنوات من العمل المباشر في مواقع المشروعات والمكاتب الفنية، والتعامل اليومي مع التحديات الهندسية والتعاقدية، وإدارة فرق العمل، والتنسيق الدقيق بين الاستشاريين والمقاولين والجهات المالكة."
+                  : "Amr Abdelshafy Selim’s perspective was forged not solely inside classrooms, but across active construction sites and technical offices—solving engineering and contractual problems, leading multidisciplinary teams, and aligning consultants, contractors, and authorities."}
+              </p>
+              <p>
+                {isArabic
+                  ? "في قلب هذا الاحتكاك العملي وُلد سؤال متكرر: لماذا يمتلك كثيرون معلوماتٍ وحصيلةً دراسية دون قدرة كافية على الفهم والتحليل واتخاذ القرار وقت التنفيذ؟ ومن هنا نشأت فكرة مِحور بوصفها امتدادًا طبيعيًا للخبرة العملية — جسرًا يربط بين العلم والواقع، ويُعيد للمعرفة معناها التطبيقي والإنساني."
+                  : "That daily reality surfaced a persistent question: why do so many graduates carry stored information yet struggle to analyze, decide, and execute when conditions change? Mihwar emerged directly from that gap—as a practical bridge translating field rigor into structured understanding."}
+              </p>
+            </div>
+
+            <blockquote className="founder-pullquote">
+              <p>
+                {isArabic
+                  ? "«العلم لا ينبغي أن يتوقف عند حفظ المعلومة، بل يجب أن يساعد الإنسان على الفهم والتحليل واتخاذ القرار والتطبيق.»"
+                  : "“Knowledge should never stop at memorizing information; it must help people understand, analyze, decide, and apply.”"}
+              </p>
+              <footer>{isArabic ? "عمرو عبدالشافي سليم · مؤسس مِحور" : "Amr Abdelshafy Selim · Founder of Mihwar"}</footer>
+            </blockquote>
           </div>
-          <p className="founder-profile-course-note">{isArabic ? "الإصداران قيد التجهيز الفني قبل الإتاحة؛ لا يُعرض المحتوى المدفوع للعامة." : "Both editions are undergoing technical preparation before release; paid learning content is not exposed publicly."}</p>
         </section>
 
-        <section className="founder-page-note">
-          <Feather size={22} />
-          <div><span>{isArabic ? "ملاحظة المؤلف" : "AUTHOR'S NOTE"}</span><p>{isArabic ? "المعادلة قبل الأداة، والفهم قبل الأمر، والتحقق قبل الاعتماد. هذه الجملة تلخص الخيط الذي يصل بين الكتب والمخطوطات." : "The equation before the tool, understanding before command, verification before approval. This sentence is the thread connecting the books and manuscripts."}</p></div>
+        {/* 8. VISION & EDUCATIONAL PHILOSOPHY */}
+        <section className="founder-section" id="vision" aria-labelledby="founder-vision-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "08 · الرؤية والفلسفة التعليمية" : "08 · Vision & Philosophy"}</p>
+              <h2 id="founder-vision-title">
+                {isArabic ? "سبعة مبادئ تقوم عليها منظومة مِحور" : "Seven Principles Anchoring Mihwar"}
+              </h2>
+            </div>
+            <div>
+              <p className="founder-section-lead">
+                {isArabic
+                  ? "ليست شعارات تسويقية؛ بل البوصلة الفكرية التي تُصاغ وفقها المناهج، والمكتبات، والأدوات التطبيقية، والكتب داخل المنصة."
+                  : "Not marketing slogans—the core intellectual framework guiding how curricula, libraries, technical tools, and books are structured inside Mihwar."}
+              </p>
+              <Link href="/academy/methodology" className="founder-inline-link">
+                <Compass size={15} />
+                <span>{isArabic ? "اكتشف منهجية مِحور الكاملة" : "Explore Mihwar’s Methodology"}</span>
+                <DirArrow size={14} />
+              </Link>
+            </div>
+          </div>
+
+          <ol className="founder-principles-grid">
+            {PHILOSOPHY_PRINCIPLES.map(item => (
+              <li key={item.number}>
+                <span className="tabular-nums">{item.number}</span>
+                <strong>{isArabic ? item.ar : item.en}</strong>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        {/* 9. BOOKS & PUBLICATIONS — Preserving ALL Existing Works & Series */}
+        <section className="founder-section founder-library-section" id="founder-works" aria-labelledby="founder-works-title">
+          <div className="founder-library-header">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "09 · مكتبة المؤلفات والإنتاج الفكري" : "09 · Books & Intellectual Library"}</p>
+              <h2 id="founder-works-title">
+                {isArabic ? "الكتابة والتأليف جزء أصيل من هوية المؤسس الفكرية" : "Authoring as a Core Pillar of Intellectual Identity"}
+              </h2>
+              <p className="founder-section-lead">
+                {isArabic
+                  ? "لم تكن هذه الكتب مشروعًا خططت له، ولم أختر موضوعاتها مسبقًا؛ جاءتني أفكارها تباعًا بإلهامٍ خاص شعرت أنه من الله. ثم وجّهتني الهداية إلى قراءة القرآن بنفسي، والتأمل في معانيه وربطها بالحياة."
+                  : "I did not plan these books or choose their subjects in advance; their ideas came to me one by one as a special inspiration I felt was from God. That guidance led me to read the Qur’an for myself, reflect on its meanings, and connect them to life."}
+              </p>
+            </div>
+            <div className="founder-library-stats tabular-nums">
+              <div>
+                <strong>{FOUNDER_LIBRARY_STATS.totalWorks}</strong>
+                <span>{isArabic ? "إصدارًا وجزءًا" : "Works & Volumes"}</span>
+              </div>
+              <div>
+                <strong>{FOUNDER_LIBRARY_STATS.publishedPdfs}</strong>
+                <span>{isArabic ? "منشور PDF" : "Published PDFs"}</span>
+              </div>
+              <div>
+                <strong>{FOUNDER_LIBRARY_STATS.upcoming}</strong>
+                <span>{isArabic ? "قيد التجهيز" : "In Preparation"}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="founder-filter-bar" role="tablist" aria-label={isArabic ? "تصنيف المؤلفات" : "Filter publications"}>
+            {([
+              ["intellectual", isArabic ? "الفكر والميدان" : "Intellectual & Field", FOUNDER_LIBRARY_STATS.intellectualCount],
+              ["quranic", isArabic ? "السلاسل القرآنية" : "Qur’anic Series", FOUNDER_LIBRARY_STATS.quranicCount],
+              ["independent", isArabic ? "إصدارات مستقلة" : "Independent Works", FOUNDER_LIBRARY_STATS.independentCount],
+              ["all", isArabic ? "كل السلاسل والأعمال" : "All Collections", FOUNDER_LIBRARY_STATS.totalWorks],
+            ] as const).map(([value, label, count]) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={pubFilter === value}
+                className={pubFilter === value ? "is-active" : ""}
+                onClick={() => setPubFilter(value)}
+              >
+                {label} <span className="tabular-nums">({count})</span>
+              </button>
+            ))}
+          </div>
+
+          {showIntellectual && (
+            <>
+              <FounderSeriesShelf
+                id="ibrahim-book"
+                isArabic={isArabic}
+                kicker={{ ar: "كتاب جاء في وقته — لا ضمن خطة مسبقة", en: "A Book That Came in Its Own Time" }}
+                heading={{ ar: "قبس من إبراهيم", en: "A Glimpse from Ibrahim" }}
+                description={{
+                  ar: "جاءتني فكرة هذا الكتاب في وقتها، لا ضمن قائمة أعددتها سلفًا؛ وفيه تأمل في قصة إبراهيم وما تفتحه من أسئلة عن الإيمان والهداية.",
+                  en: "The idea for this book came in its own time, not from a list I had planned; it reflects on Ibrahim’s story and the questions it opens about faith and guidance.",
+                }}
+                label={{ ar: "قبس من إبراهيم", en: "A Glimpse from Ibrahim" }}
+                countUnit={{ ar: "كتاب", en: "book" }}
+                books={[
+                  {
+                    title: "قبس من إبراهيم",
+                    english: "A Glimpse from Ibrahim",
+                    status: { ar: "قيد التجهيز", en: "Upcoming" },
+                    coverTag: { ar: "قبس من الرحلة", en: "FROM THE JOURNEY" },
+                  },
+                ]}
+                footerNote={{ ar: "واحد من كتب الرحلة — ولكل عنوان إلهامه الخاص.", en: "One book in the journey — each title with its own inspiration." }}
+              />
+
+              <FounderSeriesShelf
+                id="founder-publications"
+                isArabic={isArabic}
+                kicker={{ ar: "المؤلفات الأصلية", en: "Original Publications" }}
+                heading={{ ar: "كتب ومؤلفات المؤسس", en: "Founder Publications" }}
+                description={{
+                  ar: "رف مستقل للمؤلفات التي تشكلت ضمن هذه الرحلة الفكرية والعملية.",
+                  en: "A dedicated shelf for works shaped within this wider intellectual and practical journey.",
+                }}
+                label={{ ar: "مؤلفات المؤسس", en: "Founder Publications" }}
+                countUnit={{ ar: "كتب", en: "books" }}
+                books={FOUNDER_PUBLICATIONS.map(work => ({
+                  key: work.title,
+                  title: work.title,
+                  english: work.english,
+                  cover: work.cover,
+                  href: work.publicHref,
+                  newTab: true,
+                  readHref: work.bookId ? `/books-suite?book=${work.bookId}` : undefined,
+                  subtitle: isArabic ? work.subtitle : work.subtitleEn,
+                  description: isArabic ? work.description : work.descriptionEn,
+                  status: { ar: "منشور · PDF", en: "Published · PDF" },
+                }))}
+              />
+            </>
+          )}
+
+          {showQuranic && (
+            <>
+              <FounderSeriesShelf
+                id="wadhkur"
+                isArabic={isArabic}
+                kicker={{ ar: "سلسلة قرآنية", en: "Qur’anic Series" }}
+                heading={{ ar: "وَاذْكُر", en: "Wadhkur" }}
+                description={{
+                  ar: "في «واذكر» أتتبع ذكر الأنبياء ومريم في القرآن، وأتأمل ما تحمل آياتهم من معاني الهداية والصبر والرجوع إلى الله.",
+                  en: "In Wadhkur, I reflect on the Qur’anic accounts of the prophets and Maryam, tracing themes of guidance, patience and returning to God.",
+                }}
+                label={{ ar: "سلسلة وَاذْكُر", en: "Wadhkur Series" }}
+                books={seriesShelfBooks(WADHKUR_SERIES_PARTS.map(([title, english, slug]) => ({ title, english, slug: `wadhkur-${slug}` })))}
+                footerNote={{ ar: "جميع ملفات الأجزاء الخمسة عشر متاحة الآن بصيغة PDF.", en: "All 15 volumes in this series are now available as PDFs." }}
+                footerLink={{ href: "/books-suite", label: { ar: "افتح مساحة السلسلة والقراءة", en: "Open the series reading space" } }}
+              />
+
+              <FounderSeriesShelf
+                id="wamin-alnas"
+                isArabic={isArabic}
+                kicker={{ ar: "سلسلة قرآنية", en: "Qur’anic Series" }}
+                heading={{ ar: "وَمِنَ النَّاس", en: "Wamin Al-Nas" }}
+                description={{
+                  ar: "في «ومن الناس» أتأمل نماذج وأشخاصًا ذكرهم القرآن، وأرى كيف تكشف مواقفهم اختيارات الإيمان وعواقبها.",
+                  en: "In Wamin Al-Nas, I reflect on people named in the Qur’an and what their choices reveal about faith and consequence.",
+                }}
+                label={{ ar: "سلسلة «ومن الناس»", en: "Wamin Al-Nas Series" }}
+                books={seriesShelfBooks(WAMIN_ALNAS_PARTS)}
+              />
+
+              <FounderSeriesShelf
+                id="quran-reflections"
+                isArabic={isArabic}
+                kicker={{ ar: "كتب وتأملات قرآنية", en: "Qur’anic Reflections" }}
+                heading={{ ar: "تأملات قرآنية", en: "Qur’anic Reflections" }}
+                description={{
+                  ar: "في «تأملات قرآنية» جاء كل كتاب بإلهامه الخاص؛ أعود إلى آيات القصص والاختيار والأمثال لأتدبر ما تفتحه لي من معانٍ.",
+                  en: "Each Qur’anic Reflections book came with its own inspiration; I return to the Qur’an’s stories, choices and parables to reflect on the meanings they open up.",
+                }}
+                label={{ ar: "تأملات قرآنية", en: "Qur’anic Reflections" }}
+                books={seriesShelfBooks(QURAN_REFLECTIONS_PARTS)}
+              />
+
+              <FounderSeriesShelf
+                id="ma-qila-fi"
+                isArabic={isArabic}
+                kicker={{ ar: "سلسلة قرآنية موضوعية", en: "Topical Qur’anic Series" }}
+                heading={{ ar: "ما قيل في…", en: "Ma Qila Fi…" }}
+                description={{
+                  ar: "في «ما قيل في…» أعود إلى آيات القرآن لأتأمل ما تهدينا إليه في موضوعات العبادة والأخلاق والحياة.",
+                  en: "In Ma Qila Fi, I return to the Qur’an’s verses to explore what they teach about worship, character and daily life.",
+                }}
+                label={{ ar: "سلسلة «ما قيل في…»", en: "Ma Qila Fi Series" }}
+                books={seriesShelfBooks(MA_QILA_FI_PARTS)}
+              />
+            </>
+          )}
+
+          {showIndependent && (
+            <FounderSeriesShelf
+              id="independent-publications"
+              isArabic={isArabic}
+              kicker={{ ar: "رفوف أخرى من الرحلة", en: "Independent Editions" }}
+              heading={{ ar: "إصدارات وكتابات متنوعة", en: "Further Writings and Editions" }}
+              description={{
+                ar: "أعمال في مسارات مختلفة؛ لكل منها إلهامها وطريقها، وتلتقي هنا من دون أن تفقد موضوعاتها واستقلالها.",
+                en: "Works across different fields, each with its own inspiration and path, brought together here without losing their individual subjects or identities.",
+              }}
+              label={{ ar: "إصدارات وكتابات متنوعة", en: "Further Writings and Editions" }}
+              countUnit={{ ar: "أعمال", en: "works" }}
+              books={INDEPENDENT_PUBLICATIONS.map(publication => ({
+                key: publication.title,
+                title: publication.title,
+                english: publication.english,
+                cover: publication.cover || undefined,
+                href: publication.href,
+                newTab: Boolean(publication.href),
+                readHref: publication.href ? undefined : "/books-suite",
+                readLabel: publication.href ? undefined : { ar: "قريبًا في مساحة القراءة", en: "Coming soon to reading space" },
+                subtitle: isArabic ? publication.subtitle : publication.subtitleEn,
+                description: isArabic ? publication.description : publication.descriptionEn,
+                status: publication.href ? { ar: "منشور · PDF", en: "Published · PDF" } : { ar: "قيد التجهيز", en: "Upcoming" },
+                coverTag: { ar: "إصدار مستقل", en: "MIHWAR" },
+              }))}
+            />
+          )}
+        </section>
+
+        {/* 10. PROFESSIONAL INTERESTS & FUTURE DIRECTIONS */}
+        <section className="founder-section" id="directions" aria-labelledby="founder-directions-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "10 · التوجهات والمشروعات المستقبلية" : "10 · Professional Interests & Future Directions"}</p>
+              <h2 id="founder-directions-title">
+                {isArabic ? "برامج تطبيقية وتوجهات قادمة من قلب الخبرة" : "Applied Programs & Forward Directions"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "تحويل سنوات العمل في الهندسة الزراعية واللاندسكيب والمكاتب الفنية إلى إصدارات عملية وأدوات قرار قابلة للاستخدام المباشر."
+                : "Translating years of agricultural, landscape, and technical office experience into practical guides, calculators, and open knowledge."}
+            </p>
+          </div>
+
+          <div className="founder-course-grid">
+            <article>
+              <span className="founder-course-code">MIHWAR · P01</span>
+              <h3>GREENHOUSE VPD</h3>
+              <p>
+                {isArabic
+                  ? "إدارة عجز ضغط البخار داخل الصوب، وقراءة العلاقة بين الحرارة والرطوبة واستجابة النبات، مع أدوات حساب ومتابعة ميدانية."
+                  : "Managing vapour pressure deficit in greenhouses, interpreting temperature, humidity and crop response, with calculation and field-monitoring tools."}
+              </p>
+              <small>{isArabic ? "دليل تطبيقي · حاسبة Excel · سجل ميداني · قيد التجهيز الفني" : "Practical guide · Excel calculator · Field log · In technical preparation"}</small>
+            </article>
+            <article>
+              <span className="founder-course-code">MIHWAR · P02</span>
+              <h3>HYDROPONICS STARTER KIT</h3>
+              <p>
+                {isArabic
+                  ? "مدخل تطبيقي للزراعة بدون تربة، وأنظمة الهيدروبونيك ومكوناتها وإدارة المحلول والتشغيل والمتابعة."
+                  : "A practical introduction to soilless cultivation, hydroponic systems, their components, nutrient-solution management and operation."}
+              </p>
+              <small>{isArabic ? "دليل تأسيسي · أدوات Excel · رسومات علمية · قيد التجهيز الفني" : "Starter guide · Excel toolkit · Scientific diagrams · In technical preparation"}</small>
+            </article>
+          </div>
+
+          <div className="founder-directions-row">
+            {FUTURE_DIRECTIONS.map(item => (
+              <article key={item.title.en}>
+                <h3>{isArabic ? item.title.ar : item.title.en}</h3>
+                <p>{isArabic ? item.text.ar : item.text.en}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* 11. MIHWAR — THE KNOWLEDGE PROJECT */}
+        <section className="founder-section" id="mihwar" aria-labelledby="founder-mihwar-title">
+          <div className="founder-split-heading">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "11 · مشروع مِحور" : "11 · Mihwar — The Knowledge Project"}</p>
+              <h2 id="founder-mihwar-title">
+                {isArabic ? "منظومة معرفة وتطبيق أسسها لتربط التعليم بالواقع" : "The Knowledge Ecosystem Built to Connect Learning With Reality"}
+              </h2>
+            </div>
+            <p className="founder-section-lead">
+              {isArabic
+                ? "لا تعمل مِحور كواجهة محتوى تقليدية، بل كمنظومة متدرجة تجمع المسارات المدرسية والجامعية والأدوات الهندسية ومكتبات القراءة وبوابة الوظائف في تجربة واحدة واضحة."
+                : "Mihwar brings school curricula, university pathways, engineering tools, open libraries, and career resources into one coherent platform."}
+            </p>
+          </div>
+
+          <div className="founder-ecosystem-grid">
+            {MIHWAR_ECOSYSTEM_LINKS.map(item => (
+              <Link href={item.href} key={item.href} className="founder-ecosystem-link">
+                <div>
+                  <strong>{isArabic ? item.ar : item.en}</strong>
+                  <p>{isArabic ? item.descAr : item.descEn}</p>
+                </div>
+                <DirArrow size={16} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        {/* 12. CONNECT & VERIFIED OFFICIAL CHANNELS */}
+        <section className="founder-section founder-connect-section" id="connect" aria-labelledby="founder-connect-title">
+          <div className="founder-connect-grid">
+            <div>
+              <p className="founder-eyebrow">{isArabic ? "12 · التواصل والحسابات الرسمية" : "12 · Connect & Official Channels"}</p>
+              <h2 id="founder-connect-title">
+                {isArabic ? "قنوات رسمية موثقة للتواصل المهني والفكري" : "Verified Personal & Platform Channels"}
+              </h2>
+              <p className="founder-section-lead">
+                {isArabic
+                  ? "يُفصل هنا بين الحساب المهني الشخصي للمؤسس على LinkedIn وبين قنوات منصة مِحور الرسمية المعتمدة."
+                  : "Separating the founder’s verified personal LinkedIn profile from Mihwar’s official platform channels."}
+              </p>
+
+              <p className="founder-connect-group-label">{isArabic ? "الحساب المهني الشخصي للمؤسس" : "Founder Personal Profile"}</p>
+              <div className="founder-social-links">
+                <a
+                  href={FOUNDER_IDENTITY.personalLinkedInHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="is-personal"
+                >
+                  <Linkedin size={17} />
+                  <span>{isArabic ? "LinkedIn · عمرو عبدالشافي سليم" : "LinkedIn · Amr Abdelshafy Selim"}</span>
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+
+              <p className="founder-connect-group-label">{isArabic ? "القنوات الرسمية لمنصة مِحور" : "Mihwar Official Channels"}</p>
+              <div className="founder-social-links">
+                <a href={FOUNDER_IDENTITY.linkedInHref} target="_blank" rel="noopener noreferrer">
+                  <Linkedin size={17} />
+                  <span>LinkedIn · Mihwar</span>
+                  <ExternalLink size={14} />
+                </a>
+                <a href={FOUNDER_IDENTITY.facebookHref} target="_blank" rel="noopener noreferrer">
+                  <Globe size={17} />
+                  <span>Facebook</span>
+                  <ExternalLink size={14} />
+                </a>
+                <a href={FOUNDER_IDENTITY.instagramHref} target="_blank" rel="noopener noreferrer">
+                  <Globe size={17} />
+                  <span>Instagram</span>
+                  <ExternalLink size={14} />
+                </a>
+                <a href={`mailto:${FOUNDER_IDENTITY.email}`}>
+                  <Mail size={17} />
+                  <span dir="ltr">{FOUNDER_IDENTITY.email}</span>
+                </a>
+                <a href={FOUNDER_IDENTITY.whatsappHref} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle size={17} />
+                  <span>{isArabic ? "واتساب مِحور" : "Mihwar WhatsApp"}</span>
+                  <ExternalLink size={14} />
+                </a>
+              </div>
+            </div>
+
+            <aside className="founder-author-note">
+              <Feather size={20} aria-hidden="true" />
+              <p className="founder-eyebrow">{isArabic ? "خاتمة المؤلف" : "Author’s Note"}</p>
+              <p className="founder-author-note-quote">
+                {isArabic
+                  ? "المعادلة قبل الأداة، والفهم قبل الأمر، والتحقق قبل الاعتماد. هذه الجملة تلخص الخيط الذي يصل بين الكتب والمخطوطات."
+                  : "The equation before the tool, understanding before command, verification before approval. This sentence is the thread connecting the books and manuscripts."}
+              </p>
+              <span className="founder-author-note-sign">
+                {isArabic ? FOUNDER_IDENTITY.fullNameAr : FOUNDER_IDENTITY.fullNameEn}
+              </span>
+            </aside>
+          </div>
         </section>
       </main>
     </SiteShell>

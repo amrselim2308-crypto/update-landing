@@ -139,22 +139,22 @@ export default function CommercialPacksPage(props: SharedPageProps) {
 
         <section className="mt-14 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8" aria-labelledby="mihwar-subscriptions-title">
           <div className="text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 px-3 py-1 text-xs font-black text-teal-800 dark:bg-teal-950 dark:text-teal-200"><Sparkles size={13}/>نظام اشتراكات مِحور</span>
-            <h2 id="mihwar-subscriptions-title" className="mt-3 text-2xl font-black sm:text-3xl">اختر باقة الاشتراك المناسبة لفئتك</h2>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">الأسعار شاملة السوق المصري، ومع أي كود سفير تحصل على خصم فوري 10%.</p>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-black text-amber-900 dark:bg-amber-950/60 dark:text-amber-200"><Sparkles size={13}/>حجز مبكر وعروض مخصصة</span>
+            <h2 id="mihwar-subscriptions-title" className="mt-3 text-2xl font-black sm:text-3xl">باقات الاشتراك للمراحل القادمة (قريبًا)</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">المنتجات الرقمية الجاهزة للتسليم الفوري متاحة بالأعلى، أما الاشتراكات المتكررة فهي حاليًا بنظام الحجز المبكر أو عرض مخصص عبر واتساب لحين تفعيل بوابة الدفع ودليل المعلمين.</p>
           </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[
-              { title: "باقة الطالب وولي الأمر", price: 200, period: "شهريًا (أو 600 ج.م للترم)", badge: "الأكثر طلبًا", desc: "وصول كامل لمنهج صف دراسي واحد + اختبارات تفاعلية + تقارير متابعة لولي الأمر." },
-              { title: "باقة المعلم المستقل (Pro)", price: 450, period: "شهريًا", badge: "للمعلمين", desc: "ملف موثق في دليل المعلمين + مركز الامتحانات + إدارة الطلاب والمحتوى دون حدود." },
-              { title: "باقة المدرسة الرقمية (B2B)", price: 15000, period: "سنويًا (حتى 300 طالب)", badge: "للمدارس", desc: "لوحة إدارة كاملة للمدرسة + حسابات للمعلمين والطلاب + محتوى المناهج وتقارير الأداء." },
+              { title: "باقة الطالب وولي الأمر (حجز مبكر)", price: "تسعير استرشادي: 200 ج.م / شهريًا", badge: "قريبًا · حجز مبكر", desc: "وصول منظم لمنهج صف دراسي واحد + اختبارات تفاعلية وتقارير متابعة عند إطلاق الحسابات الكاملة.", cta: "سجّل اهتمامك عبر واتساب" },
+              { title: "باقة المعلم المستقل (Pro — قريبًا)", price: "تسعير استرشادي: 450 ج.م / شهريًا", badge: "للمعلمين · قريبًا", desc: "سيُفعّل بعد اعتماد الدفعة الأولى في دليل المعلمين — يمكنك تقديم طلب الانضمام مجانًا الآن.", cta: "احجز أولويتك عبر واتساب" },
+              { title: "باقة المدرسة الرقمية (B2B)", price: "عرض سعر مخصص", badge: "للمدارس والمؤسسات", desc: "تخصيص محتوى ومناهج ومراجعات وتقارير أداء وفق عدد الطلاب واحتياج المدرسة الفعلي.", cta: "اطلب عرضًا مخصصًا" },
             ].map(plan => (
               <article key={plan.title} className="flex flex-col rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800/70">
                 <span className="w-fit rounded-full bg-amber-100 px-3 py-1 text-[11px] font-black text-amber-900">{plan.badge}</span>
                 <h3 className="mt-4 text-lg font-black">{plan.title}</h3>
-                <p className="mt-2 text-2xl font-black text-teal-800 dark:text-teal-300">{plan.price} ج.م <span className="text-xs font-bold text-slate-500">/ {plan.period}</span></p>
+                <p className="mt-2 text-lg font-black text-teal-800 dark:text-teal-300">{plan.price}</p>
                 <p className="mt-3 flex-1 text-sm leading-7 text-slate-600 dark:text-slate-300">{plan.desc}</p>
-                <a href={buyUrl(plan.title, plan.price, "EGP", "EG", props.user?.email)} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#128C7E] px-4 py-3 text-sm font-extrabold text-white hover:bg-[#0B7569]"><MessageCircle size={16}/>اشترك عبر واتساب</a>
+                <a href={`https://wa.me/${SALES_WHATSAPP}?text=${encodeURIComponent(`مرحبًا، أرغب في تسجيل اهتمامي / طلب عرض مخصص بخصوص «${plan.title}».`)}`} target="_blank" rel="noopener noreferrer" className="mt-5 flex items-center justify-center gap-2 rounded-xl bg-[#128C7E] px-4 py-3 text-sm font-extrabold text-white hover:bg-[#0B7569]"><MessageCircle size={16}/>{plan.cta}</a>
               </article>
             ))}
           </div>
